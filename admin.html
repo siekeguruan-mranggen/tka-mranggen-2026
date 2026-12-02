@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google" content="notranslate">
   <title>Admin & Rekapitulasi TKA - Demak</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-  <link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cinzel:wght@600;700;800;900&display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cinzel:wght@600;700;800;900&display=swap)" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .font-cinzel { font-family: 'Cinzel', serif; }
@@ -474,8 +474,8 @@
     </div>
   </div>
   <script>
-    const FIREBASE_DB_URL = "[https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json](https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json)";
-    const FIREBASE_SETTINGS_URL = "[https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json](https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json)";
+    const FIREBASE_DB_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json";
+    const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json";
     const ADMIN_AUTH = { username: "siekeguruan", password: "#Robocop86" };
     
     // DAFTAR GABUNGAN SEKOLAH MRANGGEN, SAYUNG, DEMPET & GAJAH
@@ -517,17 +517,18 @@
       "SD NEGERI KUNIR 1", "SD NEGERI KUNIR 2", "SD NEGERI KUWU 1",
       "SD NEGERI MERAK 1", "SD NEGERI MERAK 2", "SD NEGERI SIDOMULYO 1",
       "SD NEGERI SIDOMULYO 2", "SD NEGERI SIDOMULYO 3", "SDS I UNGGULAN HUBBUL WATHAN",
-      // WILAYAH KECAMATAN GAJAH (31 SD)
-      "SD NEGERI MOJOSIMO", "SD NEGERI KEDONDONG 1", "SD NEGERI GAJAH 2",
-      "SD NEGERI WILALUNG 3", "SD NEGERI KEDONDONG 3", "SD NEGERI SAMBIROTO",
-      "SD NEGERI JATISONO 1", "SD NEGERI TANJUNGANYAR 2", "SD NEGERI WILALUNG 2",
-      "SD NEGERI TLOGOPANDOGAN 1", "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI GEDANGALAS 2", "SD NEGERI SARI 1",
-      "SD NEGERI SURODADI", "SD NEGERI KEDONDONG 2", "SD NEGERI BANJARSARI 1 GAJAH",
-      "SD NEGERI GEDANGALAS 1", "SD NEGERI GEDANGALAS 3", "SD NEGERI BOYOLALI",
-      "SD NEGERI MLATIHARJO 1", "SD NEGERI GAJAH 1", "SD NEGERI MLATIHARJO 2",
-      "SD NEGERI SAMBUNG 1", "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2",
-      "SD NEGERI MLEKANG 3", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI MLEKANG 2",
-      "SD NEGERI SARI 2", "SD NEGERI TAMBIREJO", "SD NEGERI BANJARSARI 2 GAJAH"
+      // WILAYAH KECAMATAN GAJAH (31 SD - ALFABETIS)
+      "SD NEGERI BANJARSARI 1 GAJAH", "SD NEGERI BANJARSARI 2 GAJAH", "SD NEGERI BOYOLALI",
+      "SD NEGERI GAJAH 1", "SD NEGERI GAJAH 2", "SD NEGERI GEDANGALAS 1",
+      "SD NEGERI GEDANGALAS 2", "SD NEGERI GEDANGALAS 3", "SD NEGERI JATISONO 1",
+      "SD NEGERI KEDONDONG 1", "SD NEGERI KEDONDONG 2", "SD NEGERI KEDONDONG 3",
+      "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2", "SD NEGERI MLATIHARJO 1",
+      "SD NEGERI MLATIHARJO 2", "SD NEGERI MLEKANG 2", "SD NEGERI MLEKANG 3",
+      "SD NEGERI MOJOSIMO", "SD NEGERI SAMBIROTO", "SD NEGERI SAMBUNG 1",
+      "SD NEGERI SARI 1", "SD NEGERI SARI 2", "SD NEGERI SURODADI",
+      "SD NEGERI TAMBIREJO", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI TANJUNGANYAR 2",
+      "SD NEGERI TLOGOPANDOGAN 1", "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI WILALUNG 2",
+      "SD NEGERI WILALUNG 3"
     ];
     const LIST_SD_MRANGGEN = new Set([
       "SD NEGERI BANDUNGREJO 1 MRANGGEN", "SD NEGERI BANDUNGREJO 2 MRANGGEN", "SD NEGERI BANYUMENENG 1",
@@ -575,16 +576,17 @@
       return LIST_SD_DEMPET.has((sch || '').trim().toUpperCase());
     }
     const LIST_SD_GAJAH = new Set([
-      "SD NEGERI MOJOSIMO", "SD NEGERI KEDONDONG 1", "SD NEGERI GAJAH 2",
-      "SD NEGERI WILALUNG 3", "SD NEGERI KEDONDONG 3", "SD NEGERI SAMBIROTO",
-      "SD NEGERI JATISONO 1", "SD NEGERI TANJUNGANYAR 2", "SD NEGERI WILALUNG 2",
-      "SD NEGERI TLOGOPANDOGAN 1", "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI GEDANGALAS 2", "SD NEGERI SARI 1",
-      "SD NEGERI SURODADI", "SD NEGERI KEDONDONG 2", "SD NEGERI BANJARSARI 1 GAJAH",
-      "SD NEGERI GEDANGALAS 1", "SD NEGERI GEDANGALAS 3", "SD NEGERI BOYOLALI",
-      "SD NEGERI MLATIHARJO 1", "SD NEGERI GAJAH 1", "SD NEGERI MLATIHARJO 2",
-      "SD NEGERI SAMBUNG 1", "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2",
-      "SD NEGERI MLEKANG 3", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI MLEKANG 2",
-      "SD NEGERI SARI 2", "SD NEGERI TAMBIREJO", "SD NEGERI BANJARSARI 2 GAJAH"
+      "SD NEGERI BANJARSARI 1 GAJAH", "SD NEGERI BANJARSARI 2 GAJAH", "SD NEGERI BOYOLALI",
+      "SD NEGERI GAJAH 1", "SD NEGERI GAJAH 2", "SD NEGERI GEDANGALAS 1",
+      "SD NEGERI GEDANGALAS 2", "SD NEGERI GEDANGALAS 3", "SD NEGERI JATISONO 1",
+      "SD NEGERI KEDONDONG 1", "SD NEGERI KEDONDONG 2", "SD NEGERI KEDONDONG 3",
+      "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2", "SD NEGERI MLATIHARJO 1",
+      "SD NEGERI MLATIHARJO 2", "SD NEGERI MLEKANG 2", "SD NEGERI MLEKANG 3",
+      "SD NEGERI MOJOSIMO", "SD NEGERI SAMBIROTO", "SD NEGERI SAMBUNG 1",
+      "SD NEGERI SARI 1", "SD NEGERI SARI 2", "SD NEGERI SURODADI",
+      "SD NEGERI TAMBIREJO", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI TANJUNGANYAR 2",
+      "SD NEGERI TLOGOPANDOGAN 1", "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI WILALUNG 2",
+      "SD NEGERI WILALUNG 3"
     ]);
     function isGajahSchool(sch) {
       return LIST_SD_GAJAH.has((sch || '').trim().toUpperCase());
@@ -1500,7 +1502,7 @@
         tbody.appendChild(tr);
       });
     }
-function renderCheatTable() {
+    function renderCheatTable() {
       const targetSub = currentAdminSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
       const violators = globalSubmissions.filter(s =>
         s.subject && s.subject.toLowerCase() === targetSub.toLowerCase() &&
