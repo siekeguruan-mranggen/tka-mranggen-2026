@@ -118,7 +118,7 @@
       
       <!-- KOP CETAK RESMI -->
       <div class="hidden print:block border-b-2 border-slate-900 pb-3 mb-4 text-center">
-        <h2 class="text-base font-black uppercase tracking-wider text-slate-900">KORWIL BIDDIKBUD KECAMATAN MRANGGEN</h2>
+        <h2 class="text-base font-black uppercase tracking-wider text-slate-900">PEMERINTAH KABUPATEN DEMAK</h2>
         <h3 class="text-sm font-black uppercase text-slate-800" id="printReportTitle">REKAPITULASI HASIL TRYOUT TKA - (NAMA SEKOLAH)</h3>
         <p class="text-xs text-slate-700 font-bold mt-1" id="printReportSubtitle">Paket: (NAMA PAKET) • Tahun Pelajaran 2026</p>
       </div>
@@ -137,7 +137,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
           <div>
             <select id="adminFilterSchool" onchange="renderAdminTable()" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 font-semibold bg-white cursor-pointer">
-              <option value="">-- Semua Sekolah (Mranggen, Sayung & Dempet) --</option>
+              <option value="">-- Semua Sekolah (Mranggen, Sayung, Dempet & Gajah) --</option>
             </select>
           </div>
           <div>
@@ -169,7 +169,7 @@
         <div class="flex justify-end pr-12 text-slate-900">
           <div class="text-left space-y-1">
             <p class="text-xs" id="printDatePlace">Demak, ...</p>
-            <p class="text-xs font-bold">Admin TKA Mranggen</p>
+            <p class="text-xs font-bold">Admin TKA</p>
             <p class="text-xs font-bold pt-1">TTD</p>
             <div class="h-10"></div>
             <p class="font-black text-xs underline">Muhammad Imam Suwiji, S.Pd.SD.,M.Pd.</p>
@@ -183,7 +183,7 @@
       
       <!-- KOP CETAK REKAP PERINGKAT SD -->
       <div class="hidden print:block border-b-2 border-slate-900 pb-3 mb-4 text-center">
-        <h2 class="text-base font-black uppercase tracking-wider text-slate-900">KORWIL BIDDIKBUD KECAMATAN MRANGGEN</h2>
+        <h2 class="text-base font-black uppercase tracking-wider text-slate-900">PEMERINTAH KABUPATEN DEMAK</h2>
         <h3 class="text-sm font-black uppercase text-slate-800" id="printSchoolReportTitle">REKAPITULASI PERINGKAT SEKOLAH (SD/MI)</h3>
         <p class="text-xs text-slate-700 font-bold mt-1" id="printSchoolReportSubtitle">Tahun Pelajaran 2026</p>
       </div>
@@ -197,6 +197,7 @@
             <option value="MRANGGEN">🏫 Kecamatan Mranggen (53 SD)</option>
             <option value="SAYUNG">🏫 Kecamatan Sayung</option>
             <option value="DEMPET">🏫 Kecamatan Dempet (33 SD)</option>
+            <option value="GAJAH">🏫 Kecamatan Gajah (30 SD)</option>
           </select>
           <!-- Dropdown Urutan Mapel -->
           <select id="schoolSubjectSortFilter" onchange="renderSchoolRankingTable()" class="px-3 py-2 text-xs rounded-xl border border-purple-300 font-bold bg-purple-50 text-purple-950 outline-none cursor-pointer">
@@ -204,20 +205,15 @@
             <option value="MATEMATIKA">📐 Peringkat: Mapel Matematika</option>
             <option value="INDONESIA">📖 Peringkat: Mapel Bahasa Indonesia</option>
           </select>
-          <!-- Dropdown Paket -->
+          <!-- Dropdown Paket / Try Out (Dipetakan Saling Berpasangan) -->
           <select id="schoolPackageFilter" onchange="renderSchoolRankingTable()" class="px-3 py-2 text-xs rounded-xl border border-teal-300 font-bold bg-teal-50 text-teal-900 outline-none cursor-pointer">
-            <option value="ALL">📦 Semua Paket</option>
-            <option value="Ujicoba">Ujicoba</option>
-            <option value="Paket 1">Paket 1</option>
-            <option value="Paket 2">Paket 2</option>
-            <option value="Paket 3">Paket 3</option>
-            <option value="Paket 4">Paket 4</option>
-            <option value="Paket 5">Paket 5</option>
-            <option value="Try Out 1">Try Out 1</option>
-            <option value="Try Out 2">Try Out 2</option>
-            <option value="Try Out 3">Try Out 3</option>
-            <option value="Try Out 4">Try Out 4</option>
-            <option value="Try Out 5">Try Out 5</option>
+            <option value="ALL">📦 Semua Paket / Try Out</option>
+            <option value="UJICOBA">Ujicoba (MAT)</option>
+            <option value="SERI_1">Paket 1 / Try Out 1</option>
+            <option value="SERI_2">Paket 2 / Try Out 2</option>
+            <option value="SERI_3">Paket 3 / Try Out 3</option>
+            <option value="SERI_4">Paket 4 / Try Out 4</option>
+            <option value="SERI_5">Paket 5 / Try Out 5</option>
           </select>
           <!-- Tombol Cetak Peringkat SD -->
           <button onclick="printSchoolRanking()" class="px-3.5 py-2 rounded-xl text-xs font-black bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
@@ -245,7 +241,7 @@
         <div class="flex justify-end pr-12 text-slate-900">
           <div class="text-left space-y-1">
             <p class="text-xs" id="printSchoolDatePlace">Demak, ...</p>
-            <p class="text-xs font-bold">Admin TKA Mranggen</p>
+            <p class="text-xs font-bold">Admin TKA</p>
             <p class="text-xs font-bold pt-1">TTD</p>
             <div class="h-10"></div>
             <p class="font-black text-xs underline">Muhammad Imam Suwiji, S.Pd.SD.,M.Pd.</p>
@@ -423,7 +419,18 @@
       "SD NEGERI KRAMAT 1", "SD NEGERI KRAMAT 2", "SD NEGERI KRAMAT 3",
       "SD NEGERI KUNIR 1", "SD NEGERI KUNIR 2", "SD NEGERI KUWU 1",
       "SD NEGERI MERAK 1", "SD NEGERI MERAK 2", "SD NEGERI SIDOMULYO 1",
-      "SD NEGERI SIDOMULYO 2", "SD NEGERI SIDOMULYO 3", "SDS I UNGGULAN HUBBUL WATHAN"
+      "SD NEGERI SIDOMULYO 2", "SD NEGERI SIDOMULYO 3", "SDS I UNGGULAN HUBBUL WATHAN",
+      // WILAYAH KECAMATAN GAJAH (30 SD)
+      "SD NEGERI MOJOSIMO", "SD NEGERI KEDONDONG 1", "SD NEGERI GAJAH 2",
+      "SD NEGERI WILALUNG 3", "SD NEGERI KEDONDONG 3", "SD NEGERI SAMBIROTO",
+      "SD NEGERI JATISONO 1", "SD NEGERI TANJUNGANYAR 2", "SD NEGERI WILALUNG 2",
+      "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI GEDANGALAS 2", "SD NEGERI SARI 1",
+      "SD NEGERI SURODADI", "SD NEGERI KEDONDONG 2", "SD NEGERI BANJARSARI 1",
+      "SD NEGERI GEDANGALAS 1", "SD NEGERI GEDANGALAS 3", "SD NEGERI BOYOLALI",
+      "SD NEGERI MLATIHARJO 1", "SD NEGERI GAJAH 1", "SD NEGERI MLATIHARJO 2",
+      "SD NEGERI SAMBUNG 1", "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2",
+      "SD NEGERI MLEKANG 3", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI MLEKANG 2",
+      "SD NEGERI SARI 2", "SD NEGERI TAMBIREJO", "SD NEGERI BANJARSARI 2"
     ];
     const LIST_SD_MRANGGEN = new Set([
       "SD NEGERI BANDUNGREJO 1 MRANGGEN", "SD NEGERI BANDUNGREJO 2 MRANGGEN", "SD NEGERI BANYUMENENG 1",
@@ -469,6 +476,21 @@
     ]);
     function isDempetSchool(sch) {
       return LIST_SD_DEMPET.has((sch || '').trim().toUpperCase());
+    }
+    const LIST_SD_GAJAH = new Set([
+      "SD NEGERI MOJOSIMO", "SD NEGERI KEDONDONG 1", "SD NEGERI GAJAH 2",
+      "SD NEGERI WILALUNG 3", "SD NEGERI KEDONDONG 3", "SD NEGERI SAMBIROTO",
+      "SD NEGERI JATISONO 1", "SD NEGERI TANJUNGANYAR 2", "SD NEGERI WILALUNG 2",
+      "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI GEDANGALAS 2", "SD NEGERI SARI 1",
+      "SD NEGERI SURODADI", "SD NEGERI KEDONDONG 2", "SD NEGERI BANJARSARI 1",
+      "SD NEGERI GEDANGALAS 1", "SD NEGERI GEDANGALAS 3", "SD NEGERI BOYOLALI",
+      "SD NEGERI MLATIHARJO 1", "SD NEGERI GAJAH 1", "SD NEGERI MLATIHARJO 2",
+      "SD NEGERI SAMBUNG 1", "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2",
+      "SD NEGERI MLEKANG 3", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI MLEKANG 2",
+      "SD NEGERI SARI 2", "SD NEGERI TAMBIREJO", "SD NEGERI BANJARSARI 2"
+    ]);
+    function isGajahSchool(sch) {
+      return LIST_SD_GAJAH.has((sch || '').trim().toUpperCase());
     }
     let globalSubmissions = [];
     let currentAdminSubject = 'matematika';
@@ -815,16 +837,29 @@
       const regionVal = document.getElementById('schoolRegionFilter')?.value || 'ALL';
       const sortSubVal = document.getElementById('schoolSubjectSortFilter')?.value || 'ALL';
       
+      const SERIES_MAP = {
+        "UJICOBA": ["ujicoba"],
+        "SERI_1": ["paket 1", "try out 1", "tryout 1"],
+        "SERI_2": ["paket 2", "try out 2", "tryout 2"],
+        "SERI_3": ["paket 3", "try out 3", "tryout 3"],
+        "SERI_4": ["paket 4", "try out 4", "tryout 4"],
+        "SERI_5": ["paket 5", "try out 5", "tryout 5"]
+      };
+
       let data = globalSubmissions;
       if (pkgVal !== 'ALL') {
-        data = data.filter(s => (s.package || '').toLowerCase() === pkgVal.toLowerCase());
+        const upperPkg = pkgVal.toUpperCase();
+        const allowedPkgs = SERIES_MAP[upperPkg] || [pkgVal.toLowerCase()];
+        data = data.filter(s => allowedPkgs.includes((s.package || '').trim().toLowerCase()));
       }
       if (regionVal === 'MRANGGEN') {
         data = data.filter(s => isMranggenSchool(s.school));
       } else if (regionVal === 'DEMPET') {
         data = data.filter(s => isDempetSchool(s.school));
+      } else if (regionVal === 'GAJAH') {
+        data = data.filter(s => isGajahSchool(s.school));
       } else if (regionVal === 'SAYUNG') {
-        data = data.filter(s => !isMranggenSchool(s.school) && !isDempetSchool(s.school));
+        data = data.filter(s => !isMranggenSchool(s.school) && !isDempetSchool(s.school) && !isGajahSchool(s.school));
       }
 
       const schoolMap = {};
@@ -840,7 +875,7 @@
           };
         }
         
-        schoolMap[sch].countSet.add((s.name || '').trim().toUpperCase());
+        schoolMap[sch].countSet.add((s.name || '').trim().replace(/\s+/g, ' ').toUpperCase());
         schoolMap[sch].grandTotal += score;
         schoolMap[sch].totalExams += 1;
         if (s.subject && s.subject.toLowerCase().includes('matematika')) {
@@ -908,8 +943,16 @@
       const regionVal = document.getElementById('schoolRegionFilter')?.value || 'ALL';
       const sortSubVal = document.getElementById('schoolSubjectSortFilter')?.value || 'ALL';
 
-      const pkgText = pkgVal === 'ALL' ? 'SEMUA PAKET' : pkgVal.toUpperCase();
-      const regionText = regionVal === 'MRANGGEN' ? 'KECAMATAN MRANGGEN' : (regionVal === 'SAYUNG' ? 'KECAMATAN SAYUNG' : (regionVal === 'DEMPET' ? 'KECAMATAN DEMPET' : 'MRANGGEN, SAYUNG & DEMPET'));
+      const PKG_PRINT_MAP = {
+        "UJICOBA": "UJICOBA",
+        "SERI_1": "PAKET 1 / TRY OUT 1",
+        "SERI_2": "PAKET 2 / TRY OUT 2",
+        "SERI_3": "PAKET 3 / TRY OUT 3",
+        "SERI_4": "PAKET 4 / TRY OUT 4",
+        "SERI_5": "PAKET 5 / TRY OUT 5"
+      };
+      const pkgText = pkgVal === 'ALL' ? 'SEMUA PAKET / TRY OUT' : (PKG_PRINT_MAP[pkgVal.toUpperCase()] || pkgVal.toUpperCase());
+      const regionText = regionVal === 'MRANGGEN' ? 'KECAMATAN MRANGGEN' : (regionVal === 'SAYUNG' ? 'KECAMATAN SAYUNG' : (regionVal === 'DEMPET' ? 'KECAMATAN DEMPET' : (regionVal === 'GAJAH' ? 'KECAMATAN GAJAH' : 'MRANGGEN, SAYUNG, DEMPET & GAJAH')));
       const sortText = sortSubVal === 'MATEMATIKA' ? 'MAPEL MATEMATIKA' : (sortSubVal === 'INDONESIA' ? 'MAPEL BAHASA INDONESIA' : 'RATA-RATA GABUNGAN');
 
       document.getElementById('printSchoolReportTitle').innerText = `REKAPITULASI PERINGKAT SEKOLAH (SD/MI) - ${regionText}`;
