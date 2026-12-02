@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google" content="notranslate">
-  <title>Admin & Rekapitulasi TKA - Mranggen</title>
+  <title>Admin & Rekapitulasi TKA - Demak</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
@@ -223,7 +223,7 @@
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
-          <thead>
+          <thead id="schoolRankTableHead">
             <tr class="bg-teal-100/80 text-[11px] font-black text-teal-950 uppercase tracking-wider border-b border-teal-200">
               <th class="py-3 px-3 text-center w-16">Peringkat</th>
               <th class="py-3 px-4">Nama Sekolah (SD/MI)</th>
@@ -381,7 +381,7 @@
     const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json";
     const ADMIN_AUTH = { username: "siekeguruan", password: "#Robocop86" };
     
-    // DAFTAR GABUNGAN SEKOLAH MRANGGEN & SAYUNG
+    // DAFTAR GABUNGAN SEKOLAH MRANGGEN, SAYUNG, DEMPET & GAJAH
     const LIST_SEKOLAH_GABUNGAN = [
       // KECAMATAN MRANGGEN
       "SD NEGERI BANDUNGREJO 1 MRANGGEN", "SD NEGERI BANDUNGREJO 2 MRANGGEN", "SD NEGERI BANYUMENENG 1",
@@ -831,7 +831,7 @@
         tbody.appendChild(tr);
       });
     }
-    // FUNGSI RENDER REKAP PERINGKAT SEKOLAH DENGAN KOLOM MATEMATIKA, BAHASA INDONESIA, & RATA-RATA
+    // FUNGSI RENDER REKAP PERINGKAT SEKOLAH DINAMIS SESUAI PILIHAN URUTAN MAPEL
     function renderSchoolRankingTable() {
       const pkgVal = document.getElementById('schoolPackageFilter').value;
       const regionVal = document.getElementById('schoolRegionFilter')?.value || 'ALL';
@@ -862,6 +862,43 @@
         data = data.filter(s => !isMranggenSchool(s.school) && !isDempetSchool(s.school) && !isGajahSchool(s.school));
       }
 
+      // Perbarui header tabel sesuai pilihan urutan mapel
+      const thead = document.getElementById('schoolRankTableHead');
+      if (thead) {
+        if (sortSubVal === 'MATEMATIKA') {
+          thead.innerHTML = `
+            <tr class="bg-teal-100/80 text-[11px] font-black text-teal-950 uppercase tracking-wider border-b border-teal-200">
+              <th class="py-3 px-3 text-center w-16">Peringkat</th>
+              <th class="py-3 px-4">Nama Sekolah (SD/MI)</th>
+              <th class="py-3 px-3 text-center">Jumlah Peserta</th>
+              <th class="py-3 px-3 text-center">Rata-rata Matematika</th>
+              <th class="py-3 px-3 text-center">Rata-rata Sekolah</th>
+            </tr>
+          `;
+        } else if (sortSubVal === 'INDONESIA') {
+          thead.innerHTML = `
+            <tr class="bg-teal-100/80 text-[11px] font-black text-teal-950 uppercase tracking-wider border-b border-teal-200">
+              <th class="py-3 px-3 text-center w-16">Peringkat</th>
+              <th class="py-3 px-4">Nama Sekolah (SD/MI)</th>
+              <th class="py-3 px-3 text-center">Jumlah Peserta</th>
+              <th class="py-3 px-3 text-center">Rata-rata Bahasa Indonesia</th>
+              <th class="py-3 px-3 text-center">Rata-rata Sekolah</th>
+            </tr>
+          `;
+        } else {
+          thead.innerHTML = `
+            <tr class="bg-teal-100/80 text-[11px] font-black text-teal-950 uppercase tracking-wider border-b border-teal-200">
+              <th class="py-3 px-3 text-center w-16">Peringkat</th>
+              <th class="py-3 px-4">Nama Sekolah (SD/MI)</th>
+              <th class="py-3 px-3 text-center">Jumlah Peserta</th>
+              <th class="py-3 px-3 text-center">Rata-rata Matematika</th>
+              <th class="py-3 px-3 text-center">Rata-rata Bahasa Indonesia</th>
+              <th class="py-3 px-3 text-center">Rata-rata Sekolah</th>
+            </tr>
+          `;
+        }
+      }
+
       const schoolMap = {};
       data.forEach(s => {
         const sch = s.school || 'Tanpa Sekolah';
@@ -869,31 +906,41 @@
         if (!schoolMap[sch]) {
           schoolMap[sch] = { 
             countSet: new Set(),
+            mathStudents: new Set(),
+            indoStudents: new Set(),
             mathTotal: 0, mathCount: 0,
             indoTotal: 0, indoCount: 0,
             grandTotal: 0, totalExams: 0
           };
         }
-        
-        schoolMap[sch].countSet.add((s.name || '').trim().replace(/\s+/g, ' ').toUpperCase());
+        const normStudent = (s.name || '').trim().replace(/\s+/g, ' ').toUpperCase();
+        schoolMap[sch].countSet.add(normStudent);
         schoolMap[sch].grandTotal += score;
         schoolMap[sch].totalExams += 1;
         if (s.subject && s.subject.toLowerCase().includes('matematika')) {
           schoolMap[sch].mathTotal += score;
           schoolMap[sch].mathCount += 1;
+          schoolMap[sch].mathStudents.add(normStudent);
         } else if (s.subject && s.subject.toLowerCase().includes('indonesia')) {
           schoolMap[sch].indoTotal += score;
           schoolMap[sch].indoCount += 1;
+          schoolMap[sch].indoStudents.add(normStudent);
         }
       });
+
       let arr = Object.keys(schoolMap).map(sch => {
         const item = schoolMap[sch];
         const avgMathNum = item.mathCount > 0 ? Number((item.mathTotal / item.mathCount).toFixed(1)) : null;
         const avgIndoNum = item.indoCount > 0 ? Number((item.indoTotal / item.indoCount).toFixed(1)) : null;
         const avgSchoolNum = item.totalExams > 0 ? Number((item.grandTotal / item.totalExams).toFixed(1)) : 0;
+
+        let displayStudents = item.countSet.size;
+        if (sortSubVal === 'MATEMATIKA') displayStudents = item.mathStudents.size;
+        else if (sortSubVal === 'INDONESIA') displayStudents = item.indoStudents.size;
+
         return {
           school: sch,
-          uniqueStudents: item.countSet.size,
+          uniqueStudents: displayStudents,
           avgMath: avgMathNum !== null ? avgMathNum.toFixed(1) : '-',
           avgIndo: avgIndoNum !== null ? avgIndoNum.toFixed(1) : '-',
           avgMathNum: avgMathNum !== null ? avgMathNum : -1,
@@ -914,24 +961,41 @@
 
       const tbody = document.getElementById('schoolRankTableBody');
       tbody.innerHTML = '';
+      const colSpan = sortSubVal === 'ALL' ? 6 : 5;
       if (arr.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">Belum ada data sekolah untuk filter ini.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-8 text-center text-slate-400">Belum ada data sekolah untuk filter ini.</td></tr>`;
         return;
       }
+
       arr.forEach((sc, idx) => {
         const tr = document.createElement('tr');
         tr.className = "hover:bg-teal-50/50";
-        const hlMath = sortSubVal === 'MATEMATIKA' ? 'bg-teal-100/70 font-black text-teal-950' : 'font-bold text-teal-800';
-        const hlIndo = sortSubVal === 'INDONESIA' ? 'bg-purple-100/70 font-black text-purple-950' : 'font-bold text-purple-800';
-        const hlAll = sortSubVal === 'ALL' ? 'bg-teal-100/60 font-black text-slate-950' : 'font-bold text-slate-700 bg-teal-50/30';
-        tr.innerHTML = `
-          <td class="py-3 px-3 text-center font-bold">${idx + 1}</td>
-          <td class="py-3 px-4 font-black text-slate-900">${sc.school}</td>
-          <td class="py-3 px-3 text-center font-bold">${sc.uniqueStudents} Siswa</td>
-          <td class="py-3 px-3 text-center ${hlMath}">${sc.avgMath}</td>
-          <td class="py-3 px-3 text-center ${hlIndo}">${sc.avgIndo}</td>
-          <td class="py-3 px-3 text-center ${hlAll}">${sc.avgSchool.toFixed(1)}</td>
-        `;
+        if (sortSubVal === 'MATEMATIKA') {
+          tr.innerHTML = `
+            <td class="py-3 px-3 text-center font-bold">${idx + 1}</td>
+            <td class="py-3 px-4 font-black text-slate-900">${sc.school}</td>
+            <td class="py-3 px-3 text-center font-bold">${sc.uniqueStudents} Siswa</td>
+            <td class="py-3 px-3 text-center bg-teal-100/70 font-black text-teal-950">${sc.avgMath}</td>
+            <td class="py-3 px-3 text-center font-bold text-slate-700 bg-teal-50/30">${sc.avgSchool.toFixed(1)}</td>
+          `;
+        } else if (sortSubVal === 'INDONESIA') {
+          tr.innerHTML = `
+            <td class="py-3 px-3 text-center font-bold">${idx + 1}</td>
+            <td class="py-3 px-4 font-black text-slate-900">${sc.school}</td>
+            <td class="py-3 px-3 text-center font-bold">${sc.uniqueStudents} Siswa</td>
+            <td class="py-3 px-3 text-center bg-purple-100/70 font-black text-purple-950">${sc.avgIndo}</td>
+            <td class="py-3 px-3 text-center font-bold text-slate-700 bg-teal-50/30">${sc.avgSchool.toFixed(1)}</td>
+          `;
+        } else {
+          tr.innerHTML = `
+            <td class="py-3 px-3 text-center font-bold">${idx + 1}</td>
+            <td class="py-3 px-4 font-black text-slate-900">${sc.school}</td>
+            <td class="py-3 px-3 text-center font-bold">${sc.uniqueStudents} Siswa</td>
+            <td class="py-3 px-3 text-center font-bold text-teal-800">${sc.avgMath}</td>
+            <td class="py-3 px-3 text-center font-bold text-purple-800">${sc.avgIndo}</td>
+            <td class="py-3 px-3 text-center bg-teal-100/60 font-black text-slate-950">${sc.avgSchool.toFixed(1)}</td>
+          `;
+        }
         tbody.appendChild(tr);
       });
     }
