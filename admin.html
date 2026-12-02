@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google" content="notranslate">
   <title>Admin & Rekapitulasi TKA - Demak</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cinzel:wght@600;700;800;900&display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cinzel:wght@600;700;800;900&display=swap)" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .font-cinzel { font-family: 'Cinzel', serif; }
@@ -198,7 +198,7 @@
             <option value="MRANGGEN">🏫 Kecamatan Mranggen (53 SD)</option>
             <option value="SAYUNG">🏫 Kecamatan Sayung</option>
             <option value="DEMPET">🏫 Kecamatan Dempet (33 SD)</option>
-            <option value="GAJAH">🏫 Kecamatan Gajah (30 SD)</option>
+            <option value="GAJAH">🏫 Kecamatan Gajah (31 SD)</option>
           </select>
           <!-- Dropdown Urutan Mapel -->
           <select id="schoolSubjectSortFilter" onchange="renderSchoolRankingTable()" class="px-3 py-2 text-xs rounded-xl border border-purple-300 font-bold bg-purple-50 text-purple-950 outline-none cursor-pointer">
@@ -474,11 +474,11 @@
     </div>
   </div>
   <script>
-    const FIREBASE_DB_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json";
-    const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json";
+    const FIREBASE_DB_URL = "[https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json](https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json)";
+    const FIREBASE_SETTINGS_URL = "[https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json](https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json)";
     const ADMIN_AUTH = { username: "siekeguruan", password: "#Robocop86" };
     
-    // DAFTAR GABUNGAN SEKOLAH MRANGGEN & SAYUNG
+    // DAFTAR GABUNGAN SEKOLAH MRANGGEN, SAYUNG, DEMPET & GAJAH
     const LIST_SEKOLAH_GABUNGAN = [
       // KECAMATAN MRANGGEN
       "SD NEGERI BANDUNGREJO 1 MRANGGEN", "SD NEGERI BANDUNGREJO 2 MRANGGEN", "SD NEGERI BANYUMENENG 1",
@@ -517,17 +517,17 @@
       "SD NEGERI KUNIR 1", "SD NEGERI KUNIR 2", "SD NEGERI KUWU 1",
       "SD NEGERI MERAK 1", "SD NEGERI MERAK 2", "SD NEGERI SIDOMULYO 1",
       "SD NEGERI SIDOMULYO 2", "SD NEGERI SIDOMULYO 3", "SDS I UNGGULAN HUBBUL WATHAN",
-      // WILAYAH KECAMATAN GAJAH (30 SD)
+      // WILAYAH KECAMATAN GAJAH (31 SD)
       "SD NEGERI MOJOSIMO", "SD NEGERI KEDONDONG 1", "SD NEGERI GAJAH 2",
       "SD NEGERI WILALUNG 3", "SD NEGERI KEDONDONG 3", "SD NEGERI SAMBIROTO",
       "SD NEGERI JATISONO 1", "SD NEGERI TANJUNGANYAR 2", "SD NEGERI WILALUNG 2",
-      "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI GEDANGALAS 2", "SD NEGERI SARI 1",
-      "SD NEGERI SURODADI", "SD NEGERI KEDONDONG 2", "SD NEGERI BANJARSARI 1",
+      "SD NEGERI TLOGOPANDOGAN 1", "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI GEDANGALAS 2", "SD NEGERI SARI 1",
+      "SD NEGERI SURODADI", "SD NEGERI KEDONDONG 2", "SD NEGERI BANJARSARI 1 GAJAH",
       "SD NEGERI GEDANGALAS 1", "SD NEGERI GEDANGALAS 3", "SD NEGERI BOYOLALI",
       "SD NEGERI MLATIHARJO 1", "SD NEGERI GAJAH 1", "SD NEGERI MLATIHARJO 2",
       "SD NEGERI SAMBUNG 1", "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2",
       "SD NEGERI MLEKANG 3", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI MLEKANG 2",
-      "SD NEGERI SARI 2", "SD NEGERI TAMBIREJO", "SD NEGERI BANJARSARI 2"
+      "SD NEGERI SARI 2", "SD NEGERI TAMBIREJO", "SD NEGERI BANJARSARI 2 GAJAH"
     ];
     const LIST_SD_MRANGGEN = new Set([
       "SD NEGERI BANDUNGREJO 1 MRANGGEN", "SD NEGERI BANDUNGREJO 2 MRANGGEN", "SD NEGERI BANYUMENENG 1",
@@ -578,13 +578,13 @@
       "SD NEGERI MOJOSIMO", "SD NEGERI KEDONDONG 1", "SD NEGERI GAJAH 2",
       "SD NEGERI WILALUNG 3", "SD NEGERI KEDONDONG 3", "SD NEGERI SAMBIROTO",
       "SD NEGERI JATISONO 1", "SD NEGERI TANJUNGANYAR 2", "SD NEGERI WILALUNG 2",
-      "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI GEDANGALAS 2", "SD NEGERI SARI 1",
-      "SD NEGERI SURODADI", "SD NEGERI KEDONDONG 2", "SD NEGERI BANJARSARI 1",
+      "SD NEGERI TLOGOPANDOGAN 1", "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI GEDANGALAS 2", "SD NEGERI SARI 1",
+      "SD NEGERI SURODADI", "SD NEGERI KEDONDONG 2", "SD NEGERI BANJARSARI 1 GAJAH",
       "SD NEGERI GEDANGALAS 1", "SD NEGERI GEDANGALAS 3", "SD NEGERI BOYOLALI",
       "SD NEGERI MLATIHARJO 1", "SD NEGERI GAJAH 1", "SD NEGERI MLATIHARJO 2",
       "SD NEGERI SAMBUNG 1", "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2",
       "SD NEGERI MLEKANG 3", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI MLEKANG 2",
-      "SD NEGERI SARI 2", "SD NEGERI TAMBIREJO", "SD NEGERI BANJARSARI 2"
+      "SD NEGERI SARI 2", "SD NEGERI TAMBIREJO", "SD NEGERI BANJARSARI 2 GAJAH"
     ]);
     function isGajahSchool(sch) {
       return LIST_SD_GAJAH.has((sch || '').trim().toUpperCase());
@@ -1163,7 +1163,7 @@
         { key: 'MRANGGEN', label: 'Kecamatan Mranggen', totalSchoolsRef: 53, badgeBg: 'bg-teal-100 text-teal-900', border: 'border-teal-200' },
         { key: 'SAYUNG', label: 'Kecamatan Sayung', totalSchoolsRef: 33, badgeBg: 'bg-sky-100 text-sky-900', border: 'border-sky-200' },
         { key: 'DEMPET', label: 'Kecamatan Dempet', totalSchoolsRef: 33, badgeBg: 'bg-emerald-100 text-emerald-900', border: 'border-emerald-200' },
-        { key: 'GAJAH', label: 'Kecamatan Gajah', totalSchoolsRef: 30, badgeBg: 'bg-indigo-100 text-indigo-900', border: 'border-indigo-200' }
+        { key: 'GAJAH', label: 'Kecamatan Gajah', totalSchoolsRef: 31, badgeBg: 'bg-indigo-100 text-indigo-900', border: 'border-indigo-200' }
       ];
 
       const statsMap = {};
@@ -1574,7 +1574,7 @@ function renderCheatTable() {
       
       const targetSubName = currentAdminSubject === 'matematika' ? 'MATEMATIKA' : 'BAHASA INDONESIA';
       const pkgText = selectedPackageFilter === 'ALL' ? 'SEMUA PAKET' : selectedPackageFilter.toUpperCase();
-      const schoolVal = document.getElementById('adminFilterSchool').value || 'SEMUA SEKOLAH (MRANGGEN & SAYUNG)';
+      const schoolVal = document.getElementById('adminFilterSchool').value || 'SEMUA SEKOLAH (MRANGGEN, SAYUNG, DEMPET & GAJAH)';
       
       const options = { day: 'numeric', month: 'long', year: 'numeric' };
       const todayFormatted = new Date().toLocaleDateString('id-ID', options);
