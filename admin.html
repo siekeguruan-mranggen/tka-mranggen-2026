@@ -110,6 +110,7 @@
     <div class="flex flex-wrap items-center gap-2 border-b border-teal-200 pb-2 no-print">
       <button onclick="switchViewMode('students')" id="tabBtnStudents" class="px-4 py-2 font-black text-xs rounded-xl bg-teal-600 text-white shadow-sm transition cursor-pointer">📋 Rekap Nilai Siswa</button>
       <button onclick="switchViewMode('schools')" id="tabBtnSchools" class="px-4 py-2 font-bold text-xs rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">🏫 Rekap Peringkat SD</button>
+      <button onclick="switchViewMode('districts')" id="tabBtnDistricts" class="px-4 py-2 font-bold text-xs rounded-xl bg-slate-100 hover:bg-slate-200 text-indigo-700 transition cursor-pointer">📈 Perbandingan Kecamatan</button>
       <button onclick="switchViewMode('analysis')" id="tabBtnAnalysis" class="px-4 py-2 font-bold text-xs rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">📊 Analisis Butir Soal</button>
       <button onclick="switchViewMode('cheats')" id="tabBtnCheats" class="px-4 py-2 font-bold text-xs rounded-xl bg-slate-100 hover:bg-slate-200 text-rose-700 transition cursor-pointer">🚨 Log Anti-Curang</button>
     </div>
@@ -250,15 +251,111 @@
         </div>
       </div>
     </div>
+    <!-- VIEW 2B: PERBANDINGAN RATA-RATA KECAMATAN -->
+    <div id="viewDistrictsSection" class="hidden bg-white rounded-3xl border border-teal-200/80 shadow-md p-6 space-y-5">
+      <!-- KOP CETAK PERBANDINGAN KECAMATAN -->
+      <div class="hidden print:block border-b-2 border-slate-900 pb-3 mb-4 text-center">
+        <h2 class="text-base font-black uppercase tracking-wider text-slate-900">PEMERINTAH KABUPATEN DEMAK</h2>
+        <h3 class="text-sm font-black uppercase text-slate-800">PERBANDINGAN CAPAIAN RATA-RATA TKA ANTAR-KECAMATAN</h3>
+        <p class="text-xs text-slate-700 font-bold mt-1" id="printDistrictReportSubtitle">Paket: Semua Paket • Tahun Pelajaran 2026</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+        <div>
+          <h3 class="text-base font-black text-slate-900">Grafik Perbandingan Rata-Rata Antar-Kecamatan</h3>
+          <p class="text-xs text-slate-500">Bandingkan rata-rata nilai Matematika, Bahasa Indonesia, dan Gabungan untuk Kecamatan Mranggen, Sayung, Dempet, dan Gajah.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="districtSubjectFilter" onchange="renderDistrictComparison()" class="px-3 py-2 text-xs rounded-xl border border-purple-300 font-bold bg-purple-50 text-purple-950 outline-none cursor-pointer">
+            <option value="ALL">📊 Tampilan: Semua (Gabungan, Mat & B. Indo)</option>
+            <option value="GABUNGAN">🏆 Fokus: Rata-rata Gabungan</option>
+            <option value="MATEMATIKA">📐 Fokus: Mapel Matematika</option>
+            <option value="INDONESIA">📖 Fokus: Mapel Bahasa Indonesia</option>
+          </select>
+          <select id="districtPackageFilter" onchange="renderDistrictComparison()" class="px-3 py-2 text-xs rounded-xl border border-teal-300 font-bold bg-teal-50 text-teal-900 outline-none cursor-pointer">
+            <option value="ALL">📦 Semua Paket / Try Out</option>
+            <option value="UJICOBA">Ujicoba (MAT)</option>
+            <option value="SERI_1">Paket 1 / Try Out 1</option>
+            <option value="SERI_2">Paket 2 / Try Out 2</option>
+            <option value="SERI_3">Paket 3 / Try Out 3</option>
+            <option value="SERI_4">Paket 4 / Try Out 4</option>
+            <option value="SERI_5">Paket 5 / Try Out 5</option>
+          </select>
+          <button onclick="printDistrictComparison()" class="px-3.5 py-2 rounded-xl text-xs font-black bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+            🖨️ Cetak Grafik
+          </button>
+        </div>
+      </div>
+
+      <!-- KARTU RINGKASAN 4 KECAMATAN -->
+      <div id="districtSummaryCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- DIAGRAM BATANG VISUAL -->
+      <div class="bg-gradient-to-br from-sky-50/70 via-white to-teal-50/70 rounded-2xl border border-teal-100 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-3">
+          <span class="text-xs font-black uppercase tracking-wider text-slate-700">Diagram Batang Perbandingan Nilai (Skala 0 – 100)</span>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-teal-500 inline-block"></span> Matematika</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-500 inline-block"></span> Bahasa Indonesia</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span> Rata-rata Gabungan</span>
+          </div>
+        </div>
+        <div id="districtBarChartContainer" class="space-y-5"></div>
+      </div>
+
+      <!-- TABEL RINGKASAN KECAMATAN -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-teal-100/80 text-[11px] font-black text-teal-950 uppercase tracking-wider border-b border-teal-200">
+              <th class="py-3 px-3 text-center w-16">Peringkat</th>
+              <th class="py-3 px-4">Kecamatan</th>
+              <th class="py-3 px-3 text-center">SD Masuk Data</th>
+              <th class="py-3 px-3 text-center">Total Peserta</th>
+              <th class="py-3 px-3 text-center">Rata-rata Matematika</th>
+              <th class="py-3 px-3 text-center">Rata-rata Bahasa Indonesia</th>
+              <th class="py-3 px-3 text-center">Rata-rata Gabungan</th>
+            </tr>
+          </thead>
+          <tbody id="districtTableBody" class="text-xs divide-y divide-slate-100 text-slate-700"></tbody>
+        </table>
+      </div>
+
+      <!-- TTD PENGESAHAN CETAK PERBANDINGAN KECAMATAN -->
+      <div class="hidden print:block pt-8 mt-6" style="page-break-inside: avoid;">
+        <div class="flex justify-end pr-12 text-slate-900">
+          <div class="text-left space-y-1">
+            <p class="text-xs" id="printDistrictDatePlace">Demak, ...</p>
+            <p class="text-xs font-bold">Admin TKA</p>
+            <p class="text-xs font-bold pt-1">TTD</p>
+            <div class="h-10"></div>
+            <p class="font-black text-xs underline">Muhammad Imam Suwiji, S.Pd.SD.,M.Pd.</p>
+            <p class="text-[11px] font-bold">NIP. 198605112009031003</p>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- VIEW 3: ANALISIS BUTIR SOAL -->
     <div id="viewAnalysisSection" class="hidden bg-white rounded-3xl border border-teal-200/80 shadow-md p-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h3 class="text-base font-black text-slate-900">Analisis Butir Soal Berdasarkan Tingkat Kesulitan</h3>
-          <p class="text-xs text-slate-500">Menampilkan daya serap peserta per nomor soal berdasarkan filter mapel & paket.</p>
-        </div>
-        <select id="analysisPackageFilter" onchange="renderItemAnalysisTable()" class="px-3 py-2 text-xs rounded-xl border border-teal-300 font-bold bg-teal-50 text-teal-900 outline-none cursor-pointer"></select>
+      <!-- KOP CETAK ANALISIS BUTIR SOAL -->
+      <div class="hidden print:block border-b-2 border-slate-900 pb-3 mb-4 text-center">
+        <h2 class="text-base font-black uppercase tracking-wider text-slate-900">PEMERINTAH KABUPATEN DEMAK</h2>
+        <h3 class="text-sm font-black uppercase text-slate-800" id="printAnalysisReportTitle">ANALISIS BUTIR SOAL TKA (NO. 1 - 30)</h3>
+        <p class="text-xs text-slate-700 font-bold mt-1" id="printAnalysisReportSubtitle">Tahun Pelajaran 2026</p>
       </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+        <div>
+          <h3 class="text-base font-black text-slate-900">Analisis Butir Soal Per Paket (Soal No. 1 s.d. 30)</h3>
+          <p class="text-xs text-slate-500">Menampilkan jumlah siswa yang menjawab benar dari total keseluruhan peserta pada paket terpilih.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="analysisPackageFilter" onchange="renderItemAnalysisTable()" class="px-3 py-2 text-xs rounded-xl border border-teal-300 font-bold bg-teal-50 text-teal-900 outline-none cursor-pointer"></select>
+          <button onclick="printItemAnalysis()" class="px-3.5 py-2 rounded-xl text-xs font-black bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+            🖨️ Cetak Analisis
+          </button>
+        </div>
+      </div>
+      <div id="analysisSummaryBanner" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
@@ -381,7 +478,7 @@
     const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json";
     const ADMIN_AUTH = { username: "siekeguruan", password: "#Robocop86" };
     
-    // DAFTAR GABUNGAN SEKOLAH MRANGGEN, SAYUNG, DEMPET & GAJAH
+    // DAFTAR GABUNGAN SEKOLAH MRANGGEN & SAYUNG
     const LIST_SEKOLAH_GABUNGAN = [
       // KECAMATAN MRANGGEN
       "SD NEGERI BANDUNGREJO 1 MRANGGEN", "SD NEGERI BANDUNGREJO 2 MRANGGEN", "SD NEGERI BANYUMENENG 1",
@@ -734,14 +831,17 @@
       const sel = document.getElementById('analysisPackageFilter');
       if (!sel) return;
       const keys = currentAdminSubject === 'matematika'
-        ? ["ALL", "Ujicoba", "Paket 1", "Paket 2", "Paket 3", "Paket 4", "Paket 5"]
-        : ["ALL", "Try Out 1", "Try Out 2", "Try Out 3", "Try Out 4", "Try Out 5"];
-      sel.innerHTML = keys.map(k => `<option value="${k}">${k === 'ALL' ? '📦 Semua Paket' : k}</option>`).join('');
+        ? ["Paket 1", "Paket 2", "Paket 3", "Paket 4", "Paket 5", "Ujicoba", "ALL"]
+        : ["Try Out 1", "Try Out 2", "Try Out 3", "Try Out 4", "Try Out 5", "ALL"];
+      sel.innerHTML = keys.map(k => `<option value="${k}">${k === 'ALL' ? '📦 Gabungan Semua Paket' : '📦 ' + k}</option>`).join('');
     }
     function switchViewMode(mode) {
       currentViewMode = mode;
-      ['viewStudentsSection', 'viewSchoolsSection', 'viewAnalysisSection', 'viewCheatsSection'].forEach(id => document.getElementById(id).classList.add('hidden'));
-      ['tabBtnStudents', 'tabBtnSchools', 'tabBtnAnalysis', 'tabBtnCheats'].forEach(id => {
+      ['viewStudentsSection', 'viewSchoolsSection', 'viewDistrictsSection', 'viewAnalysisSection', 'viewCheatsSection'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      ['tabBtnStudents', 'tabBtnSchools', 'tabBtnDistricts', 'tabBtnAnalysis', 'tabBtnCheats'].forEach(id => {
         const el = document.getElementById(id);
         if(el) el.className = "px-4 py-2 font-bold text-xs rounded-xl bg-slate-100 text-slate-700 cursor-pointer";
       });
@@ -753,6 +853,10 @@
         document.getElementById('viewSchoolsSection').classList.remove('hidden');
         document.getElementById('tabBtnSchools').className = "px-4 py-2 font-black text-xs rounded-xl bg-teal-600 text-white shadow-sm cursor-pointer";
         renderSchoolRankingTable();
+      } else if (mode === 'districts') {
+        document.getElementById('viewDistrictsSection').classList.remove('hidden');
+        document.getElementById('tabBtnDistricts').className = "px-4 py-2 font-black text-xs rounded-xl bg-indigo-600 text-white shadow-sm cursor-pointer";
+        renderDistrictComparison();
       } else if (mode === 'analysis') {
         document.getElementById('viewAnalysisSection').classList.remove('hidden');
         document.getElementById('tabBtnAnalysis').className = "px-4 py-2 font-black text-xs rounded-xl bg-teal-600 text-white shadow-sm cursor-pointer";
@@ -766,6 +870,7 @@
     function renderAdminDashboard() {
       if (currentViewMode === 'students') renderAdminTable();
       else if (currentViewMode === 'schools') renderSchoolRankingTable();
+      else if (currentViewMode === 'districts') renderDistrictComparison();
       else if (currentViewMode === 'analysis') renderItemAnalysisTable();
       else if (currentViewMode === 'cheats') renderCheatTable();
     }
@@ -1027,10 +1132,246 @@
       setTimeout(() => window.print(), 250);
     }
     
-function renderItemAnalysisTable() {
+    function getSchoolDistrict(sch) {
+      if (isMranggenSchool(sch)) return 'MRANGGEN';
+      if (isDempetSchool(sch)) return 'DEMPET';
+      if (isGajahSchool(sch)) return 'GAJAH';
+      return 'SAYUNG';
+    }
+
+    function renderDistrictComparison() {
+      const pkgVal = document.getElementById('districtPackageFilter')?.value || 'ALL';
+      const subMode = document.getElementById('districtSubjectFilter')?.value || 'ALL';
+
+      const SERIES_MAP = {
+        "UJICOBA": ["ujicoba"],
+        "SERI_1": ["paket 1", "try out 1", "tryout 1"],
+        "SERI_2": ["paket 2", "try out 2", "tryout 2"],
+        "SERI_3": ["paket 3", "try out 3", "tryout 3"],
+        "SERI_4": ["paket 4", "try out 4", "tryout 4"],
+        "SERI_5": ["paket 5", "try out 5", "tryout 5"]
+      };
+
+      let data = globalSubmissions;
+      if (pkgVal !== 'ALL') {
+        const upperPkg = pkgVal.toUpperCase();
+        const allowedPkgs = SERIES_MAP[upperPkg] || [pkgVal.toLowerCase()];
+        data = data.filter(s => allowedPkgs.includes((s.package || '').trim().toLowerCase()));
+      }
+
+      const districtsMeta = [
+        { key: 'MRANGGEN', label: 'Kecamatan Mranggen', totalSchoolsRef: 53, badgeBg: 'bg-teal-100 text-teal-900', border: 'border-teal-200' },
+        { key: 'SAYUNG', label: 'Kecamatan Sayung', totalSchoolsRef: 33, badgeBg: 'bg-sky-100 text-sky-900', border: 'border-sky-200' },
+        { key: 'DEMPET', label: 'Kecamatan Dempet', totalSchoolsRef: 33, badgeBg: 'bg-emerald-100 text-emerald-900', border: 'border-emerald-200' },
+        { key: 'GAJAH', label: 'Kecamatan Gajah', totalSchoolsRef: 30, badgeBg: 'bg-indigo-100 text-indigo-900', border: 'border-indigo-200' }
+      ];
+
+      const statsMap = {};
+      districtsMeta.forEach(d => {
+        statsMap[d.key] = {
+          ...d,
+          schoolsSet: new Set(),
+          studentsSet: new Set(),
+          mathTotal: 0, mathCount: 0,
+          indoTotal: 0, indoCount: 0,
+          grandTotal: 0, totalExams: 0
+        };
+      });
+
+      data.forEach(s => {
+        const distKey = getSchoolDistrict(s.school);
+        const st = statsMap[distKey];
+        if (!st) return;
+        const score = getNormalizedScore(s);
+        const schNorm = (s.school || '').trim().toUpperCase();
+        const stuNorm = `${schNorm}__${(s.name || '').trim().replace(/\s+/g, ' ').toUpperCase()}`;
+
+        st.schoolsSet.add(schNorm);
+        st.studentsSet.add(stuNorm);
+        st.grandTotal += score;
+        st.totalExams += 1;
+
+        if (s.subject && s.subject.toLowerCase().includes('matematika')) {
+          st.mathTotal += score;
+          st.mathCount += 1;
+        } else if (s.subject && s.subject.toLowerCase().includes('indonesia')) {
+          st.indoTotal += score;
+          st.indoCount += 1;
+        }
+      });
+
+      const districtList = districtsMeta.map(d => {
+        const st = statsMap[d.key];
+        const avgMath = st.mathCount > 0 ? Number((st.mathTotal / st.mathCount).toFixed(1)) : null;
+        const avgIndo = st.indoCount > 0 ? Number((st.indoTotal / st.indoCount).toFixed(1)) : null;
+        const avgAll = st.totalExams > 0 ? Number((st.grandTotal / st.totalExams).toFixed(1)) : null;
+        return {
+          key: st.key,
+          label: st.label,
+          totalSchoolsRef: st.totalSchoolsRef,
+          badgeBg: st.badgeBg,
+          border: st.border,
+          schoolCount: st.schoolsSet.size,
+          studentCount: st.studentsSet.size,
+          avgMath,
+          avgIndo,
+          avgAll,
+          mathCount: st.mathCount,
+          indoCount: st.indoCount
+        };
+      });
+
+      // Urutkan kecamatan berdasarkan fokus yang dipilih
+      const sortedDistricts = [...districtList].sort((a, b) => {
+        const getVal = (item) => {
+          if (subMode === 'MATEMATIKA') return item.avgMath !== null ? item.avgMath : -1;
+          if (subMode === 'INDONESIA') return item.avgIndo !== null ? item.avgIndo : -1;
+          return item.avgAll !== null ? item.avgAll : -1;
+        };
+        return getVal(b) - getVal(a);
+      });
+
+      // 1. Render Kartu Ringkasan 4 Kecamatan
+      const cardsEl = document.getElementById('districtSummaryCards');
+      if (cardsEl) {
+        cardsEl.innerHTML = sortedDistricts.map((d, idx) => {
+          const mainScore = subMode === 'MATEMATIKA'
+            ? (d.avgMath !== null ? d.avgMath.toFixed(1) : '-')
+            : (subMode === 'INDONESIA'
+              ? (d.avgIndo !== null ? d.avgIndo.toFixed(1) : '-')
+              : (d.avgAll !== null ? d.avgAll.toFixed(1) : '-'));
+          const mainLabel = subMode === 'MATEMATIKA'
+            ? 'Rata-rata Matematika'
+            : (subMode === 'INDONESIA' ? 'Rata-rata B. Indonesia' : 'Rata-rata Gabungan');
+          return `
+            <div class="p-4 rounded-2xl border ${d.border} bg-white shadow-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black ${d.badgeBg}">#${idx + 1} ${d.label}</span>
+                <span class="text-[11px] font-bold text-slate-500">${d.schoolCount}/${d.totalSchoolsRef} SD</span>
+              </div>
+              <div class="my-1">
+                <span class="text-3xl font-black text-slate-900">${mainScore}</span>
+                <span class="block text-[11px] font-bold text-slate-500">${mainLabel} • ${d.studentCount} Peserta</span>
+              </div>
+              <div class="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold">
+                <span class="text-teal-700">Mat: ${d.avgMath !== null ? d.avgMath.toFixed(1) : '-'}</span>
+                <span class="text-purple-700">B.Indo: ${d.avgIndo !== null ? d.avgIndo.toFixed(1) : '-'}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. Render Diagram Batang Horizontal
+      const chartEl = document.getElementById('districtBarChartContainer');
+      if (chartEl) {
+        chartEl.innerHTML = sortedDistricts.map((d, idx) => {
+          const mVal = d.avgMath !== null ? d.avgMath : 0;
+          const iVal = d.avgIndo !== null ? d.avgIndo : 0;
+          const gVal = d.avgAll !== null ? d.avgAll : 0;
+
+          let barsHtml = '';
+          if (subMode === 'ALL' || subMode === 'MATEMATIKA') {
+            barsHtml += `
+              <div class="flex items-center gap-3">
+                <span class="w-24 text-[11px] font-bold text-teal-800 shrink-0">Matematika</span>
+                <div class="flex-1 bg-slate-200/80 rounded-full h-4 overflow-hidden">
+                  <div class="bg-teal-500 h-4 rounded-full transition-all duration-500" style="width: ${Math.min(100, mVal)}%"></div>
+                </div>
+                <span class="w-12 text-right text-xs font-black text-teal-900">${d.avgMath !== null ? d.avgMath.toFixed(1) : '-'}</span>
+              </div>
+            `;
+          }
+          if (subMode === 'ALL' || subMode === 'INDONESIA') {
+            barsHtml += `
+              <div class="flex items-center gap-3">
+                <span class="w-24 text-[11px] font-bold text-purple-800 shrink-0">B. Indonesia</span>
+                <div class="flex-1 bg-slate-200/80 rounded-full h-4 overflow-hidden">
+                  <div class="bg-purple-500 h-4 rounded-full transition-all duration-500" style="width: ${Math.min(100, iVal)}%"></div>
+                </div>
+                <span class="w-12 text-right text-xs font-black text-purple-900">${d.avgIndo !== null ? d.avgIndo.toFixed(1) : '-'}</span>
+              </div>
+            `;
+          }
+          if (subMode === 'ALL' || subMode === 'GABUNGAN') {
+            barsHtml += `
+              <div class="flex items-center gap-3">
+                <span class="w-24 text-[11px] font-bold text-amber-800 shrink-0">Gabungan</span>
+                <div class="flex-1 bg-slate-200/80 rounded-full h-4 overflow-hidden">
+                  <div class="bg-amber-500 h-4 rounded-full transition-all duration-500" style="width: ${Math.min(100, gVal)}%"></div>
+                </div>
+                <span class="w-12 text-right text-xs font-black text-amber-900">${d.avgAll !== null ? d.avgAll.toFixed(1) : '-'}</span>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-slate-800 text-white font-black text-xs flex items-center justify-center">${idx + 1}</span>
+                  <span class="font-black text-sm text-slate-900">${d.label}</span>
+                </div>
+                <span class="text-xs font-bold text-slate-500">${d.schoolCount} SD Aktif • ${d.studentCount} Peserta</span>
+              </div>
+              <div class="space-y-2 pt-1">${barsHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. Render Tabel Ringkasan Kecamatan
+      const tbody = document.getElementById('districtTableBody');
+      if (tbody) {
+        tbody.innerHTML = sortedDistricts.map((d, idx) => `
+          <tr class="hover:bg-teal-50/50">
+            <td class="py-3 px-3 text-center font-bold">${idx + 1}</td>
+            <td class="py-3 px-4 font-black text-slate-900">${d.label}</td>
+            <td class="py-3 px-3 text-center font-bold">${d.schoolCount} / ${d.totalSchoolsRef} SD</td>
+            <td class="py-3 px-3 text-center font-bold">${d.studentCount} Siswa</td>
+            <td class="py-3 px-3 text-center font-bold text-teal-800">${d.avgMath !== null ? d.avgMath.toFixed(1) : '-'}</td>
+            <td class="py-3 px-3 text-center font-bold text-purple-800">${d.avgIndo !== null ? d.avgIndo.toFixed(1) : '-'}</td>
+            <td class="py-3 px-3 text-center bg-amber-50/70 font-black text-slate-950">${d.avgAll !== null ? d.avgAll.toFixed(1) : '-'}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function printDistrictComparison() {
+      document.body.classList.remove('mode-cert');
+      document.body.classList.add('mode-table');
+      const pkgVal = document.getElementById('districtPackageFilter')?.value || 'ALL';
+      const PKG_PRINT_MAP = {
+        "UJICOBA": "UJICOBA",
+        "SERI_1": "PAKET 1 / TRY OUT 1",
+        "SERI_2": "PAKET 2 / TRY OUT 2",
+        "SERI_3": "PAKET 3 / TRY OUT 3",
+        "SERI_4": "PAKET 4 / TRY OUT 4",
+        "SERI_5": "PAKET 5 / TRY OUT 5"
+      };
+      const pkgText = pkgVal === 'ALL' ? 'SEMUA PAKET / TRY OUT' : (PKG_PRINT_MAP[pkgVal.toUpperCase()] || pkgVal.toUpperCase());
+      document.getElementById('printDistrictReportSubtitle').innerText = `Paket: ${pkgText} • Tahun Pelajaran 2026`;
+      const options = { day: 'numeric', month: 'long', year: 'numeric' };
+      document.getElementById('printDistrictDatePlace').innerText = `Demak, ${new Date().toLocaleDateString('id-ID', options)}`;
+      setTimeout(() => window.print(), 250);
+    }
+
+    function printItemAnalysis() {
+      document.body.classList.remove('mode-cert');
+      document.body.classList.add('mode-table');
+      const targetSub = currentAdminSubject === 'matematika' ? 'MATEMATIKA' : 'BAHASA INDONESIA';
+      const pkgFilter = document.getElementById('analysisPackageFilter')?.value || 'ALL';
+      const pkgText = pkgFilter === 'ALL' ? 'GABUNGAN SEMUA PAKET' : pkgFilter.toUpperCase();
+      document.getElementById('printAnalysisReportTitle').innerText = `ANALISIS BUTIR SOAL TKA ${targetSub} (NO. 1 - 30)`;
+      document.getElementById('printAnalysisReportSubtitle').innerText = `Paket: ${pkgText} • Tahun Pelajaran 2026`;
+      setTimeout(() => window.print(), 250);
+    }
+
+    function renderItemAnalysisTable() {
       const targetSub = currentAdminSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
       const pkgFilter = document.getElementById('analysisPackageFilter')?.value || 'ALL';
       const tbody = document.getElementById('analysisTableBody');
+      const summaryBanner = document.getElementById('analysisSummaryBanner');
       tbody.innerHTML = '';
 
       const allSubPkg = globalSubmissions.filter(s =>
@@ -1040,6 +1381,32 @@ function renderItemAnalysisTable() {
 
       let data = allSubPkg.filter(s => s.detailAnswers && typeof s.detailAnswers === 'object' && Object.keys(s.detailAnswers).length > 0);
 
+      if (summaryBanner) {
+        const totalPesertaAll = allSubPkg.length;
+        const totalRinci = data.length;
+        const avgNilai = totalPesertaAll > 0
+          ? (allSubPkg.reduce((acc, s) => acc + getNormalizedScore(s), 0) / totalPesertaAll).toFixed(1)
+          : '0.0';
+        summaryBanner.innerHTML = `
+          <div class="p-3 rounded-2xl bg-teal-50 border border-teal-200">
+            <span class="block text-[10px] font-bold uppercase text-teal-700">Mapel & Paket</span>
+            <span class="text-xs font-black text-teal-950">${targetSub} • ${pkgFilter === 'ALL' ? 'Semua Paket' : pkgFilter}</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200">
+            <span class="block text-[10px] font-bold uppercase text-sky-700">Total Peserta Paket Ini</span>
+            <span class="text-sm font-black text-sky-950">${totalPesertaAll} Siswa</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <span class="block text-[10px] font-bold uppercase text-emerald-700">Data Rincian Per Nomor</span>
+            <span class="text-sm font-black text-emerald-950">${totalRinci} Siswa</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+            <span class="block text-[10px] font-bold uppercase text-amber-700">Rata-Rata Nilai Paket</span>
+            <span class="text-sm font-black text-amber-950">${avgNilai}</span>
+          </div>
+        `;
+      }
+
       // Fallback bila data lama tidak punya detailAnswers namun punya rawScore & maxRawScore
       if (data.length === 0 && allSubPkg.length > 0) {
         const totalPeserta = allSubPkg.length;
@@ -1047,7 +1414,7 @@ function renderItemAnalysisTable() {
         const rataBenar = allSubPkg.reduce((acc, s) => acc + (Number(s.rawScore) || 0), 0) / totalPeserta;
         const estimasiBenarPerSoal = Math.min(totalPeserta, Math.max(0, Math.round(rataBenar)));
 
-        tbody.innerHTML = `<tr><td colspan="5" class="py-2.5 px-4 bg-amber-50 text-amber-900 text-[11px] font-semibold">ℹ️ Data Try Out 2 lama belum menyimpan rincian per nomor soal (<code>detailAnswers</code>). Berikut estimasi rata-rata dari <b>${totalPeserta} peserta</b> (peserta baru setelah pembaruan akan tercatat per nomor soal):</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-2.5 px-4 bg-amber-50 text-amber-900 text-[11px] font-semibold">ℹ️ Data lama pada paket ini belum menyimpan rincian per nomor soal (<code>detailAnswers</code>). Berikut estimasi rata-rata dari <b>${totalPeserta} peserta</b> (peserta yang mengerjakan setelah pembaruan akan tercatat rincian per nomor 1–30):</td></tr>`;
 
         for (let num = 1; num <= maxSoal; num++) {
           const pct = Math.round((estimasiBenarPerSoal / totalPeserta) * 100);
@@ -1061,7 +1428,7 @@ function renderItemAnalysisTable() {
           tr.innerHTML = `
             <td class="py-2.5 px-3 text-center font-black">${num}</td>
             <td class="py-2.5 px-4 font-semibold text-slate-700">Butir Soal No. ${num} (Estimasi Nilai Mentah)</td>
-            <td class="py-2.5 px-3 text-center font-bold">~${estimasiBenarPerSoal} / ${totalPeserta} Siswa</td>
+            <td class="py-2.5 px-3 text-center font-bold">~${estimasiBenarPerSoal} dari ${totalPeserta} Siswa</td>
             <td class="py-2.5 px-3 text-center font-black text-teal-800">${pct}%</td>
             <td class="py-2.5 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-black ${badgeClass}">${kategori}</span></td>
           `;
@@ -1075,7 +1442,16 @@ function renderItemAnalysisTable() {
         return;
       }
 
+      // Pastikan nomor 1 sampai 30 selalu terinisialisasi berurutan
       const itemStats = {};
+      for (let n = 1; n <= 30; n++) {
+        itemStats[n] = {
+          correctCount: 0,
+          totalCount: 0,
+          topic: `Indikator Soal No. ${n}`
+        };
+      }
+
       data.forEach(s => {
         const details = s.detailAnswers || {};
         Object.keys(details).forEach(qId => {
@@ -1100,7 +1476,8 @@ function renderItemAnalysisTable() {
       const sortedNums = Object.keys(itemStats).map(Number).sort((a, b) => a - b);
       sortedNums.forEach(num => {
         const st = itemStats[num];
-        const pct = st.totalCount > 0 ? Math.round((st.correctCount / st.totalCount) * 100) : 0;
+        const totalResponden = st.totalCount > 0 ? st.totalCount : data.length;
+        const pct = totalResponden > 0 ? Math.round((st.correctCount / totalResponden) * 100) : 0;
         let kategori = 'Sedang';
         let badgeClass = 'bg-amber-100 text-amber-800';
         if (pct >= 75) {
@@ -1116,14 +1493,13 @@ function renderItemAnalysisTable() {
         tr.innerHTML = `
           <td class="py-2.5 px-3 text-center font-black">${num}</td>
           <td class="py-2.5 px-4 font-semibold text-slate-800">${st.topic}</td>
-          <td class="py-2.5 px-3 text-center font-bold">${st.correctCount} / ${st.totalCount} Siswa</td>
+          <td class="py-2.5 px-3 text-center font-bold">${st.correctCount} dari ${totalResponden} Siswa</td>
           <td class="py-2.5 px-3 text-center font-black text-teal-800">${pct}%</td>
           <td class="py-2.5 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-black ${badgeClass}">${kategori}</span></td>
         `;
         tbody.appendChild(tr);
       });
     }
-    
 function renderCheatTable() {
       const targetSub = currentAdminSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
       const violators = globalSubmissions.filter(s =>
