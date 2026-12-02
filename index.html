@@ -51,6 +51,7 @@
       </div>
     </div>
   </header>
+
   <!-- CONTAINER UTAMA -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
     
@@ -97,6 +98,7 @@
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
+
     <!-- SCREEN 0.5: PILIH PAKET SOAL -->
     <div id="viewPackages" class="hidden max-w-4xl mx-auto w-full text-center py-6">
       <button onclick="showScreen('viewSubjects')" class="inline-flex items-center text-xs font-bold text-teal-700 hover:text-teal-900 mb-5 cursor-pointer">
@@ -112,6 +114,7 @@
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
+
     <!-- SCREEN 1: REGISTRASI & TOKEN -->
     <div id="viewRegistration" class="hidden max-w-lg mx-auto bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border border-teal-100 relative">
       <button onclick="showScreen('viewPackages')" class="inline-flex items-center text-xs font-bold text-teal-700 hover:text-teal-900 mb-5 cursor-pointer">
@@ -166,6 +169,7 @@
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
+
     <!-- SCREEN 3: CBT ENGINE -->
     <div id="viewExam" class="hidden">
       <div class="bg-white/95 rounded-2xl p-4 mb-4 shadow-sm border border-teal-100 flex flex-wrap items-center justify-between gap-3">
@@ -237,6 +241,7 @@
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
+
     <!-- SCREEN 4: HASIL NILAI -->
     <div id="viewResult" class="hidden max-w-3xl mx-auto space-y-6">
       <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-teal-100 text-center">
@@ -298,6 +303,7 @@
       </div>
     </div>
   </main>
+
   <!-- MODAL PIAGAM DIGITAL -->
   <div id="certificateModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
     <div class="bg-white max-w-4xl w-full rounded-2xl shadow-2xl relative p-3 sm:p-6 text-center border-4 border-amber-300">
@@ -375,12 +381,13 @@
       </div>
     </div>
   </div>
+
   <script>
     const FIREBASE_DB_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json";
     const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json";
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0aHffP-wqb_ElNVQtrHJltD2YOMVXzBqdbHqtUzcQzwU59g05agv-pDALvwIbAHFgoA/exec";
     
-    // DAFTAR GABUNGAN MRANGGEN, SAYUNG, DEMPET & GAJAH
+    // DAFTAR GABUNGAN MRANGGEN, SAYUNG, DEMPET & GAJAH (31 SD GAJAH TERURUT ALFABETIS A-Z)
     const LIST_SEKOLAH_MRANGGEN = [
       "SD NEGERI BANDUNGREJO 1 MRANGGEN", "SD NEGERI BANDUNGREJO 2 MRANGGEN", "SD NEGERI BANYUMENENG 1",
       "SD NEGERI BANYUMENENG 2", "SD NEGERI BATURSARI 1", "SD NEGERI BATURSARI 2", "SD NEGERI BATURSARI 3",
@@ -418,18 +425,20 @@
       "SD NEGERI KUNIR 1", "SD NEGERI KUNIR 2", "SD NEGERI KUWU 1",
       "SD NEGERI MERAK 1", "SD NEGERI MERAK 2", "SD NEGERI SIDOMULYO 1",
       "SD NEGERI SIDOMULYO 2", "SD NEGERI SIDOMULYO 3", "SDS I UNGGULAN HUBBUL WATHAN",
-      // WILAYAH KECAMATAN GAJAH (31 SD)
-      "SD NEGERI MOJOSIMO", "SD NEGERI KEDONDONG 1", "SD NEGERI GAJAH 2",
-      "SD NEGERI WILALUNG 3", "SD NEGERI KEDONDONG 3", "SD NEGERI SAMBIROTO",
-      "SD NEGERI JATISONO 1", "SD NEGERI TANJUNGANYAR 2", "SD NEGERI WILALUNG 2",
-      "SD NEGERI TLOGOPANDOGAN 1", "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI GEDANGALAS 2", "SD NEGERI SARI 1",
-      "SD NEGERI SURODADI", "SD NEGERI KEDONDONG 2", "SD NEGERI BANJARSARI 1 GAJAH",
-      "SD NEGERI GEDANGALAS 1", "SD NEGERI GEDANGALAS 3", "SD NEGERI BOYOLALI",
-      "SD NEGERI MLATIHARJO 1", "SD NEGERI GAJAH 1", "SD NEGERI MLATIHARJO 2",
-      "SD NEGERI SAMBUNG 1", "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2",
-      "SD NEGERI MLEKANG 3", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI MLEKANG 2",
-      "SD NEGERI SARI 2", "SD NEGERI TAMBIREJO", "SD NEGERI BANJARSARI 2 GAJAH"
+      // WILAYAH KECAMATAN GAJAH (31 SD - ALFABETIS)
+      "SD NEGERI BANJARSARI 1 GAJAH", "SD NEGERI BANJARSARI 2 GAJAH", "SD NEGERI BOYOLALI",
+      "SD NEGERI GAJAH 1", "SD NEGERI GAJAH 2", "SD NEGERI GEDANGALAS 1",
+      "SD NEGERI GEDANGALAS 2", "SD NEGERI GEDANGALAS 3", "SD NEGERI JATISONO 1",
+      "SD NEGERI KEDONDONG 1", "SD NEGERI KEDONDONG 2", "SD NEGERI KEDONDONG 3",
+      "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2", "SD NEGERI MLATIHARJO 1",
+      "SD NEGERI MLATIHARJO 2", "SD NEGERI MLEKANG 2", "SD NEGERI MLEKANG 3",
+      "SD NEGERI MOJOSIMO", "SD NEGERI SAMBIROTO", "SD NEGERI SAMBUNG 1",
+      "SD NEGERI SARI 1", "SD NEGERI SARI 2", "SD NEGERI SURODADI",
+      "SD NEGERI TAMBIREJO", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI TANJUNGANYAR 2",
+      "SD NEGERI TLOGOPANDOGAN 1", "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI WILALUNG 2",
+      "SD NEGERI WILALUNG 3"
     ];
+
     const SOAL_30_MATEMATIKA = [
       { id: 1, type: "PG", text: "1. Hasil dari 16⅔% × 24 - 0,25 × 20 + 1¾ × 4 adalah ....", options: ["3", "4", "6", "8"], correct: 2, topic: "Operasi Hitung Pecahan", explanation: "16⅔% = 1/6; (1/6 × 24) = 4; (0,25 × 20) = 5; (1¾ × 4) = 7. Hasil = 4 - 5 + 7 = 6. (Kunci: C)" },
       { id: 2, type: "PG", text: "2. Perhatikan tabel berikut!<br><img src='soal2.jpg' class='my-3 max-w-sm rounded-xl border shadow-sm mx-auto'><br>Pasangan yang tepat yang menunjukkan hubungan antara persen dan pecahan biasa adalah ....", options: ["1 - C, 2 - A", "1 - C, 2 - D", "3 - A, 4 - B", "3 - B, 2 - C"], correct: 1, topic: "Persen & Pecahan", explanation: "60% = 3/5 (C) dan 50% = 1/2 (D). (Kunci: B)" },
@@ -462,6 +471,7 @@
       { id: 29, type: "Kategori", text: "29. Beras setiap 4 hari, minyak setiap 12 hari. Bersama pertama kali 1 Agustus 2024. Tentukan <b>Benar</b> atau <b>Salah</b>!", statements: ["Tanggal 20 Agustus 2024 Bu Candra hanya membeli beras saja.", "Tanggal 6 September 2024 Bu Candra membeli beras dan minyak goreng secara bersamaan.", "Setiap membeli minyak goreng, Bu Candra pasti membeli beras."], correct: ["Benar", "Benar", "Benar"], topic: "KPK & Kalender", explanation: "Kunci: Benar, Benar, Benar." },
       { id: 30, type: "Kategori", text: "30. Perhatikan diagram gambar siswa SD Mutiara berikut!<br><img src='soal30.jpg' class='my-3 max-w-sm rounded-xl border shadow-sm mx-auto'><br>Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!", statements: ["Selisih siswa paling banyak dengan paling sedikit adalah 30 anak.", "Jumlah siswa kelas II, III, dan VI sama banyak.", "Jumlah siswa seluruhnya sebanyak 350 anak."], correct: ["Benar", "Salah", "Salah"], topic: "Interpretasi Piktogram", explanation: "Kunci: Benar, Salah, Salah." }
     ];
+
     const SOAL_30_MATEMATIKA_PAKET_2 = [
       {
         id: 1, type: "Kategori",
@@ -775,6 +785,7 @@
         explanation: "Total = 180, Rata-rata = 36 (Benar). Kamis+Jumat = 80, Senin-Rabu = 100 (Salah). Kenaikan terbesar Rabu ke Kamis = 15 buah (Benar). (Kunci: Benar, Salah, Benar)"
       }
     ];
+
     const SOAL_30_BINDO_TRYOUT_1 = [
       { id: 1, type: "PG", text: "1. Makna kiasan dari kata \"paru-paru dunia\" pada teks di atas adalah .....<br><br><b>Teks: Pentingnya Menjaga Kelestarian Hutan</b><br>Wilayah Indonesia masih banyak yang berupa hamparan hutan yang sangat luas. Hutan merupakan paru-paru dunia yang memiliki peranan sangat vital bagi keseimbangan ekosistem. Selain sebagai tempat tinggal berbagai jenis flora dan fauna, hutan juga berfungsi untuk menyerap karbon dioksida dan menghasilkan oksigen. Namun, saat ini luas hutan semakin menyusut akibat aktivitas eksploitasi yang berlebihan dan alih fungsi lahan menjadi pemukiman atau perkebunan.<br>Jika kerusakan hutan terus berlanjut, dampak negatif akan dirasakan oleh manusia, seperti bencana banjir, tanah longsor, hingga anomali cuaca. Oleh karena itu, diperlukan upaya reboisasi untuk mengembalikan fungsi hutan sebagaimana mestinya. Semua pihak harus saling berkolaborasi untuk menjaga kelestarian hutan agar kehidupan aman dan nyaman.", options: ["Organ pernapasan manusia yang ada di hutan.", "Sumber utama penghasil oksigen bagi bumi.", "Tempat penyimpan cadangan air tanah.", "Wilayah yang paling luas di permukaan bumi."], correct: 1, topic: "Makna Kiasan", explanation: "Makna kiasan \"paru-paru dunia\" adalah sebagai sumber utama penghasil oksigen bagi bumi." },
       { id: 2, type: "PG", text: "2. Berdasarkan teks, apa arti dari kata \"eksploitasi\"?", options: ["Penanaman kembali hutan yang gundul.", "Perlindungan terhadap hewan langka.", "Pemanfaatan sumber daya alam untuk keuntungan pribadi secara berlebihan.", "Penelitian mengenai jenis-jenis tumbuhan di hutan."], correct: 2, topic: "Arti Kata", explanation: "Eksploitasi berarti pemanfaatan sumber daya alam untuk keuntungan pribadi secara berlebihan." },
@@ -807,6 +818,7 @@
       { id: 29, type: "PG", text: "29. Mengapa wisatawan banyak yang berkunjung ke Pulau Komodo?", options: ["Karena Pulau Komodo sebagai habitat asli komodo, taman nasional ini juga memiliki kekayaan bawah laut yang sangat indah", "Karena Pulau Komodo sebagai taman nasional yang memiliki banyak burung, juga memiliki kekayaan bawah laut yang sangat indah", "Karena Pulau Komodo sebagai habitat asli beruang, taman nasional ini juga memiliki kekayaan bawah laut yang sangat indah", "Karena Pulau Komodo sebagai habitat asli komodo, taman nasional ini juga memiliki keindahan alam pegunungan yang indah."], correct: 0, topic: "Pemahaman Bacaan", explanation: "Alasan kunjungan adalah melihat habitat asli komodo serta kekayaan bawah lautnya." },
       { id: 30, type: "MCMA", text: "30. Bergas melihat seekor burung pipit yang sayapnya terluka di bawah pohon mangga. Tanpa ragu, Bergas membawanya pulang dan mengobati lukanya. Setiap hari Bergas memberinya makan dengan tekun sampai burung itu bisa terbang kembali.<br>Tanggapan yang tepat untuk watak tokoh Bergas dalam cerita tersebut, ada dua dalam jawaban berikut ini adalah...", options: ["Bergas adalah anak yang baik hati karena menolong burung pipit.", "Bergas adalah anak yang pemberani karena berani memanjat pohon mangga.", "Bergas memiliki sifat peduli dan penyayang terhadap sesama makhluk hidup.", "Bergas adalah anak yang rajin karena hanya bermain dengan burung."], correct: [0, 2], topic: "Tanggapan Sifat Tokoh", explanation: "Bergas anak baik hati serta peduli dan penyayang makhluk hidup." }
     ];
+
     const SOAL_30_BINDO_TRYOUT_2 = [
       { id: 1, type: "PG", text: "1. Makna kata perundungan dalam bacaan tersebut adalah ....<br><img src='wacana_to2_no1.jpg' class='my-3 max-w-2xl w-full rounded-xl border shadow-sm mx-auto'>", options: ["tindakan menyakiti atau merendahkan seseorang secara berulang", "perbedaan pendapat yang diselesaikan dengan baik", "kegiatan membantu teman belajar", "kebiasaan bekerja bersama dalam kelompok"], correct: 0, topic: "Makna Istilah", explanation: "Perundungan adalah tindakan menyakiti atau merendahkan secara berulang." },
       { id: 2, type: "MCMA", text: "2. Pilih semua contoh perundungan yang disebutkan dalam bacaan!<br><img src='wacana_to2_no1.jpg' class='my-3 max-w-2xl w-full rounded-xl border shadow-sm mx-auto'>", options: ["Memberi julukan yang merendahkan.", "Mengajak teman bergabung dalam kegiatan.", "Menyebarkan foto untuk mempermalukan seseorang."], correct: [0, 2], topic: "Contoh Perundungan", explanation: "Julukan merendahkan dan menyebarkan foto mempermalukan adalah perundungan." },
@@ -839,6 +851,7 @@
       { id: 29, type: "Kategori", text: "29. Tentukan Benar atau Salah untuk setiap pernyataan berikut!<br><img src='wacana_to2_no29.jpg' class='my-3 max-w-2xl w-full rounded-xl border shadow-sm mx-auto'>", statements: ["Nara membawa jaket tebal, sedangkan Wulan hanya mengenakan seragam.", "Wulan menolak bantuan Nara dan memilih menunggu sendirian di tengah hujan.", "Wulan meminjamkan buku latihan kepada Nara sebagai bentuk kepedulian terhadap teman."], correct: ["Benar", "Salah", "Benar"], topic: "Evaluasi Cerita", explanation: "Wulan sempat menolak tetapi akhirnya menerima setelah diberi penjelasan tempat aman." },
       { id: 30, type: "PG", text: "30. Respons yang paling sesuai terhadap tindakan Nara adalah ....<br><img src='wacana_to2_no29.jpg' class='my-3 max-w-2xl w-full rounded-xl border shadow-sm mx-auto'>", options: ["kesal karena harus berbagi jaket", "menghargai kepedulian Nara yang membantu tanpa mempermalukan Wulan", "kecewa karena Wulan menolak bantuan selamanya", "marah karena teman tidak boleh saling menolong"], correct: 1, topic: "Respons Sesuai", explanation: "Tindakan Nara patut dihargai karena peduli tanpa membuat Wulan malu." }
     ];
+
     const DATABASE_SOAL = {
       matematika: {
         "Ujicoba": { title: "Matematika - Soal Ujicoba (Drilling)", questions: SOAL_30_MATEMATIKA },
@@ -856,6 +869,7 @@
         "Try Out 5": { title: "Bahasa Indonesia - Try Out 5", questions: SOAL_30_BINDO_TRYOUT_1 }
       }
     };
+
     let selectedSubject = 'matematika';
     let currentPackageKey = 'Paket 1';
     let currentQuestions = [];
@@ -864,6 +878,7 @@
     let latestExamScore = 0, latestSubmissionData = null;
     let lastExamDetailAnswers = {};
     let cheatLogs = [];
+
     async function fetchCloudSettingsForStudent() {
       try {
         const res = await fetch(FIREBASE_SETTINGS_URL + "?t=" + new Date().getTime());
@@ -876,6 +891,7 @@
         console.warn("Menggunakan pengaturan offline/lokal:", e);
       }
     }
+
     function getAdminPackageStatus(sub, pkg) {
       try {
         const stored = localStorage.getItem('tka_pkg_status_multi');
@@ -893,6 +909,7 @@
       } catch(e) {}
       return (pkg === 'Ujicoba' || pkg === 'Paket 1' || pkg === 'Paket 2' || pkg === 'Try Out 1' || pkg === 'Try Out 2') ? 'buka' : 'kunci';
     }
+
     function getAdminPackageToken(sub, pkg) {
       try {
         const stored = localStorage.getItem('tka_pkg_tokens_multi');
@@ -910,6 +927,7 @@
       } catch(e) {}
       return sub === 'matematika' ? '123' : 'BINDO1';
     }
+
     function persistCurrentExamState() {
       const state = {
         selectedSubject, currentPackageKey, currentUser, currentQuestions,
@@ -917,6 +935,7 @@
       };
       localStorage.setItem('tka_active_exam_session_v16', JSON.stringify(state));
     }
+
     function checkActiveExamSession() {
       const saved = localStorage.getItem('tka_active_exam_session_v16');
       if (saved) {
@@ -951,6 +970,7 @@
       }
       return false;
     }
+
     function populateSchoolDropdown() {
       const regSelect = document.getElementById('regSchool');
       if (regSelect.children.length <= 1) {
@@ -960,12 +980,14 @@
         });
       }
     }
+
     function showScreen(screenId) {
       ['viewSubjects', 'viewPackages', 'viewRegistration', 'viewExam', 'viewResult'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
       document.getElementById(screenId).classList.remove('hidden');
     }
+
     async function selectSubject(sub) {
       await fetchCloudSettingsForStudent();
       selectedSubject = sub;
@@ -992,6 +1014,7 @@
       
       showScreen('viewPackages');
     }
+
     function selectPackage(pkg, isBuka) {
       if (!isBuka) {
         alert("Maaf, paket soal ini masih dikunci oleh Admin!");
@@ -1003,6 +1026,7 @@
       document.getElementById('tokenErrorMsg').classList.add('hidden');
       showScreen('viewRegistration');
     }
+
     async function startExam(e) {
       e.preventDefault();
       await fetchCloudSettingsForStudent();
@@ -1042,6 +1066,7 @@
       loadQuestion(0);
       startCountdownTimer();
     }
+
     function startCountdownTimer() {
       clearInterval(examTimerInterval);
       const display = document.getElementById('timerDisplay');
@@ -1062,6 +1087,7 @@
       updateClock();
       examTimerInterval = setInterval(updateClock, 1000);
     }
+
     function renderPalette() {
       const grid = document.getElementById('paletteGrid');
       grid.innerHTML = '';
@@ -1074,6 +1100,7 @@
         grid.appendChild(btn);
       });
     }
+
     function getPaletteClass(idx) {
       const q = currentQuestions[idx];
       const isCurrent = idx === currentQuestionIdx;
@@ -1085,6 +1112,7 @@
       if (isAnswered) return base + "bg-teal-600 text-white shadow-sm";
       return base + "bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200";
     }
+
     function isQuestionAnswered(qId) {
       const ans = userAnswers[qId];
       if (ans === undefined || ans === null) return false;
@@ -1092,6 +1120,7 @@
       if (typeof ans === 'object') return Object.keys(ans).length > 0;
       return true;
     }
+
     function loadQuestion(idx) {
       currentQuestionIdx = idx;
       const q = currentQuestions[idx];
@@ -1145,6 +1174,7 @@
       renderPalette();
       persistCurrentExamState();
     }
+
     function saveAnswerPG(qId, val) { userAnswers[qId] = val; renderPalette(); persistCurrentExamState(); }
     function saveAnswerMCMA(qId, optIdx) {
       if (!userAnswers[qId]) userAnswers[qId] = [];
@@ -1173,6 +1203,7 @@
         submitExam();
       }
     }
+
     async function saveSubmission(sub) {
       const local = localStorage.getItem('tka_submissions_multi');
       const list = local ? JSON.parse(local) : [];
@@ -1291,6 +1322,7 @@
       }
       showScreen('viewResult');
     }
+
     function openCertificateModal() {
       if (!latestSubmissionData) return;
       const sub = latestSubmissionData;
@@ -1301,6 +1333,7 @@
       document.getElementById('certScore').innerText = sub.finalScore;
       document.getElementById('certificateModal').classList.remove('hidden');
     }
+
     function closeCertificateModal() { document.getElementById('certificateModal').classList.add('hidden'); }
     function toggleDiscussion() { document.getElementById('discussionSection').classList.toggle('hidden'); }
     function renderDiscussions() {
@@ -1323,6 +1356,7 @@
         container.appendChild(item);
       });
     }
+
     document.addEventListener('visibilitychange', () => {
       const examView = document.getElementById('viewExam');
       if (document.hidden && examView && !examView.classList.contains('hidden')) {
@@ -1331,6 +1365,7 @@
         persistCurrentExamState();
       }
     });
+
     window.addEventListener('DOMContentLoaded', () => {
       populateSchoolDropdown();
       checkActiveExamSession();
