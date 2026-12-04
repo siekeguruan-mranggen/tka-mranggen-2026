@@ -51,6 +51,7 @@
       </div>
     </div>
   </header>
+
   <!-- CONTAINER UTAMA -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
     
@@ -97,6 +98,7 @@
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
+
     <!-- SCREEN 0.5: PILIH PAKET SOAL -->
     <div id="viewPackages" class="hidden max-w-4xl mx-auto w-full text-center py-6">
       <button onclick="showScreen('viewSubjects')" class="inline-flex items-center text-xs font-bold text-teal-700 hover:text-teal-900 mb-5 cursor-pointer">
@@ -112,6 +114,7 @@
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
+
     <!-- SCREEN 1: REGISTRASI & TOKEN -->
     <div id="viewRegistration" class="hidden max-w-lg mx-auto bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border border-teal-100 relative">
       <button onclick="showScreen('viewPackages')" class="inline-flex items-center text-xs font-bold text-teal-700 hover:text-teal-900 mb-5 cursor-pointer">
@@ -166,6 +169,7 @@
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
+
     <!-- SCREEN 3: CBT ENGINE -->
     <div id="viewExam" class="hidden">
       <div class="bg-white/95 rounded-2xl p-4 mb-4 shadow-sm border border-teal-100 flex flex-wrap items-center justify-between gap-3">
@@ -237,6 +241,7 @@
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
+
     <!-- SCREEN 4: HASIL NILAI -->
     <div id="viewResult" class="hidden max-w-3xl mx-auto space-y-6">
       <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-teal-100 text-center">
@@ -298,6 +303,7 @@
       </div>
     </div>
   </main>
+
   <!-- MODAL PIAGAM DIGITAL -->
   <div id="certificateModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
     <div class="bg-white max-w-4xl w-full rounded-2xl shadow-2xl relative p-3 sm:p-6 text-center border-4 border-amber-300">
@@ -375,6 +381,7 @@
       </div>
     </div>
   </div>
+
   <script>
     const FIREBASE_DB_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json";
     const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json";
@@ -430,6 +437,7 @@
       "SD NEGERI MLEKANG 3", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI MLEKANG 2",
       "SD NEGERI SARI 2", "SD NEGERI TAMBIREJO", "SD NEGERI BANJARSARI 2 GAJAH"
     ];
+
     const SOAL_30_MATEMATIKA = [
       { id: 1, type: "PG", text: "1. Hasil dari 16⅔% × 24 - 0,25 × 20 + 1¾ × 4 adalah ....", options: ["3", "4", "6", "8"], correct: 2, topic: "Operasi Hitung Pecahan", explanation: "16⅔% = 1/6; (1/6 × 24) = 4; (0,25 × 20) = 5; (1¾ × 4) = 7. Hasil = 4 - 5 + 7 = 6. (Kunci: C)" },
       { id: 2, type: "PG", text: "2. Perhatikan tabel berikut!<br><img src='soal2.jpg' class='my-3 max-w-sm rounded-xl border shadow-sm mx-auto'><br>Pasangan yang tepat yang menunjukkan hubungan antara persen dan pecahan biasa adalah ....", options: ["1 - C, 2 - A", "1 - C, 2 - D", "3 - A, 4 - B", "3 - B, 2 - C"], correct: 1, topic: "Persen & Pecahan", explanation: "60% = 3/5 (C) dan 50% = 1/2 (D). (Kunci: B)" },
@@ -462,6 +470,7 @@
       { id: 29, type: "Kategori", text: "29. Beras setiap 4 hari, minyak setiap 12 hari. Bersama pertama kali 1 Agustus 2024. Tentukan <b>Benar</b> atau <b>Salah</b>!", statements: ["Tanggal 20 Agustus 2024 Bu Candra hanya membeli beras saja.", "Tanggal 6 September 2024 Bu Candra membeli beras dan minyak goreng secara bersamaan.", "Setiap membeli minyak goreng, Bu Candra pasti membeli beras."], correct: ["Benar", "Benar", "Benar"], topic: "KPK & Kalender", explanation: "Kunci: Benar, Benar, Benar." },
       { id: 30, type: "Kategori", text: "30. Perhatikan diagram gambar siswa SD Mutiara berikut!<br><img src='soal30.jpg' class='my-3 max-w-sm rounded-xl border shadow-sm mx-auto'><br>Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!", statements: ["Selisih siswa paling banyak dengan paling sedikit adalah 30 anak.", "Jumlah siswa kelas II, III, dan VI sama banyak.", "Jumlah siswa seluruhnya sebanyak 350 anak."], correct: ["Benar", "Salah", "Salah"], topic: "Interpretasi Piktogram", explanation: "Kunci: Benar, Salah, Salah." }
     ];
+
     const SOAL_30_MATEMATIKA_PAKET_2 = [
       {
         id: 1, type: "Kategori",
@@ -775,6 +784,7 @@
         explanation: "Total = 180, Rata-rata = 36 (Benar). Kamis+Jumat = 80, Senin-Rabu = 100 (Salah). Kenaikan terbesar Rabu ke Kamis = 15 buah (Benar). (Kunci: Benar, Salah, Benar)"
       }
     ];
+
     const SOAL_30_MATEMATIKA_PAKET_3 = [
       {
         id: 1, type: "Kategori",
@@ -1092,6 +1102,385 @@
         explanation: "Rata-rata TO I = (65 + 75)/2 = 70, bukan 75 (Salah). Rata-rata Matematika = (65 + 70 + 80 + 75 + 85)/5 = 375/5 = 75 (Benar). Rata-rata TO IV = (75 + 85)/2 = 80; selisih TO IV dan TO I = 80 - 70 = 10 (Benar)."
       }
     ];
+
+    const SOAL_30_BINDO_TRYOUT_3 = [
+      {
+        id: 1, type: "PG",
+        text: "1. <b>Teks \"Tradisi Buwuhan\"</b><br>Tradisi buwuhan merupakan budaya masyarakat Jawa, termasuk di kota-kota besar seperti Surabaya. Tradisi ini biasanya dilakukan dalam acara penting, seperti pernikahan atau khitanan. Buwuhan berarti memberikan bantuan kepada orang yang sedang mengadakan hajatan, baik berupa uang, barang, maupun tenaga. Praktik tersebut mencerminkan semangat gotong royong, kepedulian, dan solidaritas sosial karena keluarga serta tetangga saling membantu meringankan beban tuan rumah.<br>Namun, buwuhan juga sering dipahami sebagai bentuk pertukaran atau utang tidak tertulis. Bantuan yang diberikan dianggap perlu dikembalikan dalam jumlah atau bentuk yang setara ketika pemberi mengadakan hajatan. Akibatnya, buwuhan tidak selalu dipandang sebagai hibah atau sedekah tanpa pamrih, melainkan sebagai kewajiban moral.<br>Dalam kondisi tertentu, kewajiban tersebut dapat menimbulkan tekanan psikologis. Penerima bantuan mungkin merasa malu atau khawatir kehilangan harga diri apabila tidak mampu membalasnya. Bahkan, sebagian orang rela berutang demi memenuhi tuntutan sosial tersebut. Oleh sebab itu, buwuhan memiliki dua sisi: sebagai wujud tolong-menolong sekaligus sistem utang piutang sosial. Pemahaman masyarakat perlu diluruskan agar tradisi ini tetap menjaga nilai kebersamaan tanpa menjadi beban ekonomi.<br><br>Apa makna kata <i>hajatan</i> pada teks tersebut?",
+        options: [
+          "Kegiatan kerja bakti membersihkan lingkungan sekitar",
+          "Permohonan bantuan yang dilakukan tuan rumah kepada tetangga",
+          "Acara atau pesta yang diadakan untuk memperingati hal penting",
+          "Permohonan bantuan yang dilakukan tuan rumah kepada tetangga"
+        ],
+        correct: 2,
+        topic: "Makna Kata dalam Teks",
+        explanation: "Dalam konteks tradisi buwuhan (seperti pernikahan atau khitanan), hajatan bermakna acara atau pesta yang diadakan untuk memperingati hal penting. (Kunci: C)"
+      },
+      {
+        id: 2, type: "PG",
+        text: "2. Berdasarkan teks <b>\"Tradisi Buwuhan\"</b>, manakah gagasan yang mendukung ide pokok bahwa buwuhan adalah bentuk utang?",
+        options: [
+          "Praktik buwuhan disertai dengan perjanjian utang piutang secara tertulis.",
+          "Buwuhan disertai kesepakatan untuk selalu memberi lebih dari yang diterima.",
+          "Bentuk buwuhan dapat berupa sedekah atau hibah yang harus dibayar kembali.",
+          "Penerima buwuhan merasa harus mengembalikan bantuan yang diterima di kemudian hari."
+        ],
+        correct: 3,
+        topic: "Gagasan Pendukung",
+        explanation: "Gagasan tersebut sejalan dengan kalimat pada teks bahwa bantuan yang diberikan dianggap perlu dikembalikan dalam jumlah atau bentuk yang setara ketika pemberi mengadakan hajatan. (Kunci: D)"
+      },
+      {
+        id: 3, type: "PG",
+        text: "3. \"Oleh sebab itu, buwuhan memiliki dua sisi: sebagai wujud tolong-menolong sekaligus sistem utang piutang sosial. Pemahaman masyarakat perlu diluruskan agar tradisi ini tetap menjaga nilai kebersamaan tanpa menjadi beban ekonomi.\"<br><br>Kalimat tersebut dapat menjadi kesimpulan yang sesuai teks argumentasi tersebut karena ....",
+        options: [
+          "merangkum sebab-akibat dari adanya tradisi buwuhan di wilayah Surabaya",
+          "menyimpulkan berbagai pandangan masyarakat terhadap konsep buwuhan",
+          "menyimpulkan ketidaksetujuan masyarakat terhadap penghapusan tradisi buwuhan",
+          "menggarisbawahi solusi untuk melestarikan tradisi buwuhan di seluruh wilayah Jawa"
+        ],
+        correct: 1,
+        topic: "Simpulan Teks Argumentasi",
+        explanation: "Kalimat tersebut merangkum dua sudut pandang terhadap buwuhan (tolong-menolong dan kewajiban/utang sosial) serta perlunya meluruskan pemahaman masyarakat. (Kunci: B)"
+      },
+      {
+        id: 4, type: "PG",
+        text: "4. <b>Teks \"Layur, Teruslah Berlayar\"</b><br>Cerita ini mengisahkan Layur, seorang anak yang menunggu kepulangan ayahnya, seorang nelayan. Hari itu merupakan hari keenam ayahnya belum kembali, padahal biasanya nelayan hanya berada di laut selama tiga hari. Dengan kondisi kaki yang tidak utuh, Layur duduk di perahu tua sambil berdoa agar ayahnya selamat. Ia teringat masa lalu ketika ayahnya sering pulang membawa ikan dalam jumlah banyak. Dahulu, ayah Layur dikenal sebagai pembuat bondet yang disegani. Bondet digunakan untuk menangkap ikan dengan cara meledakkannya di laut sehingga ikan-ikan mengapung dan mudah dijaring. Namun, pekerjaan tersebut berubah menjadi malapetaka ketika persediaan bondet di gudang meledak. Ledakan itu menghancurkan sebagian rumah dan mencelakai Layur, anak satu-satunya. Peristiwa tersebut membuat ayah Layur sangat menyesal dan meninggalkan usaha pembuatan bondet. Warga Dusun Prau pun perlahan berhenti menggunakan cara berbahaya itu. Setelah lama menunggu, Layur akhirnya melihat layar biru mendekat. Ayahnya pulang dengan selamat, meskipun terlambat tiga hari. Layur menyambutnya dengan rasa lega, rindu, sekaligus sedikit kesal.<br><br>Berdasarkan teks tersebut, bagaimana sifat yang dimiliki oleh Layur?",
+        options: [
+          "Nekat dan optimis",
+          "Mudah cemas dan tabah",
+          "Penuh harap dan kasih sayang",
+          "Suka menyendiri dan tegas"
+        ],
+        correct: 2,
+        topic: "Sifat Tokoh",
+        explanation: "Layur setia menunggu sambil berdoa agar ayahnya selamat dan menyambutnya dengan penuh rasa rindu serta kasih sayang. (Kunci: C)"
+      },
+      {
+        id: 5, type: "PG",
+        text: "5. Berdasarkan teks <b>\"Layur, Teruslah Berlayar\"</b>, bagaimana kisah yang sesuai untuk menutup cerita Layur merasa lega pada cerita tersebut?",
+        options: [
+          "Bapak meminta maaf pada Layur dan menceritakan penyebabnya pulang terlambat",
+          "Bapak membimbing Layur pulang dan berjanji untuk tidak pulang terlambat lagi",
+          "Bapak memeluk Layur dan merasa senang karena akhirnya ia bisa bertemu putrinya kembali",
+          "Layur berterima kasih kepada Bapak karena telah menunggunya pulang dari melaut berhari-hari"
+        ],
+        correct: 2,
+        topic: "Kelanjutan / Penutup Cerita",
+        explanation: "Penutup yang selaras dengan kepulangan setelah enam hari melaut adalah sambutan hangat dan pelukan penuh syukur dari Bapak. (Kunci: C)"
+      },
+      {
+        id: 6, type: "PG",
+        text: "6. Berdasarkan teks <b>\"Layur, Teruslah Berlayar\"</b>, bagaimana reaksi yang ditunjukkan oleh Bapak ketika rumahnya luluh lantak dan bondet buatannya melukai Layur?",
+        options: [
+          "Merasa trauma dan membutuhkan waktu untuk menyendiri",
+          "Sangat terkejut dan sungguh menyesal atas apa yang dilakukan",
+          "Marah terhadap orang lain dan merasa panik yang luar biasa",
+          "Bingung dan berusaha mencerna terhadap apa yang telah terjadi"
+        ],
+        correct: 1,
+        topic: "Reaksi Tokoh",
+        explanation: "Dalam teks disebutkan peristiwa ledakan bondet membuat ayah Layur sangat menyesal dan meninggalkan usaha pembuatan bondet. (Kunci: B)"
+      },
+      {
+        id: 7, type: "PG",
+        text: "7. <b>Pantai Bersih Tanpa Sampah</b><br>Di sebuah daerah wisata dengan pantai yang indah, pemerintah mengampanyekan slogan “Pantai Bersih Tanpa Sampah.” Namun, kenyataan di lapangan tidak sesuai dengan pesan tersebut. Suatu sore, Pak Wayan, nelayan tua, melihat sekelompok turis muda berfoto sambil memuji kebersihan pantai dan mengaku sedang membuat konten liburan ramah lingkungan. Setelah selesai berfoto, mereka pergi begitu saja tanpa membawa kembali sampah berupa botol plastik, bungkus makanan, dan puntung rokok. Sampah tersebut bahkan ditinggalkan di dekat tempat sampah.<br>Pak Wayan kemudian memungut sampah itu, karena ia sudah sering melihat wisatawan menikmati keindahan pantai tanpa menjaga kebersihannya. Seorang petugas kebersihan yang datang membantu menyebut perilaku tersebut sebagai kepedulian lingkungan yang hanya terlihat dalam caption media sosial. Pada malam hari, Pak Wayan melihat unggahan para turis. Dalam foto yang telah diberi filter, pantai tampak bersih dan indah, disertai tulisan “Surgaku, jangan kau kotori!” Pak Wayan tersenyum getir karena menyadari bahwa slogan tersebut hanya berlaku di depan kamera. Kenyataannya, para wisatawan masih meninggalkan sampah dan merusak lingkungan yang mereka puji.<br><br>Manakah urutan peristiwa berikut yang paling sesuai dengan isi teks?",
+        options: [
+          "Pak Wayan melihat foto turis di media sosial → petugas kebersihan datang → turis membuat konten",
+          "Turis berfoto dan membuat konten → Pak Wayan memungut sampah → petugas kebersihan datang",
+          "Pemerintah mengampanyekan kebersihan → Pak Wayan melihat foto turis → petugas kebersihan datang",
+          "Pak Wayan memungut sampah → turis membuat konten → pemerintah mengampanyekan kebersihan"
+        ],
+        correct: 1,
+        topic: "Urutan Peristiwa",
+        explanation: "Urutan peristiwa pada sore hari: turis berfoto/membuat konten, Pak Wayan memungut sampah, lalu petugas kebersihan datang membantu. (Kunci: B)"
+      },
+      {
+        id: 8, type: "PG",
+        text: "8. Berdasarkan teks <b>\"Pantai Bersih Tanpa Sampah\"</b>, apa pesan moral yang disiratkan melalui dialog antara Pak Wayan dan petugas kebersihan?",
+        options: [
+          "Menjaga kebersihan pantai adalah tanggung jawab utama pemerintah dan petugas kebersihan",
+          "Wisatawan seringkali menikmati keindahan alam tanpa memiliki kepedulian yang mendalam",
+          "Kesadaran lingkungan sejati harus dibuktikan lewat tindakan, bukan hanya kata-kata di media sosial",
+          "Nelayan dan petugas kebersihan sering kali menjadi pihak yang terdampak langsung oleh sampah"
+        ],
+        correct: 2,
+        topic: "Pesan Moral",
+        explanation: "Pesan utamanya adalah kepedulian lingkungan harus diwujudkan dalam tindakan nyata, bukan sekadar tulisan atau konten di media sosial. (Kunci: C)"
+      },
+      {
+        id: 9, type: "PG",
+        text: "9. Berdasarkan teks <b>\"Pantai Bersih Tanpa Sampah\"</b>, manakah relevansi paling kuat antara sindiran dalam teks dengan realitas kehidupan sehari-hari, terutama terkait kesadaran lingkungan dan pencitraan?",
+        options: [
+          "Kritik terhadap kampanye \"Pantai Bersih\" yang hanya menjadi slogan, menunjukkan kurangnya efektivitas program pemerintah",
+          "Sindiran bagi pembuat konten \"Surgaku, jangan kau kotori\" hanya untuk pencitraan semata karena tetap membuang sampah sembarangan",
+          "Keadaan Pak Wayan yang terbiasa dengan pemandangan sampah di pantai menunjukkan adanya budaya pasrah terhadap masalah lingkungan",
+          "Penggambaran turis yang kewalahan dan menghela napas mencerminkan beban kerja yang berat karena perilaku abai para pengunjung"
+        ],
+        correct: 1,
+        topic: "Relevansi Isi Teks",
+        explanation: "Sindiran tersebut menyoroti fenomena pencitraan di media sosial yang tidak sejalan dengan perilaku menjaga kebersihan secara nyata. (Kunci: B)"
+      },
+      {
+        id: 10, type: "PG",
+        text: "10. <b>Pulihkan Ekosistem, Menjaga Planet Kita dari Generasi ke Generasi</b><br>Riset LIPI menunjukkan bahwa sampah plastik di Indonesia meningkat selama pandemi. Salah satu penyebabnya adalah maraknya layanan pesan-antar makanan melalui transportasi daring. Sebanyak 96% paket dilaporkan menggunakan plastik tebal dan bubble wrap. Selain itu, selotip, bungkus plastik, dan bubble wrap menjadi jenis kemasan yang paling sering ditemukan. Sampah medis juga mengalami peningkatan sebesar 30% hingga 50% berdasarkan data Kementerian Lingkungan Hidup dan Kehutanan. Akibatnya, Indonesia menjadi negara kedua penyumbang polusi sampah plastik terbesar di lautan, yaitu sekitar 3,22 metrik ton per tahun.<br>Permasalahan lingkungan semakin parah seiring pertumbuhan penduduk, meningkatnya aktivitas manusia, dan tingginya daya konsumsi. Selain sampah, penebangan liar dan kebakaran hutan turut merusak ekosistem serta mengganggu keseimbangan alam. Karena itu, tanggung jawab menjaga lingkungan tidak hanya berada di tangan pemerintah, tetapi juga seluruh elemen masyarakat harus bahu-membahu dalam menjaga dan melestarikan lingkungan<br>Peringatan Hari Lingkungan Hidup Sedunia seharusnya menjadi momentum untuk meningkatkan kesadaran dan kepedulian terhadap alam. Upaya tersebut dapat dimulai dari hal sederhana, seperti tidak membuang sampah sembarangan, mengurangi penggunaan plastik, serta mencegah penebangan liar. Dengan kerja sama dan pengelolaan sumber daya yang berkelanjutan, ekosistem bumi dapat dipulihkan untuk generasi mendatang.<br><br>Bagaimana hubungan makna antara paragraf 1 dan paragraf 2 dalam teks tersebut?",
+        options: [
+          "Paragraf 2 menjelaskan akibat dari fenomena sampah yang diuraikan di paragraf 1",
+          "Paragraf 2 menyajikan solusi awal untuk permasalahan yang diperkenalkan di paragraf 1",
+          "Paragraf 2 memberikan contoh spesifik dari jenis sampah yang disebutkan di paragraf 1",
+          "Paragraf 2 mengkritisi data yang rancu tentang sampah yang disajikan di paragraf 1"
+        ],
+        correct: 0,
+        topic: "Hubungan Antarparagraf",
+        explanation: "Paragraf 1 menguraikan peningkatan sampah dan dampaknya ke lautan, sedangkan paragraf 2 menjelaskan permasalahan lingkungan serta akibat kerusakan ekosistem yang ditimbulkannya. (Kunci: A)"
+      },
+      {
+        id: 11, type: "PG",
+        text: "11. Berdasarkan teks <b>\"Pulihkan Ekosistem, Menjaga Planet Kita dari Generasi ke Generasi\"</b>, mengapa penulis memilih istilah <i>'bahu-membahu'</i> untuk menggambarkan peran semua pihak dalam upaya pelestarian lingkungan?",
+        options: [
+          "Memperkuat makna pentingnya kolaborasi berbagai pihak untuk mencapai tujuan",
+          "Mengindikasikan bahwa idiom lebih cocok digunakan untuk konteks fisik",
+          "Memberikan sedikit kesan informal yang mungkin kurang pas untuk teks opini",
+          "Menyiratkan adanya paksaan atau tekanan dari satu pihak kepada pihak lain"
+        ],
+        correct: 0,
+        topic: "Makna Ungkapan / Idiom",
+        explanation: "Ungkapan bahu-membahu bermakna bekerja sama atau saling membantu secara bersama-sama antarberbagai pihak. (Kunci: A)"
+      },
+      {
+        id: 12, type: "PG",
+        text: "12. <b>Prospek Ekonomi Global di Tengah Ketidakpastian</b><br>Perekonomian global masih menghadapi tantangan besar akibat ketidakpastian geopolitik dan inflasi yang persisten. Analisis IMF yang dirilis 2 Juni 2025 menunjukkan pemulihan ekonomi berlangsung tidak merata. Amerika Serikat dan India dinilai lebih tangguh, sedangkan Eropa dan Tiongkok masih menghadapi dampak guncangan eksternal.<br>Kenaikan harga energi dan pangan, gangguan rantai pasok, serta konflik Ukraina terus mendorong inflasi. Kondisi ini membuat bank sentral mempertahankan kebijakan moneter ketat, terutama melalui suku bunga tinggi. Kebijakan tersebut diperlukan untuk mengendalikan harga, tetapi dapat memperlambat pertumbuhan bahkan meningkatkan risiko resesi jika diterapkan terlalu agresif.<br>Sektor manufaktur global turut melambat karena menurunnya permintaan ekspor dan gangguan pasokan, terutama di Jerman dan Jepang. Sebaliknya, sektor jasa menunjukkan ketahanan lebih baik seiring normalisasi aktivitas setelah pandemi. Pasar kerja negara maju tetap relatif kuat dengan pengangguran rendah, sehingga menopang daya beli, meskipun biaya hidup tinggi. Investasi asing langsung melambat karena investor lebih berhati-hati.<br>Bagi Indonesia, kondisi ini menuntut kewaspadaan dan diversifikasi ekonomi. Koordinasi kebijakan antarnegara serta reformasi struktural penting untuk meningkatkan produktivitas, daya saing, dan pertumbuhan berkelanjutan. Prospek ekonomi global dalam tiga hingga enam bulan mendatang sangat bergantung pada perkembangan inflasi, kebijakan moneter, dan situasi geopolitik.<br><br>Fenomena yang menggambarkan \"inflasi\" berdasarkan teks di atas adalah ....",
+        options: [
+          "Pengencangan anggaran negara karena kurangnya barang dan jasa",
+          "Kenaikan harga barang dan jasa secara terus menerus dalam kurun waktu tertentu",
+          "Biaya yang mendorong kemandirian ekonomi hingga mampu bersaing secara global",
+          "Pergeseran tren pasar global terhadap produk-produk dari Indonesia"
+        ],
+        correct: 1,
+        topic: "Pemahaman Istilah Ekonomi",
+        explanation: "Inflasi ditandai dengan kenaikan harga kebutuhan/barang dan jasa (seperti harga energi dan pangan) secara berkelanjutan. (Kunci: B)"
+      },
+      {
+        id: 13, type: "PG",
+        text: "13. Berdasarkan teks <b>\"Prospek Ekonomi Global di Tengah Ketidakpastian\"</b>, peristiwa yang menggambarkan tantangan perekonomian global adalah ....",
+        options: [
+          "Geopolitik berperan penting dalam menjaga kestabilan dan kekuatan perekonomian pada skala global",
+          "Bank sentral di seluruh dunia mengesampingkan kebijakan moneter demi pertumbuhan ekonomi global",
+          "Pertumbuhan ekonomi melambat sehingga memicu terjadinya resesi yang dialami masyarakat secara global",
+          "Geopolitik memperlancar jalur perdagangan dan produksi sehingga menciptakan inflasi besar-besaran"
+        ],
+        correct: 0,
+        topic: "Informasi dalam Teks",
+        explanation: "Sesuai kunci jawaban pada berkas (Opsi A). (Kunci: A)"
+      },
+      {
+        id: 14, type: "PG",
+        text: "14. <b>Tari Hudoq: Warisan Budaya yang Harus Dilestarikan</b><br>Tari Hudoq dari suku Dayak Modang di Kalimantan Timur bukan sekadar pertunjukan seni, melainkan warisan budaya yang memiliki makna spiritual dan simbolis. Pelestariannya penting untuk menjaga keragaman budaya Indonesia sekaligus mengingatkan manusia tentang hubungan harmonis dengan alam.<br>Tari ini menjadi bagian dari ritual keagamaan untuk menjalin hubungan dengan roh penjaga pertanian, Halaeng Heboung, serta roh pelindung manusia, Selo Sen. Melalui ritual tersebut, masyarakat menunjukkan penghormatan terhadap alam dan memohon keseimbangan serta keberhasilan panen. Nilai ini tetap relevan di zaman modern ketika manusia sering mengabaikan ketergantungannya pada lingkungan.<br>Setiap unsur tarian juga mengandung simbol mendalam. Topeng kayu besar dan dedaunan yang menutupi tubuh penari melambangkan kekuatan serta perlindungan roh. Gerakan tari menggambarkan keteguhan petani, sedangkan nyanyian tradisional menjadi doa bagi alam.<br>Selain menarik secara visual, Tari Hudoq memiliki nilai edukatif bagi masyarakat dan wisatawan. Pertunjukan ini mengajarkan pentingnya keseimbangan alam, penghormatan terhadap tradisi, dan pelestarian lingkungan. Karena itu, menjaga Tari Hudoq berarti mempertahankan identitas, kearifan lokal, dan warisan spiritual Dayak Modang bagi generasi mendatang.<br><br>Makna dari istilah <i>Halaeng Heboung</i> dan <i>Selo Sen</i> dalam teks tersebut adalah ....",
+        options: [
+          "Jenis topeng yang digunakan dalam tari Hudoq untuk menciptakan kesan mistis",
+          "Sebutan khusus untuk roh penjaga pertanian dan roh pelindung umat manusia",
+          "Simbol kesuburan tanah dan kesejahteraan hidup masyarakat Dayak Modang",
+          "Judul nyanyian tradisional yang mengiringi tiap gerakan dalam tari Hudoq"
+        ],
+        correct: 1,
+        topic: "Makna Istilah Budaya",
+        explanation: "Dalam teks dinyatakan bahwa Halaeng Heboung adalah roh penjaga pertanian dan Selo Sen adalah roh pelindung manusia. (Kunci: B)"
+      },
+      {
+        id: 15, type: "PG",
+        text: "15. Berdasarkan teks <b>\"Tari Hudoq: Warisan Budaya yang Harus Dilestarikan\"</b>, mengapa paragraf terakhir pada teks tersebut sudah sesuai untuk menutup isi teks tersebut?",
+        options: [
+          "Merangkum seluruh poin penting dan memberikan penegasan yang kuat tentang pelestarian tari Hudoq",
+          "Mewakili makna gerakan dan properti khas seperti topeng dan daun-daunan yang digunakan dalam pertunjukan",
+          "Berisi fungsi Tari Hudoq sebagai hiburan masyarakat dan dalam harapan dalam perayaan panen",
+          "Berisi fungsi Tari Hudoq sebagai hiburan masyarakat dan dalam harapan dalam perayaan panen"
+        ],
+        correct: 0,
+        topic: "Struktur Teks / Penutup",
+        explanation: "Paragraf terakhir menyimpulkan nilai edukatif dan menegaskan pentingnya melestarikan Tari Hudoq bagi generasi mendatang. (Kunci: A)"
+      },
+      {
+        id: 16, type: "MCMA",
+        text: "16. <b>Puisi</b><br>Langit pagi tersenyum cerah<br>Mentari bangkit dari balik jendela<br>Aku melangkah dengan hati megah<br>Menyimpan mimpi dalam dada<br>Buku-buku bagai jendela dunia<br>Membuka jalan ke segala asa<br>Setiap huruf adalah anak tangga<br>Menuju puncak yang ku puja<br>Guruku adalah pelita pada malam hari<br>Menuntunku pada masa depan cerah<br>Temanku seperti bintang yang berseri<br>Bersama melangkah hati pun bersih<br>Meski jalan kadang berliku<br>Aku tak gentar, tak kan ragu<br>Cita-citaku adalah pelangi di awan biru<br>Makin dekat saat ku berjuang denganmu<br><br>Manakah pernyataan yang tepat mengenai majas dalam puisi tersebut? (Jawaban benar lebih dari satu!)",
+        options: [
+          "\"Langit pagi tersenyum cerah\" menggunakan majas personifikasi.",
+          "\"Guruku adalah pelita pada malam hari\" menggunakan majas metafora.",
+          "\"Cita-citaku adalah pelangi di awan biru\" menggunakan majas hiperbola."
+        ],
+        correct: [0, 1],
+        topic: "Majas dalam Puisi",
+        explanation: "Pernyataan 1 (personifikasi) dan 2 (metafora) sesuai kunci jawaban (1 dan 2)."
+      },
+      {
+        id: 17, type: "MCMA",
+        text: "17. Berdasarkan puisi pada soal sebelumnya, makna yang <b>salah</b> dari larik <i>\"Setiap huruf adalah anak tangga\"</i> adalah .... (Jawaban benar lebih dari satu!)",
+        options: [
+          "Setiap pengetahuan menjadi jalan menuju cita-cita",
+          "Belajar harus dimulai dari hal yang kecil menuju besar",
+          "Membaca buku harus disesuaikan dengan kemampuan."
+        ],
+        correct: [1, 2],
+        topic: "Pemahaman Makna Larik Puisi",
+        explanation: "Sesuai kunci jawaban, pilihan 2 dan 3 merupakan makna yang tidak tepat/salah untuk larik tersebut (Kunci: 2 dan 3)."
+      },
+      {
+        id: 18, type: "Kategori",
+        text: "18. Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut sesuai majas pada puisi tersebut!",
+        statements: [
+          "Larik \"Mentari bangkit dari balik jendela\" mengandaikan jendela seperti manusia yang dapat bangkit",
+          "Larik \"Meski jalan kadang berliku\" mengandaikan kelancaran dalam meraih cita-cita",
+          "Larik \"Aku melangkah dengan hati megah\" melebih-lebihkan perasaan sebagai sesuatu yang megah"
+        ],
+        correct: ["Salah", "Salah", "Benar"],
+        topic: "Analisis Majas",
+        explanation: "Kunci: Salah, Salah, Benar."
+      },
+      {
+        id: 19, type: "MCMA",
+        text: "19. <b>Wujudkan Lingkungan Bebas Plastik</b><br>\“Wujudkan Lingkungan Bebas Plastik\” merupakan ajakan untuk mengurangi penggunaan plastik sekali pakai yang selama ini menjadi salah satu penyebab utama pencemaran lingkungan. Kantong, botol, sedotan, dan kemasan plastik membutuhkan waktu sangat lama untuk terurai. Jika dibuang sembarangan, sampah tersebut dapat menyumbat saluran air, mencemari tanah dan laut, serta membahayakan hewan.<br>Upaya mewujudkan lingkungan bebas plastik dapat dimulai dari kebiasaan sederhana dalam kehidupan sehari-hari. Masyarakat dapat membawa tas belanja kain, menggunakan botol minum dan wadah makanan yang dapat dipakai ulang, serta menolak sedotan atau peralatan plastik yang tidak diperlukan. Pemilahan dan daur ulang sampah juga perlu dilakukan agar plastik yang masih bernilai dapat dimanfaatkan kembali. Sekolah, keluarga, dan tempat kerja harus memberikan contoh melalui kegiatan bersih lingkungan serta edukasi yang berkelanjutan.<br>Selain tindakan individu, dukungan pemerintah dan pelaku usaha sangat diperlukan. Penyediaan tempat sampah terpilah, pembatasan plastik sekali pakai, serta penggunaan kemasan ramah lingkungan dapat mempercepat perubahan. Dengan kerja sama seluruh masyarakat, lingkungan akan menjadi lebih bersih, sehat, dan nyaman. Mengurangi plastik berarti memilih cara hidup yang bertanggung jawab demi menjaga bumi dan masa depan generasi mendatang.<br><br>Apa informasi penting yang terdapat dalam teks? (Jawaban benar lebih dari satu!)",
+        options: [
+          "Sampah plastik sulit terurai di tanah atau laut",
+          "Jumlah sampah plastik makin bertambah setiap tahun",
+          "Kurangi penggunaan plastik wujudkan lingkungan sehat"
+        ],
+        correct: [0, 2],
+        topic: "Informasi Penting Teks",
+        explanation: "Sesuai kunci jawaban (1 dan 3): sampah plastik lama terurai dan mengurangi plastik membantu mewujudkan lingkungan sehat."
+      },
+      {
+        id: 20, type: "MCMA",
+        text: "20. Berdasarkan teks <b>\"Wujudkan Lingkungan Bebas Plastik\"</b>, jika penggunaan plastik terus meningkat, kemungkinan apa yang akan terjadi? (Jawaban benar lebih dari satu!)",
+        options: [
+          "Kualitas udara makin baik",
+          "Kelestarian bumi mengkhawatirkan",
+          "Lingkungan dipenuhi barang-barang plastik"
+        ],
+        correct: [1, 2],
+        topic: "Prediksi / Akibat",
+        explanation: "Sesuai kunci jawaban (2 dan 3): kelestarian bumi mengkhawatirkan dan lingkungan dipenuhi barang plastik."
+      },
+      {
+        id: 21, type: "Kategori",
+        text: "21. Berdasarkan isi teks <b>\"Wujudkan Lingkungan Bebas Plastik\"</b>, tentukan <b>Sesuai</b> atau <b>Tidak sesuai</b> untuk setiap pernyataan berikut!",
+        statements: [
+          "Jika dibuang sembarangan, sampah tersebut dapat menyumbat saluran air, mencemari tanah dan laut, serta membahayakan hewan",
+          "Masyarakat dapat membawa tas belanja kain, menggunakan botol minum dan wadah makanan yang dapat dipakai ulang",
+          "Tidak mengurangi plastik berarti memilih cara hidup yang bertanggung jawab demi menjaga bumi dan masa depan generasi mendatang"
+        ],
+        correct: ["Sesuai", "Sesuai", "Tidak sesuai"],
+        topic: "Kesesuaian Pernyataan dengan Teks",
+        explanation: "Kunci: Sesuai, Sesuai, Tidak sesuai."
+      },
+      {
+        id: 22, type: "MCMA",
+        text: "22. <b>Solusi Bijak Berpakaian</b><br>Tren fesyen sekarang mudah diikuti melalui belanja daring. Sekali klik, pakaian langsung terbeli dan masuk lemari. Sayangnya, kebiasaan tersebut membuat pakaian menumpuk. Bahkan, pakaian tersebut jarang dikenakan. Kebiasaan membeli pakaian secara tiba-tiba disebut fast fashion. Fast fashion sering membuat anak muda boros.<br>Fast fashion menghasilkan banyak emisi gas rumah kaca. Pewarnaan kain memerlukan energi yang besar. Produksi 1 kg kain dapat menghasilkan 20 kg gas rumah kaca. Setelah digunakan, pakaian bekas sering dibuang atau dibakar. Pembakaran tersebut dapat memicu polusi udara dan laut. Bahkan, pencemaran mengancam populasi ekosistem air yang membahayakan bagi makhluk hidup.<br>Slow fashion muncul sebagai solusi terhadap masalah tersebut. Slow fashion mengajarkan kita membeli pakaian secukupnya. Pakaian berkualitas lebih awet, terutama jika menggunakan bahan yang nyaman digunakan. Kita pun dapat mengenakan pakaian lebih lama.<br>Kita dapat ikut serta menjaga lingkungan. Caranya dimulai dengan menimbang. Setelah itu, berpikir dahulu sebelum membeli. Gunakan pakaian secara lebih lama. Tindakan-tindakan tersebut juga dapat mengurangi sampah tekstil di dunia.<br><br>Paragraf pertama memuat informasi secara tersurat. Manakah pernyataan yang sesuai? (Jawaban benar lebih dari satu!)",
+        options: [
+          "fast fashion membuat generasi muda boros",
+          "Tren fashion menyebabkan pakaian menumpuk",
+          "Fast fashion menghasilkan emisi gas rumah kaca"
+        ],
+        correct: [0, 1],
+        topic: "Informasi Tersurat Paragraf",
+        explanation: "Sesuai kunci jawaban (1 dan 2) berdasarkan isi paragraf pertama."
+      },
+      {
+        id: 23, type: "Kategori",
+        text: "23. Berdasarkan teks <b>\"Solusi Bijak Berpakaian\"</b>, manakah penjelasan mengenai penggunaan imbuhan pada kata bercetak tebal yang tepat? Tentukan <b>Benar</b> atau <b>Salah</b>!",
+        statements: [
+          "Kata <b>dikenakan</b> menggunakan imbuhan di-kan. Imbuhan tersebut tidak sesuai konteks kalimat",
+          "Kata <b>membahayakan</b> menggunakan imbuhan me-kan. Imbuhan tersebut tidak sesuai konteks kalimat",
+          "Kata <b>pewarnaan</b> menggunakan imbuhan pe-an. Imbuhan tersebut tidak sesuai dengan konteks kalimat"
+        ],
+        correct: ["Salah", "Benar", "Salah"],
+        topic: "Penggunaan Imbuhan / Morfologi",
+        explanation: "Kunci: Salah, Benar, Salah."
+      },
+      {
+        id: 24, type: "MCMA",
+        text: "24. Bagaimana cara mengatasi dampak buruk <i>fast fashion</i> sesuai teks <b>\"Solusi Bijak Berpakaian\"</b>? (Jawaban benar lebih dari satu!)",
+        options: [
+          "kita dapat membeli pakaian secukupnya",
+          "kita dapat membeli pakaian secara daring",
+          "kita dapat menggunakan pakaian secara lebih lama"
+        ],
+        correct: [0, 2],
+        topic: "Solusi Berdasarkan Teks",
+        explanation: "Sesuai kunci jawaban (1 dan 3): membeli pakaian secukupnya dan mengenakan pakaian lebih lama."
+      },
+      {
+        id: 25, type: "Kategori",
+        text: "25. <b>Tupai dan Kera</b><br>Suatu pagi di hutan, Tupai melompat di sebuah pohon. Ternyata, pohon itu adalah tempat tinggal Kera. Pohon itu menjadi goyang dan mengganggu Kera.<br>“Hei, Tupai. Aku juga pandai melompat!” kata Kera.<br>“Ya, ya. Lompatanmu akan mematahkan dahan jika kaulompati!” ejek Tupai.<br>“Jangan sombong, Tupai!” seru Kera kesal.<br>Pak Musang melihat mereka bertengkar. Pak Musang geleng-geleng, lalu melerai.<br>“Bagaimana jika kalian berlomba?” kata Pak Musang.<br>“Aku pasti menang,” kata Tupai.<br>Tupai dan Kera harus melompat sampai ke ujung hutan. Saat lomba dimulai, Tupai melompat dengan cepat. Kera tak kalah cepat. Sesekali Tupai menoleh. Ia melihat Kera yang tertinggal.<br>“Hahaha, sepertinya aku yang akan menang, Kera!” teriak Tupai.<br>Tupai berlari sembarangan di dahan pohon. Tetapi, ia salah mendarat dan terjatuh ke tanah. Kera segera menghampiri Tupai. Kera menolong Tupai.<br>“Mengapa kamu tidak mengalahkanku? Kamu bisa saja menang,” kata Tupai.<br>“Aku tidak tega membiarkanmu kesakitan.”<br>Tupai menyesal dan berterima kasih.<br>Pak Musang melihat Kera membopong Tupai. Pak Musang terkejut melihat Tupai terluka. Ia segera mengobati. Ia senang Kera dan Tupai berbaikan.<br><i>Sumber: Buku cerita “Tupai dan Kera” dalam Fabel Persahabatan, Bandung, Duta, 2019.</i><br><br>Apa peristiwa yang penting mengubah sikap tokoh tupai? Tentukan <b>Benar</b> atau <b>Salah</b>!",
+        statements: [
+          "Tokoh Tupai mengikuti lomba melompat",
+          "Tokoh Tupai ditolong oleh tokoh Kera",
+          "Tokoh Tupai kalah lomba dari tokoh Kera"
+        ],
+        correct: ["Salah", "Benar", "Salah"],
+        topic: "Peristiwa Penting Cerita",
+        explanation: "Kunci: Salah, Benar, Salah."
+      },
+      {
+        id: 26, type: "Kategori",
+        text: "26. Berdasarkan cerita <b>\"Tupai dan Kera\"</b>, tentukan <b>Sesuai</b> atau <b>Tidak sesuai</b> untuk setiap pernyataan berikut!",
+        statements: [
+          "Tempat terjadinya cerita adalah di rumah tokoh Kera",
+          "Lomba terjadi saat pagi hari",
+          "Suasana cerita terasa menegangkan, tetapi tenang di akhir"
+        ],
+        correct: ["Tidak sesuai", "Sesuai", "Tidak sesuai"],
+        topic: "Latar & Suasana Cerita",
+        explanation: "Kunci: Tidak sesuai, Sesuai, Tidak sesuai."
+      },
+      {
+        id: 27, type: "MCMA",
+        text: "27. Bagaimana karakter tokoh dalam cerita <b>\"Tupai dan Kera\"</b>? (Jawaban benar lebih dari satu!)",
+        options: [
+          "Tokoh tupai berkarakter angkuh",
+          "Tokoh Kera memiliki karakter peduli",
+          "Tokoh Pak Musang memiliki sifat sabar"
+        ],
+        correct: [0, 1],
+        topic: "Karakter Tokoh Fabel",
+        explanation: "Sesuai kunci jawaban (1 dan 2)."
+      },
+      {
+        id: 28, type: "Kategori",
+        text: "28. <b>Puisi \"Harta Tanpa Suara\"</b><br>Mentari tersenyum dari balik awan<br>Menyambut tubuh yang baru terbangun<br>Air bening membelai wajahku<br>Bunda menyiapkan sarapan penuh cinta<br>Di jalan, angin berbisik pelan<br>Mengingatkanku untuk tetap kuat<br>Tak tergoda jajan sembarangan<br>Aku memilih sayur, bekal sehat<br>Sehat adalah harta tanpa suara<br>Ia tumbuh dari hal sederhana<br>Makan teratur, hati yang tenang<br>Seperti pohon yang dirawat dengan sabar<br><i>Sumber: Erina Novitami/IPE (2025)</i><br><br>Puisi tersebut memuat majas. Tentukan pernyataan mana saja yang termasuk majas <b>Personifikasi</b> yang termuat dalam setiap larik berikut! (<b>Benar</b> = Personifikasi, <b>Salah</b> = Bukan Personifikasi)",
+        statements: [
+          "Air bening membelai wajahku",
+          "Di jalan, angin berbisik pelan",
+          "Sehat adalah harta tanpa suara"
+        ],
+        correct: ["Benar", "Benar", "Salah"],
+        topic: "Identifikasi Majas Personifikasi",
+        explanation: "Kunci: Benar, Benar, Salah (larik ketiga merupakan metafora)."
+      },
+      {
+        id: 29, type: "MCMA",
+        text: "29. Berdasarkan isi puisi <b>\"Harta Tanpa Suara\"</b>, manakah perasaan penyair yang sesuai? (Jawaban benar lebih dari satu!)",
+        options: [
+          "bangga karena bisa memilih bekal sehat",
+          "Tenang saat menjalani kebiasaan pagi hari",
+          "Kecewa melihat teman jajan sembarangan"
+        ],
+        correct: [0, 1],
+        topic: "Perasaan Penyair",
+        explanation: "Sesuai kunci jawaban (1 dan 2)."
+      },
+      {
+        id: 30, type: "Kategori",
+        text: "30. Bowo tergesa-gesa berangkat ke sekolah. Ia belum sempat sarapan. Bowo terlambat sampai di sekolah. Pak guru memulai pelajaran dengan menanyakan PR. Bowo terkejut karena lupa mengerjakan PR. Akhirnya ia diminta mengerjakan PR di luar kelas. Bowo seperti ….<br><br>Peribahasa yang tepat untuk melengkapi paragraf tersebut adalah …. Tentukan <b>Benar</b> atau <b>Salah</b>!",
+        statements: [
+          "sudah banyak makan garam",
+          "sudah jatuh tertimpa tangga",
+          "sudah diludah dijilat lagi"
+        ],
+        correct: ["Salah", "Benar", "Salah"],
+        topic: "Peribahasa",
+        explanation: "Kunci: Salah, Benar, Salah (sudah jatuh tertimpa tangga menggambarkan mendapat musibah/kesulitan berturut-turut)."
+      }
+    ];
+
     const SOAL_30_BINDO_TRYOUT_1 = [
       { id: 1, type: "PG", text: "1. Makna kiasan dari kata \"paru-paru dunia\" pada teks di atas adalah .....<br><br><b>Teks: Pentingnya Menjaga Kelestarian Hutan</b><br>Wilayah Indonesia masih banyak yang berupa hamparan hutan yang sangat luas. Hutan merupakan paru-paru dunia yang memiliki peranan sangat vital bagi keseimbangan ekosistem. Selain sebagai tempat tinggal berbagai jenis flora dan fauna, hutan juga berfungsi untuk menyerap karbon dioksida dan menghasilkan oksigen. Namun, saat ini luas hutan semakin menyusut akibat aktivitas eksploitasi yang berlebihan dan alih fungsi lahan menjadi pemukiman atau perkebunan.<br>Jika kerusakan hutan terus berlanjut, dampak negatif akan dirasakan oleh manusia, seperti bencana banjir, tanah longsor, hingga anomali cuaca. Oleh karena itu, diperlukan upaya reboisasi untuk mengembalikan fungsi hutan sebagaimana mestinya. Semua pihak harus saling berkolaborasi untuk menjaga kelestarian hutan agar kehidupan aman dan nyaman.", options: ["Organ pernapasan manusia yang ada di hutan.", "Sumber utama penghasil oksigen bagi bumi.", "Tempat penyimpan cadangan air tanah.", "Wilayah yang paling luas di permukaan bumi."], correct: 1, topic: "Makna Kiasan", explanation: "Makna kiasan \"paru-paru dunia\" adalah sebagai sumber utama penghasil oksigen bagi bumi." },
       { id: 2, type: "PG", text: "2. Berdasarkan teks, apa arti dari kata \"eksploitasi\"?", options: ["Penanaman kembali hutan yang gundul.", "Perlindungan terhadap hewan langka.", "Pemanfaatan sumber daya alam untuk keuntungan pribadi secara berlebihan.", "Penelitian mengenai jenis-jenis tumbuhan di hutan."], correct: 2, topic: "Arti Kata", explanation: "Eksploitasi berarti pemanfaatan sumber daya alam untuk keuntungan pribadi secara berlebihan." },
@@ -1124,6 +1513,7 @@
       { id: 29, type: "PG", text: "29. Mengapa wisatawan banyak yang berkunjung ke Pulau Komodo?", options: ["Karena Pulau Komodo sebagai habitat asli komodo, taman nasional ini juga memiliki kekayaan bawah laut yang sangat indah", "Karena Pulau Komodo sebagai taman nasional yang memiliki banyak burung, juga memiliki kekayaan bawah laut yang sangat indah", "Karena Pulau Komodo sebagai habitat asli beruang, taman nasional ini juga memiliki kekayaan bawah laut yang sangat indah", "Karena Pulau Komodo sebagai habitat asli komodo, taman nasional ini juga memiliki keindahan alam pegunungan yang indah."], correct: 0, topic: "Pemahaman Bacaan", explanation: "Alasan kunjungan adalah melihat habitat asli komodo serta kekayaan bawah lautnya." },
       { id: 30, type: "MCMA", text: "30. Bergas melihat seekor burung pipit yang sayapnya terluka di bawah pohon mangga. Tanpa ragu, Bergas membawanya pulang dan mengobati lukanya. Setiap hari Bergas memberinya makan dengan tekun sampai burung itu bisa terbang kembali.<br>Tanggapan yang tepat untuk watak tokoh Bergas dalam cerita tersebut, ada dua dalam jawaban berikut ini adalah...", options: ["Bergas adalah anak yang baik hati karena menolong burung pipit.", "Bergas adalah anak yang pemberani karena berani memanjat pohon mangga.", "Bergas memiliki sifat peduli dan penyayang terhadap sesama makhluk hidup.", "Bergas adalah anak yang rajin karena hanya bermain dengan burung."], correct: [0, 2], topic: "Tanggapan Sifat Tokoh", explanation: "Bergas anak baik hati serta peduli dan penyayang makhluk hidup." }
     ];
+
     const SOAL_30_BINDO_TRYOUT_2 = [
       { id: 1, type: "PG", text: "1. Makna kata perundungan dalam bacaan tersebut adalah ....<br><img src='wacana_to2_no1.jpg' class='my-3 max-w-2xl w-full rounded-xl border shadow-sm mx-auto'>", options: ["tindakan menyakiti atau merendahkan seseorang secara berulang", "perbedaan pendapat yang diselesaikan dengan baik", "kegiatan membantu teman belajar", "kebiasaan bekerja bersama dalam kelompok"], correct: 0, topic: "Makna Istilah", explanation: "Perundungan adalah tindakan menyakiti atau merendahkan secara berulang." },
       { id: 2, type: "MCMA", text: "2. Pilih semua contoh perundungan yang disebutkan dalam bacaan!<br><img src='wacana_to2_no1.jpg' class='my-3 max-w-2xl w-full rounded-xl border shadow-sm mx-auto'>", options: ["Memberi julukan yang merendahkan.", "Mengajak teman bergabung dalam kegiatan.", "Menyebarkan foto untuk mempermalukan seseorang."], correct: [0, 2], topic: "Contoh Perundungan", explanation: "Julukan merendahkan dan menyebarkan foto mempermalukan adalah perundungan." },
@@ -1156,6 +1546,7 @@
       { id: 29, type: "Kategori", text: "29. Tentukan Benar atau Salah untuk setiap pernyataan berikut!<br><img src='wacana_to2_no29.jpg' class='my-3 max-w-2xl w-full rounded-xl border shadow-sm mx-auto'>", statements: ["Nara membawa jaket tebal, sedangkan Wulan hanya mengenakan seragam.", "Wulan menolak bantuan Nara dan memilih menunggu sendirian di tengah hujan.", "Wulan meminjamkan buku latihan kepada Nara sebagai bentuk kepedulian terhadap teman."], correct: ["Benar", "Salah", "Benar"], topic: "Evaluasi Cerita", explanation: "Wulan sempat menolak tetapi akhirnya menerima setelah diberi penjelasan tempat aman." },
       { id: 30, type: "PG", text: "30. Respons yang paling sesuai terhadap tindakan Nara adalah ....<br><img src='wacana_to2_no29.jpg' class='my-3 max-w-2xl w-full rounded-xl border shadow-sm mx-auto'>", options: ["kesal karena harus berbagi jaket", "menghargai kepedulian Nara yang membantu tanpa mempermalukan Wulan", "kecewa karena Wulan menolak bantuan selamanya", "marah karena teman tidak boleh saling menolong"], correct: 1, topic: "Respons Sesuai", explanation: "Tindakan Nara patut dihargai karena peduli tanpa membuat Wulan malu." }
     ];
+
     const DATABASE_SOAL = {
       matematika: {
         "Ujicoba": { title: "Matematika - Soal Ujicoba (Drilling)", questions: SOAL_30_MATEMATIKA },
@@ -1168,11 +1559,12 @@
       indonesia: {
         "Try Out 1": { title: "Bahasa Indonesia - Try Out 1", questions: SOAL_30_BINDO_TRYOUT_1 },
         "Try Out 2": { title: "Bahasa Indonesia - Try Out 2", questions: SOAL_30_BINDO_TRYOUT_2 },
-        "Try Out 3": { title: "Bahasa Indonesia - Try Out 3", questions: SOAL_30_BINDO_TRYOUT_1 },
+        "Try Out 3": { title: "Bahasa Indonesia - Try Out 3", questions: SOAL_30_BINDO_TRYOUT_3 },
         "Try Out 4": { title: "Bahasa Indonesia - Try Out 4", questions: SOAL_30_BINDO_TRYOUT_2 },
         "Try Out 5": { title: "Bahasa Indonesia - Try Out 5", questions: SOAL_30_BINDO_TRYOUT_1 }
       }
     };
+
     let selectedSubject = 'matematika';
     let currentPackageKey = 'Paket 1';
     let currentQuestions = [];
@@ -1181,6 +1573,7 @@
     let latestExamScore = 0, latestSubmissionData = null;
     let lastExamDetailAnswers = {};
     let cheatLogs = [];
+
     async function fetchCloudSettingsForStudent() {
       try {
         const res = await fetch(FIREBASE_SETTINGS_URL + "?t=" + new Date().getTime());
@@ -1193,6 +1586,7 @@
         console.warn("Menggunakan pengaturan offline/lokal:", e);
       }
     }
+
     function getAdminPackageStatus(sub, pkg) {
       try {
         const stored = localStorage.getItem('tka_pkg_status_multi');
@@ -1210,6 +1604,7 @@
       } catch(e) {}
       return (pkg === 'Ujicoba' || pkg === 'Paket 1' || pkg === 'Paket 2' || pkg === 'Try Out 1' || pkg === 'Try Out 2') ? 'buka' : 'kunci';
     }
+
     function getAdminPackageToken(sub, pkg) {
       try {
         const stored = localStorage.getItem('tka_pkg_tokens_multi');
@@ -1227,6 +1622,7 @@
       } catch(e) {}
       return sub === 'matematika' ? '123' : 'BINDO1';
     }
+
     function persistCurrentExamState() {
       const state = {
         selectedSubject, currentPackageKey, currentUser, currentQuestions,
@@ -1234,33 +1630,30 @@
       };
       localStorage.setItem('tka_active_exam_session_v16', JSON.stringify(state));
     }
+
     function checkActiveExamSession() {
       const saved = localStorage.getItem('tka_active_exam_session_v16');
       if (saved) {
         try {
           const state = JSON.parse(saved);
           if (state && state.isActive && state.timeRemaining > 10) {
-            if (confirm(`Halo ${state.currentUser.name}, ditemukan sesi ujian sebelumnya yang belum selesai.\n\nKlik OK untuk melanjutkan ujian!`)) {
-              selectedSubject = state.selectedSubject;
-              currentPackageKey = state.currentPackageKey;
-              currentUser = state.currentUser;
-              currentQuestions = state.currentQuestions;
-              currentQuestionIdx = state.currentQuestionIdx || 0;
-              userAnswers = state.userAnswers || {};
-              raguStatus = state.raguStatus || {};
-              cheatLogs = state.cheatLogs || [];
-              timeRemaining = state.timeRemaining;
-              document.getElementById('userInitial').innerText = currentUser.name.charAt(0).toUpperCase();
-              document.getElementById('examStudentName').innerText = currentUser.name;
-              document.getElementById('examStudentSchool').innerText = `${currentUser.school} • Kelas ${currentUser.className}`;
-              showScreen('viewExam');
-              renderPalette();
-              loadQuestion(currentQuestionIdx);
-              startCountdownTimer();
-              return true;
-            } else {
-              localStorage.removeItem('tka_active_exam_session_v16');
-            }
+            selectedSubject = state.selectedSubject;
+            currentPackageKey = state.currentPackageKey;
+            currentUser = state.currentUser;
+            currentQuestions = state.currentQuestions;
+            currentQuestionIdx = state.currentQuestionIdx || 0;
+            userAnswers = state.userAnswers || {};
+            raguStatus = state.raguStatus || {};
+            cheatLogs = state.cheatLogs || [];
+            timeRemaining = state.timeRemaining;
+            document.getElementById('userInitial').innerText = currentUser.name.charAt(0).toUpperCase();
+            document.getElementById('examStudentName').innerText = currentUser.name;
+            document.getElementById('examStudentSchool').innerText = `${currentUser.school} • Kelas ${currentUser.className}`;
+            showScreen('viewExam');
+            renderPalette();
+            loadQuestion(currentQuestionIdx);
+            startCountdownTimer();
+            return true;
           }
         } catch (e) {
           localStorage.removeItem('tka_active_exam_session_v16');
@@ -1268,6 +1661,7 @@
       }
       return false;
     }
+
     function populateSchoolDropdown() {
       const regSelect = document.getElementById('regSchool');
       if (regSelect.children.length <= 1) {
@@ -1277,12 +1671,25 @@
         });
       }
     }
+
     function showScreen(screenId) {
       ['viewSubjects', 'viewPackages', 'viewRegistration', 'viewExam', 'viewResult'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
       document.getElementById(screenId).classList.remove('hidden');
     }
+
+    function showCustomToast(message) {
+      let existing = document.getElementById('customToastNotice');
+      if (existing) existing.remove();
+      const toast = document.createElement('div');
+      toast.id = 'customToastNotice';
+      toast.className = 'fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-teal-500/40 text-xs sm:text-sm font-bold flex items-center gap-3';
+      toast.innerHTML = `<span>⚠️ ${message}</span><button onclick="this.parentElement.remove()" class="text-teal-400 hover:text-white font-black ml-2 cursor-pointer">✕</button>`;
+      document.body.appendChild(toast);
+      setTimeout(() => { if (toast.parentElement) toast.remove(); }, 4000);
+    }
+
     async function selectSubject(sub) {
       await fetchCloudSettingsForStudent();
       selectedSubject = sub;
@@ -1309,9 +1716,10 @@
       
       showScreen('viewPackages');
     }
+
     function selectPackage(pkg, isBuka) {
       if (!isBuka) {
-        alert("Maaf, paket soal ini masih dikunci oleh Admin!");
+        showCustomToast("Maaf, paket soal ini masih dikunci oleh Admin!");
         return;
       }
       currentPackageKey = pkg;
@@ -1320,6 +1728,7 @@
       document.getElementById('tokenErrorMsg').classList.add('hidden');
       showScreen('viewRegistration');
     }
+
     async function startExam(e) {
       e.preventDefault();
       await fetchCloudSettingsForStudent();
@@ -1330,7 +1739,7 @@
       const inputToken = document.getElementById('regToken').value.trim().toUpperCase();
       
       if (!name || !school || !absen || !inputToken) {
-        alert("Mohon lengkapi seluruh data peserta dan token ujian!");
+        showCustomToast("Mohon lengkapi seluruh data peserta dan token ujian!");
         return;
       }
       const validToken = getAdminPackageToken(selectedSubject, currentPackageKey).toUpperCase();
@@ -1359,6 +1768,7 @@
       loadQuestion(0);
       startCountdownTimer();
     }
+
     function startCountdownTimer() {
       clearInterval(examTimerInterval);
       const display = document.getElementById('timerDisplay');
@@ -1369,7 +1779,7 @@
         if (timeRemaining <= 300) display.parentElement.classList.add('animate-pulse');
         if (timeRemaining <= 0) {
           clearInterval(examTimerInterval);
-          alert("Waktu habis! Jawaban dikumpulkan otomatis.");
+          showCustomToast("Waktu habis! Jawaban dikumpulkan otomatis.");
           submitExam();
           return;
         }
@@ -1379,6 +1789,7 @@
       updateClock();
       examTimerInterval = setInterval(updateClock, 1000);
     }
+
     function renderPalette() {
       const grid = document.getElementById('paletteGrid');
       grid.innerHTML = '';
@@ -1391,6 +1802,7 @@
         grid.appendChild(btn);
       });
     }
+
     function getPaletteClass(idx) {
       const q = currentQuestions[idx];
       const isCurrent = idx === currentQuestionIdx;
@@ -1402,6 +1814,7 @@
       if (isAnswered) return base + "bg-teal-600 text-white shadow-sm";
       return base + "bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200";
     }
+
     function isQuestionAnswered(qId) {
       const ans = userAnswers[qId];
       if (ans === undefined || ans === null) return false;
@@ -1409,6 +1822,7 @@
       if (typeof ans === 'object') return Object.keys(ans).length > 0;
       return true;
     }
+
     function loadQuestion(idx) {
       currentQuestionIdx = idx;
       const q = currentQuestions[idx];
@@ -1462,6 +1876,7 @@
       renderPalette();
       persistCurrentExamState();
     }
+
     function saveAnswerPG(qId, val) { userAnswers[qId] = val; renderPalette(); persistCurrentExamState(); }
     function saveAnswerMCMA(qId, optIdx) {
       if (!userAnswers[qId]) userAnswers[qId] = [];
@@ -1484,12 +1899,29 @@
       else confirmSubmitExam();
     }
     function prevQuestion() { if (currentQuestionIdx > 0) loadQuestion(currentQuestionIdx - 1); }
+
     function confirmSubmitExam() {
       const count = Object.keys(userAnswers).length;
-      if (confirm(`Kamu telah menjawab ${count} dari ${currentQuestions.length} soal.\nYakin ingin mengumpulkan jawaban?`)) {
-        submitExam();
-      }
+      let existingModal = document.getElementById('customConfirmSubmitModal');
+      if (existingModal) existingModal.remove();
+
+      const modal = document.createElement('div');
+      modal.id = 'customConfirmSubmitModal';
+      modal.className = 'fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4';
+      modal.innerHTML = `
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-teal-100 text-center space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-xl font-black">?</div>
+          <h3 class="text-lg font-black text-slate-800">Kumpulkan Jawaban?</h3>
+          <p class="text-xs sm:text-sm text-slate-600 font-medium">Kamu telah menjawab <b>${count} dari ${currentQuestions.length} soal</b>.<br>Yakin ingin mengakhiri ujian sekarang?</p>
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button onclick="document.getElementById('customConfirmSubmitModal').remove()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">Batal</button>
+            <button onclick="document.getElementById('customConfirmSubmitModal').remove(); submitExam();" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md cursor-pointer">Ya, Kumpulkan</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
     }
+
     async function saveSubmission(sub) {
       const local = localStorage.getItem('tka_submissions_multi');
       const list = local ? JSON.parse(local) : [];
@@ -1608,6 +2040,7 @@
       }
       showScreen('viewResult');
     }
+
     function openCertificateModal() {
       if (!latestSubmissionData) return;
       const sub = latestSubmissionData;
@@ -1620,6 +2053,7 @@
     }
     function closeCertificateModal() { document.getElementById('certificateModal').classList.add('hidden'); }
     function toggleDiscussion() { document.getElementById('discussionSection').classList.toggle('hidden'); }
+
     function renderDiscussions() {
       const container = document.getElementById('discussionContainer');
       document.getElementById('discussionTitle').innerText = `Kunci Jawaban & Pembahasan ${selectedSubject.toUpperCase()} - ${currentPackageKey}`;
@@ -1640,6 +2074,7 @@
         container.appendChild(item);
       });
     }
+
     document.addEventListener('visibilitychange', () => {
       const examView = document.getElementById('viewExam');
       if (document.hidden && examView && !examView.classList.contains('hidden')) {
@@ -1648,6 +2083,7 @@
         persistCurrentExamState();
       }
     });
+
     window.addEventListener('DOMContentLoaded', () => {
       populateSchoolDropdown();
       checkActiveExamSession();
