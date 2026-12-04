@@ -51,7 +51,6 @@
       </div>
     </div>
   </header>
-
   <!-- CONTAINER UTAMA -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
     
@@ -98,7 +97,6 @@
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
-
     <!-- SCREEN 0.5: PILIH PAKET SOAL -->
     <div id="viewPackages" class="hidden max-w-4xl mx-auto w-full text-center py-6">
       <button onclick="showScreen('viewSubjects')" class="inline-flex items-center text-xs font-bold text-teal-700 hover:text-teal-900 mb-5 cursor-pointer">
@@ -114,7 +112,6 @@
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
-
     <!-- SCREEN 1: REGISTRASI & TOKEN -->
     <div id="viewRegistration" class="hidden max-w-lg mx-auto bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border border-teal-100 relative">
       <button onclick="showScreen('viewPackages')" class="inline-flex items-center text-xs font-bold text-teal-700 hover:text-teal-900 mb-5 cursor-pointer">
@@ -169,7 +166,6 @@
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
-
     <!-- SCREEN 3: CBT ENGINE -->
     <div id="viewExam" class="hidden">
       <div class="bg-white/95 rounded-2xl p-4 mb-4 shadow-sm border border-teal-100 flex flex-wrap items-center justify-between gap-3">
@@ -241,7 +237,6 @@
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
-
     <!-- SCREEN 4: HASIL NILAI -->
     <div id="viewResult" class="hidden max-w-3xl mx-auto space-y-6">
       <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-teal-100 text-center">
@@ -303,7 +298,6 @@
       </div>
     </div>
   </main>
-
   <!-- MODAL PIAGAM DIGITAL -->
   <div id="certificateModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
     <div class="bg-white max-w-4xl w-full rounded-2xl shadow-2xl relative p-3 sm:p-6 text-center border-4 border-amber-300">
@@ -381,13 +375,12 @@
       </div>
     </div>
   </div>
-
   <script>
     const FIREBASE_DB_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json";
     const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json";
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0aHffP-wqb_ElNVQtrHJltD2YOMVXzBqdbHqtUzcQzwU59g05agv-pDALvwIbAHFgoA/exec";
     
-    // DAFTAR GABUNGAN MRANGGEN, SAYUNG, DEMPET & GAJAH (31 SD GAJAH TERURUT ALFABETIS A-Z)
+    // DAFTAR GABUNGAN MRANGGEN & SAYUNG
     const LIST_SEKOLAH_MRANGGEN = [
       "SD NEGERI BANDUNGREJO 1 MRANGGEN", "SD NEGERI BANDUNGREJO 2 MRANGGEN", "SD NEGERI BANYUMENENG 1",
       "SD NEGERI BANYUMENENG 2", "SD NEGERI BATURSARI 1", "SD NEGERI BATURSARI 2", "SD NEGERI BATURSARI 3",
@@ -425,20 +418,18 @@
       "SD NEGERI KUNIR 1", "SD NEGERI KUNIR 2", "SD NEGERI KUWU 1",
       "SD NEGERI MERAK 1", "SD NEGERI MERAK 2", "SD NEGERI SIDOMULYO 1",
       "SD NEGERI SIDOMULYO 2", "SD NEGERI SIDOMULYO 3", "SDS I UNGGULAN HUBBUL WATHAN",
-      // WILAYAH KECAMATAN GAJAH (31 SD - ALFABETIS)
-      "SD NEGERI BANJARSARI 1 GAJAH", "SD NEGERI BANJARSARI 2 GAJAH", "SD NEGERI BOYOLALI",
-      "SD NEGERI GAJAH 1", "SD NEGERI GAJAH 2", "SD NEGERI GEDANGALAS 1",
-      "SD NEGERI GEDANGALAS 2", "SD NEGERI GEDANGALAS 3", "SD NEGERI JATISONO 1",
-      "SD NEGERI KEDONDONG 1", "SD NEGERI KEDONDONG 2", "SD NEGERI KEDONDONG 3",
-      "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2", "SD NEGERI MLATIHARJO 1",
-      "SD NEGERI MLATIHARJO 2", "SD NEGERI MLEKANG 2", "SD NEGERI MLEKANG 3",
-      "SD NEGERI MOJOSIMO", "SD NEGERI SAMBIROTO", "SD NEGERI SAMBUNG 1",
-      "SD NEGERI SARI 1", "SD NEGERI SARI 2", "SD NEGERI SURODADI",
-      "SD NEGERI TAMBIREJO", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI TANJUNGANYAR 2",
-      "SD NEGERI TLOGOPANDOGAN 1", "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI WILALUNG 2",
-      "SD NEGERI WILALUNG 3"
+      // WILAYAH KECAMATAN GAJAH (31 SD)
+      "SD NEGERI MOJOSIMO", "SD NEGERI KEDONDONG 1", "SD NEGERI GAJAH 2",
+      "SD NEGERI WILALUNG 3", "SD NEGERI KEDONDONG 3", "SD NEGERI SAMBIROTO",
+      "SD NEGERI JATISONO 1", "SD NEGERI TANJUNGANYAR 2", "SD NEGERI WILALUNG 2",
+      "SD NEGERI TLOGOPANDOGAN 1", "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI GEDANGALAS 2", "SD NEGERI SARI 1",
+      "SD NEGERI SURODADI", "SD NEGERI KEDONDONG 2", "SD NEGERI BANJARSARI 1 GAJAH",
+      "SD NEGERI GEDANGALAS 1", "SD NEGERI GEDANGALAS 3", "SD NEGERI BOYOLALI",
+      "SD NEGERI MLATIHARJO 1", "SD NEGERI GAJAH 1", "SD NEGERI MLATIHARJO 2",
+      "SD NEGERI SAMBUNG 1", "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2",
+      "SD NEGERI MLEKANG 3", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI MLEKANG 2",
+      "SD NEGERI SARI 2", "SD NEGERI TAMBIREJO", "SD NEGERI BANJARSARI 2 GAJAH"
     ];
-
     const SOAL_30_MATEMATIKA = [
       { id: 1, type: "PG", text: "1. Hasil dari 16⅔% × 24 - 0,25 × 20 + 1¾ × 4 adalah ....", options: ["3", "4", "6", "8"], correct: 2, topic: "Operasi Hitung Pecahan", explanation: "16⅔% = 1/6; (1/6 × 24) = 4; (0,25 × 20) = 5; (1¾ × 4) = 7. Hasil = 4 - 5 + 7 = 6. (Kunci: C)" },
       { id: 2, type: "PG", text: "2. Perhatikan tabel berikut!<br><img src='soal2.jpg' class='my-3 max-w-sm rounded-xl border shadow-sm mx-auto'><br>Pasangan yang tepat yang menunjukkan hubungan antara persen dan pecahan biasa adalah ....", options: ["1 - C, 2 - A", "1 - C, 2 - D", "3 - A, 4 - B", "3 - B, 2 - C"], correct: 1, topic: "Persen & Pecahan", explanation: "60% = 3/5 (C) dan 50% = 1/2 (D). (Kunci: B)" },
@@ -471,7 +462,6 @@
       { id: 29, type: "Kategori", text: "29. Beras setiap 4 hari, minyak setiap 12 hari. Bersama pertama kali 1 Agustus 2024. Tentukan <b>Benar</b> atau <b>Salah</b>!", statements: ["Tanggal 20 Agustus 2024 Bu Candra hanya membeli beras saja.", "Tanggal 6 September 2024 Bu Candra membeli beras dan minyak goreng secara bersamaan.", "Setiap membeli minyak goreng, Bu Candra pasti membeli beras."], correct: ["Benar", "Benar", "Benar"], topic: "KPK & Kalender", explanation: "Kunci: Benar, Benar, Benar." },
       { id: 30, type: "Kategori", text: "30. Perhatikan diagram gambar siswa SD Mutiara berikut!<br><img src='soal30.jpg' class='my-3 max-w-sm rounded-xl border shadow-sm mx-auto'><br>Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!", statements: ["Selisih siswa paling banyak dengan paling sedikit adalah 30 anak.", "Jumlah siswa kelas II, III, dan VI sama banyak.", "Jumlah siswa seluruhnya sebanyak 350 anak."], correct: ["Benar", "Salah", "Salah"], topic: "Interpretasi Piktogram", explanation: "Kunci: Benar, Salah, Salah." }
     ];
-
     const SOAL_30_MATEMATIKA_PAKET_2 = [
       {
         id: 1, type: "Kategori",
@@ -785,7 +775,323 @@
         explanation: "Total = 180, Rata-rata = 36 (Benar). Kamis+Jumat = 80, Senin-Rabu = 100 (Salah). Kenaikan terbesar Rabu ke Kamis = 15 buah (Benar). (Kunci: Benar, Salah, Benar)"
       }
     ];
-
+    const SOAL_30_MATEMATIKA_PAKET_3 = [
+      {
+        id: 1, type: "Kategori",
+        text: "1. Perhatikan bangun berikut!<br><img src='soal1_p3.jpg' class='my-3 max-w-sm rounded-xl border shadow-sm mx-auto'><br>Manakah dari gambar berikut yang senilai dengan bangun tersebut?<br>Tentukan benar atau salah pada setiap gambar berikut!",
+        statements: [
+          "<img src='soal1_1_p3.jpg' class='max-h-16 rounded border bg-white p-1'>",
+          "<img src='soal1_2_p3.jpg' class='max-h-16 rounded border bg-white p-1'>",
+          "<img src='soal1_3_p3.jpg' class='max-h-16 rounded border bg-white p-1'>"
+        ],
+        correct: ["Salah", "Benar", "Benar"],
+        topic: "Pecahan Senilai",
+        explanation: "Bangun utama menunjukkan 2/4 = 1/2. Gambar 1 (2/5) Salah, Gambar 2 (4/8 = 1/2) Benar, Gambar 3 (8/16 = 1/2) Benar."
+      },
+      {
+        id: 2, type: "PG",
+        text: "2. Empat kelompok siswa menyiapkan bahan untuk membuat minuman sehat.<br><img src='soal2_p3.jpg' class='my-3 max-w-md rounded-xl border shadow-sm mx-auto'><br>Guru meminta mereka mengurutkan jumlah sari buah dari yang paling sedikit agar pembagian bahan dapat dilakukan dengan adil.<br>Urutan pecahan dari yang terkecil ke terbesar adalah ....",
+        options: [
+          "1/2, 3/4, 2/3, 5/6",
+          "2/3, 1/2, 3/4, 5/6",
+          "1/2, 2/3, 3/4, 5/6",
+          "5/6, 3/4, 2/3, 1/2"
+        ],
+        correct: 2,
+        topic: "Urutan Pecahan",
+        explanation: "Disamakan penyebut 12: 1/2 = 6/12, 2/3 = 8/12, 3/4 = 9/12, 5/6 = 10/12. Urutan terkecil ke terbesar: 1/2, 2/3, 3/4, 5/6. (Kunci: C)"
+      },
+      {
+        id: 3, type: "MCMA",
+        text: "3. Pada kegiatan bakti sosial, satu karung beras dibagi kepada beberapa keluarga.<br><img src='soal3_p3.jpg' class='my-3 max-w-md rounded-xl border shadow-sm mx-auto'><br>Sisa paket akan diberikan kepada keluarga D. Panitia perlu mengetahui bagian yang diterima keluarga D sebelum menuliskan laporan.<br>Manakah pernyataan yang benar tentang pembagian paket tersebut? (Jawaban benar lebih dari satu!)",
+        options: [
+          "Sisa paket beras untuk keluarga D adalah 20% dari seluruh paket.",
+          "Jumlah bagian keluarga A dan B adalah 60% dari seluruh paket.",
+          "Selisih bagian keluarga C dan D adalah 10% dari seluruh paket."
+        ],
+        correct: [0, 1],
+        topic: "Pecahan & Persen",
+        explanation: "A = 0,25 = 25%, B = 35%, C = 1/5 = 20%. Sisa D = 100% - (25% + 35% + 20%) = 20% (Opsi 1 Benar). A + B = 60% (Opsi 2 Benar). Selisih C dan D = 0% (Opsi 3 Salah)."
+      },
+      {
+        id: 4, type: "PG",
+        text: "4. Perpustakaan sekolah menerima 244 buku cerita. Sebanyak 36 buku disumbangkan ke kelas rendah. Sisa buku disusun ke dalam 8 rak dengan jumlah yang sama. Sebelum menyusun buku, petugas menghitung jumlah buku yang harus ditempatkan pada setiap rak.<br>Berapa buku yang ditempatkan pada setiap rak?",
+        options: ["24", "25", "26", "30"],
+        correct: 2,
+        topic: "Operasi Hitung Bilangan Cacah",
+        explanation: "Sisa buku = 244 - 36 = 208 buku. Tiap rak = 208 : 8 = 26 buku. (Kunci: C)"
+      },
+      {
+        id: 5, type: "MCMA",
+        text: "5. Ibu membuat 3 loyang kue. Setiap loyang membutuhkan 3/4 kg tepung. Di rumah masih tersedia 1/2 kg tepung.<br>Manakah pernyataan yang benar? (Jawaban benar lebih dari satu!)",
+        options: [
+          "Jumlah tepung yang dibutuhkan untuk membuat 3 loyang kue adalah 2 1/4 kg.",
+          "Tepung yang harus dibeli Ibu adalah 1 3/4 kg.",
+          "Tepung yang tersedia di rumah sudah cukup untuk membuat seluruh adonan kue."
+        ],
+        correct: [0, 1],
+        topic: "Operasi Hitung Pecahan",
+        explanation: "Kebutuhan = 3 × 3/4 = 9/4 = 2 1/4 kg (Opsi 1 Benar). Kekurangan = 2 1/4 - 1/2 = 1 3/4 kg (Opsi 2 Benar)."
+      },
+      {
+        id: 6, type: "PG",
+        text: "6. Bu Guru memiliki 72 pensil, 96 penghapus, dan 120 penggaris. Semua alat tulis akan dimasukkan ke dalam paket dengan isi setiap jenis barang sama banyak pada setiap paket. Tidak boleh ada alat tulis tersisa dan jumlah paket yang dibuat harus sebanyak mungkin.<br>Jumlah paket terbanyak yang dapat dibuat adalah ....",
+        options: ["12", "18", "24", "36"],
+        correct: 2,
+        topic: "FPB",
+        explanation: "FPB dari 72, 96, dan 120 adalah 24 paket. (Kunci: C)"
+      },
+      {
+        id: 7, type: "PG",
+        text: "7. Tiga lampu hias di halaman sekolah berkedip secara teratur. Lampu merah berkedip setiap 12 detik, lampu biru setiap 18 detik, dan lampu hijau setiap 30 detik. Pada pukul 19.00 ketiganya berkedip bersamaan. Petugas ingin mengetahui kapan ketiganya akan kembali berkedip bersamaan.<br>Ketiganya akan berkedip bersama lagi setelah ....",
+        options: ["60 detik", "90 detik", "180 detik", "360 detik"],
+        correct: 2,
+        topic: "KPK",
+        explanation: "KPK dari 12, 18, dan 30 adalah 180 detik. (Kunci: C)"
+      },
+      {
+        id: 8, type: "MCMA",
+        text: "8. Untuk kegiatan kelas, siswa menyiapkan 48 buku tulis, 60 pensil, dan 72 penghapus. Semua barang akan dibagikan ke dalam beberapa bingkisan dengan isi setiap jenis barang sama banyak. Setiap bingkisan harus berisi ketiga jenis barang dan tidak boleh ada barang tersisa.<br>Manakah pernyataan yang benar jika siswa ingin membuat bingkisan sebanyak mungkin? (Jawaban benar lebih dari satu!)",
+        options: [
+          "Jumlah bingkisan yang dapat dibuat adalah 12 bingkisan.",
+          "Setiap bingkisan berisi 4 buku tulis, 5 pensil, dan 6 penghapus.",
+          "Jumlah pensil dan penghapus adalah 12."
+        ],
+        correct: [0, 1],
+        topic: "FPB Bingkisan",
+        explanation: "FPB(48, 60, 72) = 12 bingkisan (Opsi 1 Benar). Isi per bingkisan: 48/12 = 4 buku, 60/12 = 5 pensil, 72/12 = 6 penghapus (Opsi 2 Benar)."
+      },
+      {
+        id: 9, type: "PG",
+        text: "9. Ikan tuna merupakan salah satu ikan yang memiliki banyak kandungan gizi. Berikut informasi terkait manfaat mengkonsumsi ikan tuna.<br><img src='soal9_p3.jpg' class='my-3 max-w-md rounded-xl border shadow-sm mx-auto'><br>Berapa porsi ikan tuna yang diperlukan untuk memperoleh 125 gram protein?",
+        options: ["2 porsi.", "3 porsi.", "4 porsi.", "5 porsi."],
+        correct: 3,
+        topic: "Perbandingan & Proporsi",
+        explanation: "1 porsi mengandung 25 gram protein. Untuk 125 gram diperlukan 125 : 25 = 5 porsi. (Kunci: D)"
+      },
+      {
+        id: 10, type: "Kategori",
+        text: "10. Di sebuah taman kota, lampu hias berkedip setiap 12 menit sekali, sedangkan air mancur menyala setiap 18 menit sekali. Kedua aktivitas tersebut terjadi bersamaan pada pukul 08.00. Dua petugas taman memperkirakan waktu kedua aktivitas tersebut terjadi bersamaan kembali.<br>Tentukan benar atau salah pada setiap pernyataan berikut berdasarkan informasi tersebut!",
+        statements: [
+          "KPK dari 12 dan 18 adalah 36, sehingga kedua aktivitas terjadi bersamaan setiap 36 menit.",
+          "Pada pukul 08.36 lampu hias dan air mancur kembali menyala secara bersamaan kedua kalinya.",
+          "Pada pukul 09.15 lampu hias dan air mancur kembali menyala secara bersamaan ketiga kalinya."
+        ],
+        correct: ["Benar", "Benar", "Salah"],
+        topic: "KPK & Waktu",
+        explanation: "KPK(12,18) = 36 menit (Benar). Bersamaan ke-2 = 08.36 (Benar). Bersamaan ke-3 = 08.36 + 36 menit = 09.12, bukan 09.15 (Salah)."
+      },
+      {
+        id: 11, type: "Kategori",
+        text: "11. Pak Dimas setiap Hari Jumat mengadakan program pembagian makanan gratis kepada warga sekitar. Dalam kegiatan tersebut, Pak Dimas menyiapkan sebanyak 120 paket makanan, dengan setiap paket mengandung 350 kalori. Seluruh paket akan dibagikan kepada warga agar kebutuhan energi dapat terpenuhi melalui makanan yang bergizi.<br><img src='soal11_p3.jpg' class='my-3 max-w-sm rounded-xl border shadow-sm mx-auto'><br>Setelah kegiatan sarapan, masih tersisa 35 kotak makanan.<br>Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+        statements: [
+          "Total energi dari 120 porsi kotak makanan adalah 42.000 kalori.",
+          "Jika 35 porsi kotak makanan masih tersisa, berarti total kalori yang dibagikan 30.000 kalori.",
+          "Total berat ayam panggang yang tersedia pada seluruh porsi adalah 9000 gr."
+        ],
+        correct: ["Benar", "Salah", "Benar"],
+        topic: "Operasi Hitung & Tabel",
+        explanation: "120 × 350 = 42.000 kalori (Benar). Paket terbagikan = 120 - 35 = 85 porsi × 350 = 29.750 kalori, bukan 30.000 (Salah). Ayam panggang = 120 × 75 g = 9.000 g (Benar)."
+      },
+      {
+        id: 12, type: "MCMA",
+        text: "12. Sebuah akuarium berbentuk balok memiliki panjang 80 cm, lebar 40 cm, dan tinggi 50 cm. Akuarium akan diisi air hanya sampai 7/8 bagian agar ikan memiliki ruang udara di atas permukaan air. Petugas perlu menghitung volume air yang harus disiapkan.<br>Manakah dua pernyataan yang benar berdasarkan informasi tersebut? Pilih dua jawaban yang tepat!",
+        options: [
+          "Volume seluruh akuarium adalah 160.000 cm³.",
+          "Volume air yang harus diisi ke dalam akuarium adalah 140 liter.",
+          "Kekurangan air untuk memenuhi akuarium hingga penuh adalah 30 liter."
+        ],
+        correct: [0, 1],
+        topic: "Volume Balok",
+        explanation: "Volume total = 80 × 40 × 50 = 160.000 cm³ = 160 liter (Opsi 1 Benar). Air 7/8 × 160 = 140 liter (Opsi 2 Benar). Kekurangan = 20 liter."
+      },
+      {
+        id: 13, type: "PG",
+        text: "13. Nizam sedang menyusun kubus besar dengan ukuran 3 × 3 × 3 menggunakan kubus-kubus satuan yang berukuran sama. Beberapa kubus satuan telah disusun membentuk tumpukan seperti pada gambar berikut.<br><img src='soal13_p3.jpg' class='my-3 max-w-xs rounded-xl border shadow-sm mx-auto'><br>Berapa banyak kubus satuan lagi yang harus ditambahkan Nizam agar susunan tersebut menjadi kubus besar yang utuh?",
+        options: ["12 kubus satuan", "13 kubus satuan", "15 kubus satuan", "16 kubus satuan"],
+        correct: 3,
+        topic: "Volume Kubus Satuan",
+        explanation: "Total kubus 3×3×3 = 27 kubus satuan. Susunan yang ada terdiri dari 11 kubus satuan (lapisan bawah 7, tengah 3, atas 1). Kekurangan = 27 - 11 = 16 kubus satuan. (Kunci: D)"
+      },
+      {
+        id: 14, type: "Kategori",
+        text: "14. Aufa memiliki dua buah pensil yang diukur menggunakan penggaris. Pensil pertama diukur mulai dari angka 4,5 cm hingga 22,5 cm. Sementara itu, pensil kedua diukur mulai dari angka 9,5 cm hingga 26 cm.<br>Berdasarkan hasil pengukuran tersebut, tentukan apakah setiap pernyataan berikut Benar atau Salah!",
+        statements: [
+          "Pensil pertama lebih panjang daripada pensil kedua.",
+          "Jumlah panjang kedua pensil adalah 34,5 cm.",
+          "Selisih panjang pensil pertama dan kedua adalah 2,5 cm"
+        ],
+        correct: ["Benar", "Benar", "Salah"],
+        topic: "Pengukuran Panjang",
+        explanation: "Pensil 1 = 22,5 - 4,5 = 18 cm. Pensil 2 = 26 - 9,5 = 16,5 cm. Pensil 1 > Pensil 2 (Benar). Jumlah = 18 + 16,5 = 34,5 cm (Benar). Selisih = 1,5 cm (Salah)."
+      },
+      {
+        id: 15, type: "PG",
+        text: "15. Empat benda di meja seorang arsitek memiliki panjang berbeda. Sebuah pensil panjang 14 cm, spidol 143 mm, jangka 1,3 dm, dan penggaris 0,2 m. Agar dapat disusun dari yang paling pendek, semua ukuran harus diubah ke satuan yang sama.<br>Urutan benda dari yang terpendek hingga terpanjang adalah ....",
+        options: [
+          "Pensil, spidol, jangka, penggaris",
+          "Spidol, jangka, penggaris, pensil",
+          "Penggaris, spidol, penggaris, jangka",
+          "Jangka, pensil, spidol, penggaris"
+        ],
+        correct: 3,
+        topic: "Konversi Satuan Panjang",
+        explanation: "Jangka = 13 cm (1,3 dm), Pensil = 14 cm, Spidol = 14,3 cm (143 mm), Penggaris = 20 cm (0,2 m). Urutan: Jangka, pensil, spidol, penggaris. (Kunci: D)"
+      },
+      {
+        id: 16, type: "MCMA",
+        text: "16. Fira, Ira dan Alisha sedang berolahraga lari di lapangan. Mereka membawa botol yang berisi air minum. Botol Fira berisi 1,5 liter air, Botol milik Ira berisi 750 ml, dan botol Alisha berisi 2.000 cm³. Guru ingin membandingkan isi ketiga wadah tanpa tertukar oleh satuan yang berbeda.<br>Manakah pernyataan yang benar? (Jawaban benar lebih dari satu!)",
+        options: [
+          "Botol Fira merupakan botol yang memiliki isi paling banyak dibandingkan kedua temannya.",
+          "Botol Ira merupakan botol yang memiliki isi paling sedikit dibandingkan kedua temannya.",
+          "Selisih isi botol Ira dan Alisha adalah 1.250 ml."
+        ],
+        correct: [1, 2],
+        topic: "Konversi Satuan Volume",
+        explanation: "Fira = 1.500 ml, Ira = 750 ml, Alisha = 2.000 ml. Ira paling sedikit (Opsi 2 Benar). Selisih Alisha dan Ira = 2.000 - 750 = 1.250 ml (Opsi 3 Benar)."
+      },
+      {
+        id: 17, type: "MCMA",
+        text: "17. Bu Evi ingin membuat es buah untuk acara keluarga. Ia menyiapkan tiga wadah berisi es buah dengan satuan volume yang berbeda sebagai berikut:<br><img src='soal17_p3.jpg' class='my-3 max-w-md rounded-xl border shadow-sm mx-auto'><br>Manakah pernyataan yang benar tentang wadah es buah tersebut? (Jawaban benar lebih dari satu!)",
+        options: [
+          "Volume cairan di Wadah A lebih sedikit daripada volume cairan di Wadah B.",
+          "Wadah C memiliki volume cairan yang paling banyak di antara ketiga wadah.",
+          "Selisih volume cairan antara Wadah B dan Wadah C adalah 200 ml"
+        ],
+        correct: [1, 2],
+        topic: "Perbandingan Volume",
+        explanation: "Wadah A = 2,5 L = 2.500 ml, Wadah B = 240 cl = 2.400 ml, Wadah C = 2.600 ml. Wadah C paling banyak (Opsi 2 Benar), selisih B dan C = 200 ml (Opsi 3 Benar)."
+      },
+      {
+        id: 18, type: "Kategori",
+        text: "18. Pada saat praktek pembelajaran menimbang, Rima membawa 3 bahan dari rumah. Ia mencatat berat ketiga bahan antara lain beras 20 hg, gula 750 gram, dan kacang 25 dag. Semua berat akan dibandingkan dalam satuan gram agar mudah dihitung.<br>Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+        statements: [
+          "Beras merupakan bahan makanan yang memiliki berat paling besar dibandingkan gula dan kacang.",
+          "Kacang merupakan bahan makanan yang memiliki berat lebih besar daripada gula.",
+          "Selisih berat gula dan kacang adalah 500 gram."
+        ],
+        correct: ["Benar", "Salah", "Benar"],
+        topic: "Konversi Satuan Berat",
+        explanation: "Beras = 2.000 g, Gula = 750 g, Kacang = 250 g. Beras paling besar (Benar). Kacang < Gula (Salah). Selisih gula & kacang = 750 - 250 = 500 g (Benar)."
+      },
+      {
+        id: 19, type: "MCMA",
+        text: "19. Tasya sedang menyiapkan martabak untuk acara keluarga. Ia menggunakan beberapa bahan dengan berat yang berbeda-beda.<br><img src='soal19_p3.jpg' class='my-3 max-w-md rounded-xl border shadow-sm mx-auto'><br>Manakah pernyataan yang benar tentang bahan martabak tersebut? (Jawaban benar lebih dari satu!)",
+        options: [
+          "Berat seluruh bahan yang digunakan adalah 710 gram.",
+          "Berat tepung terigu lebih besar daripada berat gula pasir dan mentega jika digabungkan.",
+          "Berat seluruh bahan kurang dari 7 hg."
+        ],
+        correct: [0, 1],
+        topic: "Satuan Berat",
+        explanation: "Tepung = 500 g, Gula = 2 hg = 200 g, Mentega = 1 dag = 10 g. Total = 710 g (Opsi 1 Benar). Tepung (500 g) > Gula + Mentega (210 g) (Opsi 2 Benar)."
+      },
+      {
+        id: 20, type: "PG",
+        text: "20. Jam dinding di ruang kelas menunjukkan waktu sesuai dengan gambar berikut.<br><img src='soal20_p3.jpg' class='my-3 max-w-xs rounded-xl border shadow-sm mx-auto'><br>Guru memberi waktu membaca selama 1 jam 35 menit, kemudian siswa diminta menuliskan ringkasan selama 20 menit. Siswa harus menentukan pukul berapa seluruh kegiatan selesai.<br>Jam berapa kegiatan membaca dan menulis ringkasan selesai?",
+        options: ["09.35", "09.45", "10.05", "10.15"],
+        correct: 3,
+        topic: "Pengukuran Waktu",
+        explanation: "Jam menunjukkan pukul 08.20. Total durasi = 1 jam 35 menit + 20 menit = 1 jam 55 menit. 08.20 + 1 jam 55 menit = 10.15. (Kunci: D)"
+      },
+      {
+        id: 21, type: "MCMA",
+        text: "21. Pada hari Jumat, murid kelas 6 mengikuti dua kegiatan di sekolah. Kegiatan pertama adalah latihan pramuka selama 1 jam 35 menit. Setelah kegiatan pertama selesai murid beristirahat selama 20 menit. Selanjutnya murid kelas 6 mengikuti kegiatan kedua yaitu latihan menari selama 1 jam 25 menit. Kegiatan pertama dimulai pukul 07.15 WIB.<br>Pernyataan yang benar berdasarkan informasi di atas adalah .... (Jawaban benar lebih dari satu!)",
+        options: [
+          "Kegiatan pertama berakhir pukul 08.50 WIB.",
+          "Kegiatan kedua dimulai pukul 09.10 WIB.",
+          "Seluruh rangkaian kegiatan berakhir pukul 10.45 WIB."
+        ],
+        correct: [0, 1],
+        topic: "Durasi Kegiatan",
+        explanation: "Pramuka: 07.15 + 1 jam 35 menit = 08.50 WIB (Opsi 1 Benar). Istirahat 20 menit → mulai menari 09.10 WIB (Opsi 2 Benar). Selesai = 09.10 + 1 jam 25 menit = 10.35 WIB."
+      },
+      {
+        id: 22, type: "PG",
+        text: "22. Sekolah mengadakan kegiatan kunjungan ke pusat ilmu pengetahuan yang berjarak 150 km dari sekolah. Rombongan berangkat menggunakan bus pukul 06.45. Selama perjalanan, bus melaju dengan kecepatan rata-rata 50 km/jam. Setelah menempuh perjalanan selama 1 jam 30 menit, bus berhenti selama 35 menit karena harus menunggu perbaikan ringan.<br>Berdasarkan informasi tersebut, pukul berapa bus tiba di tempat tujuan?",
+        options: ["Pukul 09.45", "Pukul 10.05", "Pukul 10.20", "Pukul 11.20"],
+        correct: 2,
+        topic: "Kecepatan, Jarak, dan Waktu",
+        explanation: "Waktu tempuh = 150 : 50 = 3 jam. Total waktu dengan istirahat = 3 jam 35 menit. Tiba = 06.45 + 3 jam 35 menit = Pukul 10.20. (Kunci: C)"
+      },
+      {
+        id: 23, type: "MCMA",
+        text: "23. Perhatikan gambar berikut!<br><img src='soal23_p3.jpg' class='my-3 max-w-md rounded-xl border shadow-sm mx-auto'><br>Siswa kelas VI merancang sebuah proyek penataan ulang taman sekolah yang memiliki bentuk persegi panjang (32 m × 18 m). Siswa berencana memasang pagar hias di sekeliling taman serta menanam pohon pelindung.<br>Manakah pernyataan yang benar tentang penataan taman tersebut? (Jawaban benar lebih dari satu!)",
+        options: [
+          "Jika harga pagar hias adalah Rp75.000,00 per meter, maka total biaya minimal yang dibutuhkan untuk memagari seluruh keliling taman adalah Rp7.500.000,00.",
+          "Selisih antara ukuran panjang dan lebar taman jika dikonversikan ke dalam satuan milimeter adalah 14.000 mm.",
+          "Jika di sekeliling luar taman akan ditanam pohon pelindung dengan jarak antar pohon tepat 2 meter, maka jumlah pohon yang dibutuhkan adalah 55 batang."
+        ],
+        correct: [0, 1],
+        topic: "Keliling Persegi Panjang",
+        explanation: "Keliling = 2 × (32 + 18) = 100 m. Biaya pagar = 100 × Rp75.000 = Rp7.500.000 (Opsi 1 Benar). Selisih p - l = 32 - 18 = 14 m = 14.000 mm (Opsi 2 Benar). Jumlah pohon = 100 : 2 = 50 batang (Opsi 3 Salah)."
+      },
+      {
+        id: 24, type: "PG",
+        text: "24. Perhatikan gambar berikut!<br><img src='soal24_p3.jpg' class='my-3 max-w-sm rounded-xl border shadow-sm mx-auto'><br>Volume gabungan balok dan kubus tersebut adalah ....",
+        options: ["18.000 cm³", "20.000 cm³", "26.000 cm³", "30.000 cm³"],
+        correct: 2,
+        topic: "Volume Bangun Ruang Gabungan",
+        explanation: "Volume kubus A = 20 × 20 × 20 = 8.000 cm³. Volume balok B = 45 × 20 × 20 = 18.000 cm³. Total = 8.000 + 18.000 = 26.000 cm³. (Kunci: C)"
+      },
+      {
+        id: 25, type: "PG",
+        text: "25. Perhatikan gambar berikut!<br><img src='soal25_p3.jpg' class='my-3 max-w-sm rounded-xl border shadow-sm mx-auto'><br>Besar sudut ABC kira-kira adalah ....",
+        options: ["3 sudut satuan", "4 sudut satuan", "5 sudut satuan", "6 sudut satuan"],
+        correct: 0,
+        topic: "Pengukuran Sudut",
+        explanation: "Sudut satuan sebesar 25°. Besar sudut ABC sekitar 75° yang setara dengan 3 sudut satuan (3 × 25° = 75°). (Kunci: A)"
+      },
+      {
+        id: 26, type: "PG",
+        text: "26. Panitia jalan sehat memperkirakan kebutuhan air minum bagi 48 peserta. Berdasarkan kegiatan sebelumnya, setiap peserta biasanya menghabiskan sekitar 2 botol kecil berisi 250 ml. Panitia ingin membeli air dalam kemasan galon berisi 19 liter. Untuk menghindari kekurangan, panitia menghitung perkiraan total kebutuhan air.<br>Perkiraan kebutuhan air seluruh peserta paling dekat dengan ....",
+        options: ["12 liter", "19 liter", "24 liter", "48 liter"],
+        correct: 2,
+        topic: "Estimasi & Konversi Volume",
+        explanation: "48 peserta × 2 × 250 ml = 48 × 500 ml = 24.000 ml = 24 liter. (Kunci: C)"
+      },
+      {
+        id: 27, type: "PG",
+        text: "27. Perhatikan tabel berikut ini!<br><img src='soal27_p3.jpg' class='my-3 max-w-md rounded-xl border shadow-sm mx-auto'><br>Ibu Ani merupakan pustakawan di SD Harapan Bangsa. Untuk melengkapi laporan mingguan kepada kepala sekolah, Ibu Ani ingin mengetahui perbedaan jumlah buku yang dipinjam pada hari dengan peminjaman terbanyak dan hari dengan peminjaman paling sedikit.<br>Berdasarkan data pada piktogram tersebut, berapakah selisih jumlah buku yang dipinjam antara jumlah peminjam terbanyak dengan jumlah peminjam paling sedikit?",
+        options: ["10", "17", "18", "20"],
+        correct: 1,
+        topic: "Interpretasi Piktogram",
+        explanation: "Senin = 27, Selasa = 21, Rabu = 31 (terbanyak), Kamis = 19, Jumat = 14 (paling sedikit). Selisih = 31 - 14 = 17 buku. (Kunci: B)"
+      },
+      {
+        id: 28, type: "PG",
+        text: "28. Di sebuah toko alat tulis, dua paket spidol ditawarkan dengan harga berbeda. Paket A berisi 6 spidol seharga Rp18.000,00, sedangkan Paket B berisi 10 spidol seharga Rp28.000,00. Rani membutuhkan 30 spidol untuk kegiatan kelas. Ia ingin memilih paket yang memberikan harga per spidol paling murah dan jumlah pembelian tepat 30 spidol.",
+        options: [
+          "5 Paket A, total Rp95.000,00",
+          "3 Paket B, total Rp84.000,00",
+          "2 Paket A dan 2 Paket B, total Rp92.000,00",
+          "1 Paket A dan 3 Paket B, total Rp102.000,00"
+        ],
+        correct: 1,
+        topic: "Aritmatika Sosial",
+        explanation: "Harga satuan Paket A = Rp3.000/spidol, Paket B = Rp2.800/spidol. Paling murah untuk 30 spidol adalah 3 Paket B = 3 × Rp28.000 = Rp84.000,00. (Kunci: B)"
+      },
+      {
+        id: 29, type: "PG",
+        text: "29. Sebuah kelas yang berisi 30 siswa mengadakan survei warna favorit. Hasilnya untuk warna yang dipilih adalah:<br>merah, biru, biru, hijau, kuning, biru, merah, merah, hijau, biru, hijau, kuning, biru, biru, merah, merah, kuning, hijau, merah, biru, kuning, merah, biru, kuning, biru, merah, kuning, hijau, biru, merah.<br>Warna yang paling banyak dipilih oleh siswa adalah …",
+        options: ["Merah", "Hijau", "Kuning", "Biru"],
+        correct: 3,
+        topic: "Pengolahan Data (Modus)",
+        explanation: "Frekuensi: Biru = 10 siswa, Merah = 9 siswa, Kuning = 6 siswa, Hijau = 5 siswa. Modus adalah Biru. (Kunci: D)"
+      },
+      {
+        id: 30, type: "Kategori",
+        text: "30. Perhatikan tabel hasil Try Out berikut!<br><img src='soal30_p3.jpg' class='my-3 max-w-md rounded-xl border shadow-sm mx-auto'><br>Tentukan Benar atau Salah pada setiap pernyataan berikut berdasarkan tabel tersebut!",
+        statements: [
+          "Rata-rata nilai hasil Tryout pertama semua mata pelajaran adalah 75",
+          "Rata-rata nilai Tryout Matematika adalah 75",
+          "Selisih rata-rata semua mata pelajaran pada Tryout pertama dengan keempat adalah 10."
+        ],
+        correct: ["Salah", "Benar", "Benar"],
+        topic: "Rata-rata Data Tabel",
+        explanation: "Rata-rata TO I = (65 + 75)/2 = 70, bukan 75 (Salah). Rata-rata Matematika = (65 + 70 + 80 + 75 + 85)/5 = 375/5 = 75 (Benar). Rata-rata TO IV = (75 + 85)/2 = 80; selisih TO IV dan TO I = 80 - 70 = 10 (Benar)."
+      }
+    ];
     const SOAL_30_BINDO_TRYOUT_1 = [
       { id: 1, type: "PG", text: "1. Makna kiasan dari kata \"paru-paru dunia\" pada teks di atas adalah .....<br><br><b>Teks: Pentingnya Menjaga Kelestarian Hutan</b><br>Wilayah Indonesia masih banyak yang berupa hamparan hutan yang sangat luas. Hutan merupakan paru-paru dunia yang memiliki peranan sangat vital bagi keseimbangan ekosistem. Selain sebagai tempat tinggal berbagai jenis flora dan fauna, hutan juga berfungsi untuk menyerap karbon dioksida dan menghasilkan oksigen. Namun, saat ini luas hutan semakin menyusut akibat aktivitas eksploitasi yang berlebihan dan alih fungsi lahan menjadi pemukiman atau perkebunan.<br>Jika kerusakan hutan terus berlanjut, dampak negatif akan dirasakan oleh manusia, seperti bencana banjir, tanah longsor, hingga anomali cuaca. Oleh karena itu, diperlukan upaya reboisasi untuk mengembalikan fungsi hutan sebagaimana mestinya. Semua pihak harus saling berkolaborasi untuk menjaga kelestarian hutan agar kehidupan aman dan nyaman.", options: ["Organ pernapasan manusia yang ada di hutan.", "Sumber utama penghasil oksigen bagi bumi.", "Tempat penyimpan cadangan air tanah.", "Wilayah yang paling luas di permukaan bumi."], correct: 1, topic: "Makna Kiasan", explanation: "Makna kiasan \"paru-paru dunia\" adalah sebagai sumber utama penghasil oksigen bagi bumi." },
       { id: 2, type: "PG", text: "2. Berdasarkan teks, apa arti dari kata \"eksploitasi\"?", options: ["Penanaman kembali hutan yang gundul.", "Perlindungan terhadap hewan langka.", "Pemanfaatan sumber daya alam untuk keuntungan pribadi secara berlebihan.", "Penelitian mengenai jenis-jenis tumbuhan di hutan."], correct: 2, topic: "Arti Kata", explanation: "Eksploitasi berarti pemanfaatan sumber daya alam untuk keuntungan pribadi secara berlebihan." },
@@ -818,7 +1124,6 @@
       { id: 29, type: "PG", text: "29. Mengapa wisatawan banyak yang berkunjung ke Pulau Komodo?", options: ["Karena Pulau Komodo sebagai habitat asli komodo, taman nasional ini juga memiliki kekayaan bawah laut yang sangat indah", "Karena Pulau Komodo sebagai taman nasional yang memiliki banyak burung, juga memiliki kekayaan bawah laut yang sangat indah", "Karena Pulau Komodo sebagai habitat asli beruang, taman nasional ini juga memiliki kekayaan bawah laut yang sangat indah", "Karena Pulau Komodo sebagai habitat asli komodo, taman nasional ini juga memiliki keindahan alam pegunungan yang indah."], correct: 0, topic: "Pemahaman Bacaan", explanation: "Alasan kunjungan adalah melihat habitat asli komodo serta kekayaan bawah lautnya." },
       { id: 30, type: "MCMA", text: "30. Bergas melihat seekor burung pipit yang sayapnya terluka di bawah pohon mangga. Tanpa ragu, Bergas membawanya pulang dan mengobati lukanya. Setiap hari Bergas memberinya makan dengan tekun sampai burung itu bisa terbang kembali.<br>Tanggapan yang tepat untuk watak tokoh Bergas dalam cerita tersebut, ada dua dalam jawaban berikut ini adalah...", options: ["Bergas adalah anak yang baik hati karena menolong burung pipit.", "Bergas adalah anak yang pemberani karena berani memanjat pohon mangga.", "Bergas memiliki sifat peduli dan penyayang terhadap sesama makhluk hidup.", "Bergas adalah anak yang rajin karena hanya bermain dengan burung."], correct: [0, 2], topic: "Tanggapan Sifat Tokoh", explanation: "Bergas anak baik hati serta peduli dan penyayang makhluk hidup." }
     ];
-
     const SOAL_30_BINDO_TRYOUT_2 = [
       { id: 1, type: "PG", text: "1. Makna kata perundungan dalam bacaan tersebut adalah ....<br><img src='wacana_to2_no1.jpg' class='my-3 max-w-2xl w-full rounded-xl border shadow-sm mx-auto'>", options: ["tindakan menyakiti atau merendahkan seseorang secara berulang", "perbedaan pendapat yang diselesaikan dengan baik", "kegiatan membantu teman belajar", "kebiasaan bekerja bersama dalam kelompok"], correct: 0, topic: "Makna Istilah", explanation: "Perundungan adalah tindakan menyakiti atau merendahkan secara berulang." },
       { id: 2, type: "MCMA", text: "2. Pilih semua contoh perundungan yang disebutkan dalam bacaan!<br><img src='wacana_to2_no1.jpg' class='my-3 max-w-2xl w-full rounded-xl border shadow-sm mx-auto'>", options: ["Memberi julukan yang merendahkan.", "Mengajak teman bergabung dalam kegiatan.", "Menyebarkan foto untuk mempermalukan seseorang."], correct: [0, 2], topic: "Contoh Perundungan", explanation: "Julukan merendahkan dan menyebarkan foto mempermalukan adalah perundungan." },
@@ -851,13 +1156,12 @@
       { id: 29, type: "Kategori", text: "29. Tentukan Benar atau Salah untuk setiap pernyataan berikut!<br><img src='wacana_to2_no29.jpg' class='my-3 max-w-2xl w-full rounded-xl border shadow-sm mx-auto'>", statements: ["Nara membawa jaket tebal, sedangkan Wulan hanya mengenakan seragam.", "Wulan menolak bantuan Nara dan memilih menunggu sendirian di tengah hujan.", "Wulan meminjamkan buku latihan kepada Nara sebagai bentuk kepedulian terhadap teman."], correct: ["Benar", "Salah", "Benar"], topic: "Evaluasi Cerita", explanation: "Wulan sempat menolak tetapi akhirnya menerima setelah diberi penjelasan tempat aman." },
       { id: 30, type: "PG", text: "30. Respons yang paling sesuai terhadap tindakan Nara adalah ....<br><img src='wacana_to2_no29.jpg' class='my-3 max-w-2xl w-full rounded-xl border shadow-sm mx-auto'>", options: ["kesal karena harus berbagi jaket", "menghargai kepedulian Nara yang membantu tanpa mempermalukan Wulan", "kecewa karena Wulan menolak bantuan selamanya", "marah karena teman tidak boleh saling menolong"], correct: 1, topic: "Respons Sesuai", explanation: "Tindakan Nara patut dihargai karena peduli tanpa membuat Wulan malu." }
     ];
-
     const DATABASE_SOAL = {
       matematika: {
         "Ujicoba": { title: "Matematika - Soal Ujicoba (Drilling)", questions: SOAL_30_MATEMATIKA },
         "Paket 1": { title: "Matematika - Soal Paket 1", questions: SOAL_30_MATEMATIKA },
         "Paket 2": { title: "Matematika - Soal Paket 2", questions: SOAL_30_MATEMATIKA_PAKET_2 },
-        "Paket 3": { title: "Matematika - Soal Paket 3", questions: SOAL_30_MATEMATIKA },
+        "Paket 3": { title: "Matematika - Soal Paket 3", questions: SOAL_30_MATEMATIKA_PAKET_3 },
         "Paket 4": { title: "Matematika - Soal Paket 4", questions: SOAL_30_MATEMATIKA },
         "Paket 5": { title: "Matematika - Soal Paket 5", questions: SOAL_30_MATEMATIKA }
       },
@@ -869,7 +1173,6 @@
         "Try Out 5": { title: "Bahasa Indonesia - Try Out 5", questions: SOAL_30_BINDO_TRYOUT_1 }
       }
     };
-
     let selectedSubject = 'matematika';
     let currentPackageKey = 'Paket 1';
     let currentQuestions = [];
@@ -878,7 +1181,6 @@
     let latestExamScore = 0, latestSubmissionData = null;
     let lastExamDetailAnswers = {};
     let cheatLogs = [];
-
     async function fetchCloudSettingsForStudent() {
       try {
         const res = await fetch(FIREBASE_SETTINGS_URL + "?t=" + new Date().getTime());
@@ -891,7 +1193,6 @@
         console.warn("Menggunakan pengaturan offline/lokal:", e);
       }
     }
-
     function getAdminPackageStatus(sub, pkg) {
       try {
         const stored = localStorage.getItem('tka_pkg_status_multi');
@@ -909,7 +1210,6 @@
       } catch(e) {}
       return (pkg === 'Ujicoba' || pkg === 'Paket 1' || pkg === 'Paket 2' || pkg === 'Try Out 1' || pkg === 'Try Out 2') ? 'buka' : 'kunci';
     }
-
     function getAdminPackageToken(sub, pkg) {
       try {
         const stored = localStorage.getItem('tka_pkg_tokens_multi');
@@ -927,7 +1227,6 @@
       } catch(e) {}
       return sub === 'matematika' ? '123' : 'BINDO1';
     }
-
     function persistCurrentExamState() {
       const state = {
         selectedSubject, currentPackageKey, currentUser, currentQuestions,
@@ -935,7 +1234,6 @@
       };
       localStorage.setItem('tka_active_exam_session_v16', JSON.stringify(state));
     }
-
     function checkActiveExamSession() {
       const saved = localStorage.getItem('tka_active_exam_session_v16');
       if (saved) {
@@ -970,7 +1268,6 @@
       }
       return false;
     }
-
     function populateSchoolDropdown() {
       const regSelect = document.getElementById('regSchool');
       if (regSelect.children.length <= 1) {
@@ -980,14 +1277,12 @@
         });
       }
     }
-
     function showScreen(screenId) {
       ['viewSubjects', 'viewPackages', 'viewRegistration', 'viewExam', 'viewResult'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
       document.getElementById(screenId).classList.remove('hidden');
     }
-
     async function selectSubject(sub) {
       await fetchCloudSettingsForStudent();
       selectedSubject = sub;
@@ -1014,7 +1309,6 @@
       
       showScreen('viewPackages');
     }
-
     function selectPackage(pkg, isBuka) {
       if (!isBuka) {
         alert("Maaf, paket soal ini masih dikunci oleh Admin!");
@@ -1026,7 +1320,6 @@
       document.getElementById('tokenErrorMsg').classList.add('hidden');
       showScreen('viewRegistration');
     }
-
     async function startExam(e) {
       e.preventDefault();
       await fetchCloudSettingsForStudent();
@@ -1066,7 +1359,6 @@
       loadQuestion(0);
       startCountdownTimer();
     }
-
     function startCountdownTimer() {
       clearInterval(examTimerInterval);
       const display = document.getElementById('timerDisplay');
@@ -1087,7 +1379,6 @@
       updateClock();
       examTimerInterval = setInterval(updateClock, 1000);
     }
-
     function renderPalette() {
       const grid = document.getElementById('paletteGrid');
       grid.innerHTML = '';
@@ -1100,7 +1391,6 @@
         grid.appendChild(btn);
       });
     }
-
     function getPaletteClass(idx) {
       const q = currentQuestions[idx];
       const isCurrent = idx === currentQuestionIdx;
@@ -1112,7 +1402,6 @@
       if (isAnswered) return base + "bg-teal-600 text-white shadow-sm";
       return base + "bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200";
     }
-
     function isQuestionAnswered(qId) {
       const ans = userAnswers[qId];
       if (ans === undefined || ans === null) return false;
@@ -1120,7 +1409,6 @@
       if (typeof ans === 'object') return Object.keys(ans).length > 0;
       return true;
     }
-
     function loadQuestion(idx) {
       currentQuestionIdx = idx;
       const q = currentQuestions[idx];
@@ -1174,7 +1462,6 @@
       renderPalette();
       persistCurrentExamState();
     }
-
     function saveAnswerPG(qId, val) { userAnswers[qId] = val; renderPalette(); persistCurrentExamState(); }
     function saveAnswerMCMA(qId, optIdx) {
       if (!userAnswers[qId]) userAnswers[qId] = [];
@@ -1203,7 +1490,6 @@
         submitExam();
       }
     }
-
     async function saveSubmission(sub) {
       const local = localStorage.getItem('tka_submissions_multi');
       const list = local ? JSON.parse(local) : [];
@@ -1235,7 +1521,7 @@
       }, Math.floor(Math.random() * 5000));
     }
     
-    function submitExam() {
+function submitExam() {
       clearInterval(examTimerInterval);
       let totalRawScore = 0;
       let detailAnswersRecord = {};
@@ -1322,7 +1608,6 @@
       }
       showScreen('viewResult');
     }
-
     function openCertificateModal() {
       if (!latestSubmissionData) return;
       const sub = latestSubmissionData;
@@ -1333,7 +1618,6 @@
       document.getElementById('certScore').innerText = sub.finalScore;
       document.getElementById('certificateModal').classList.remove('hidden');
     }
-
     function closeCertificateModal() { document.getElementById('certificateModal').classList.add('hidden'); }
     function toggleDiscussion() { document.getElementById('discussionSection').classList.toggle('hidden'); }
     function renderDiscussions() {
@@ -1356,7 +1640,6 @@
         container.appendChild(item);
       });
     }
-
     document.addEventListener('visibilitychange', () => {
       const examView = document.getElementById('viewExam');
       if (document.hidden && examView && !examView.classList.contains('hidden')) {
@@ -1365,7 +1648,6 @@
         persistCurrentExamState();
       }
     });
-
     window.addEventListener('DOMContentLoaded', () => {
       populateSchoolDropdown();
       checkActiveExamSession();
