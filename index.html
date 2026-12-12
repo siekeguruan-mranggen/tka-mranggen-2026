@@ -16,6 +16,8 @@
     .hidden { display: none !important; }
     .card-subject { border-radius: 1.5rem; overflow: hidden; background: #ffffff; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s ease; }
     .card-subject:hover { transform: translateY(-4px); }
+    #questionContent img, #optionsContainer img { cursor: zoom-in; transition: transform 0.15s ease; }
+    #questionContent img:hover, #optionsContainer img:hover { transform: scale(1.01); }
     @media print {
       body { background: white !important; }
       body * { visibility: hidden; }
@@ -196,15 +198,23 @@
         <div class="lg:col-span-8 space-y-4">
           <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-teal-50 min-h-[480px] flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
                 <div class="flex items-center gap-2">
                   <span class="px-3 py-1 rounded-lg bg-teal-600 text-white font-black text-xs" id="questionNumberBadge">Soal No. 1</span>
                   <span class="text-xs font-bold text-slate-600" id="questionTypeBadge">Pilihan Ganda</span>
                 </div>
-                <span class="text-xs font-bold text-slate-400" id="questionPointsRule">Bobot: 1 Poin</span>
+                <div class="flex items-center gap-2">
+                  <!-- Pengatur Ukuran Huruf (A- / A / A+) -->
+                  <div class="inline-flex items-center bg-slate-100 rounded-xl p-0.5 border border-slate-200" title="Atur ukuran teks soal">
+                    <button type="button" onclick="changeExamFontSize(-1)" class="px-2 py-1 text-[11px] font-black text-slate-700 hover:bg-white rounded-lg transition cursor-pointer">A-</button>
+                    <button type="button" onclick="resetExamFontSize()" class="px-2 py-1 text-[11px] font-black text-teal-800 hover:bg-white rounded-lg transition cursor-pointer">A</button>
+                    <button type="button" onclick="changeExamFontSize(1)" class="px-2 py-1 text-[11px] font-black text-slate-700 hover:bg-white rounded-lg transition cursor-pointer">A+</button>
+                  </div>
+                  <span class="text-xs font-bold text-slate-400" id="questionPointsRule">Bobot: 1 Poin</span>
+                </div>
               </div>
-              <div id="questionContent" class="text-slate-800 text-sm sm:text-base leading-relaxed space-y-4 font-normal"></div>
-              <div id="optionsContainer" class="mt-6 space-y-3"></div>
+              <div id="questionContent" class="text-slate-800 text-sm sm:text-base leading-relaxed space-y-4 font-normal" style="touch-action: pinch-zoom pan-x pan-y;"></div>
+              <div id="optionsContainer" class="mt-6 space-y-3" style="touch-action: pinch-zoom pan-x pan-y;"></div>
             </div>
             
             <div class="flex items-center justify-between border-t border-slate-100 pt-4 mt-8">
@@ -419,6 +429,25 @@
       </button>
 
       <p class="text-[11px] font-bold text-rose-600" id="examViolationCounterText">Total pelanggaran tercatat: 1 kali</p>
+    </div>
+  </div>
+
+  <!-- MODAL ZOOM GAMBAR SOAL (LIGHTBOX TANPA KELUAR FULLSCREEN) -->
+  <div id="imageZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex flex-col justify-between p-3 sm:p-5">
+    <div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-700 px-4 py-2.5 rounded-2xl text-white">
+      <span class="text-xs font-bold text-teal-300">🔍 Mode Perbesar Gambar (Cubitan layar / tombol +/-)</span>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="adjustLightboxZoom(-0.25)" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-black cursor-pointer">➖ Perkecil</button>
+        <span id="lightboxZoomLabel" class="px-2 text-xs font-mono font-bold text-amber-300">100%</span>
+        <button type="button" onclick="adjustLightboxZoom(0.25)" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-black cursor-pointer">➕ Perbesar</button>
+        <button type="button" onclick="closeImageZoomModal()" class="ml-2 px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 rounded-xl text-xs font-black cursor-pointer">✕ Tutup</button>
+      </div>
+    </div>
+    <div class="flex-1 overflow-auto flex items-center justify-center my-3 custom-scrollbar" style="touch-action: pinch-zoom pan-x pan-y;" onclick="if(event.target === this) closeImageZoomModal()">
+      <img id="imageZoomTarget" src="" alt="Perbesaran Gambar Soal" class="max-w-none rounded-xl shadow-2xl border border-slate-700 transition-transform duration-150 origin-center" style="width: 90vw; max-width: 900px;">
+    </div>
+    <div class="text-center text-[11px] font-semibold text-slate-300">
+      Ketuk tombol <b>Perbesar (+)</b> atau geser layar untuk membaca detail gambar, lalu tekan <b>Tutup</b> untuk kembali menjawab.
     </div>
   </div>
 
@@ -1996,6 +2025,62 @@
     let isFullscreenSupported = false;
     let isExamLocked = false;
     let lastViolationTimestamp = 0;
+    let examFontScaleStep = 0; // -1 kecil, 0 normal, 1 besar, 2 sangat besar
+    let lightboxZoomLevel = 1;
+
+    function changeExamFontSize(delta) {
+      examFontScaleStep = Math.max(-1, Math.min(3, examFontScaleStep + delta));
+      applyExamFontScale();
+    }
+    function resetExamFontSize() {
+      examFontScaleStep = 0;
+      applyExamFontScale();
+    }
+    function applyExamFontScale() {
+      const sizes = {
+        '-1': '0.82rem',
+        '0': '0.95rem',
+        '1': '1.12rem',
+        '2': '1.28rem',
+        '3': '1.45rem'
+      };
+      const pxSize = sizes[String(examFontScaleStep)] || '0.95rem';
+      const qEl = document.getElementById('questionContent');
+      const optEl = document.getElementById('optionsContainer');
+      if (qEl) qEl.style.fontSize = pxSize;
+      if (optEl) {
+        optEl.querySelectorAll('span, td, th').forEach(el => {
+          el.style.fontSize = pxSize;
+        });
+      }
+    }
+
+    function openImageZoomModal(src) {
+      if (!src) return;
+      lightboxZoomLevel = 1;
+      const img = document.getElementById('imageZoomTarget');
+      const label = document.getElementById('lightboxZoomLabel');
+      if (img) {
+        img.src = src;
+        img.style.transform = 'scale(1)';
+      }
+      if (label) label.innerText = '100%';
+      const modal = document.getElementById('imageZoomModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function adjustLightboxZoom(delta) {
+      lightboxZoomLevel = Math.max(0.75, Math.min(2.75, Number((lightboxZoomLevel + delta).toFixed(2))));
+      const img = document.getElementById('imageZoomTarget');
+      const label = document.getElementById('lightboxZoomLabel');
+      if (img) img.style.transform = `scale(${lightboxZoomLevel})`;
+      if (label) label.innerText = `${Math.round(lightboxZoomLevel * 100)}%`;
+    }
+
+    function closeImageZoomModal() {
+      const modal = document.getElementById('imageZoomModal');
+      if (modal) modal.classList.add('hidden');
+    }
 
     // Helper penyimpanan aman agar tidak memicu SecurityError pada iframe sandbox
     const memoryStorageFallback = {};
@@ -2457,6 +2542,18 @@
       document.getElementById('checkRagu').checked = !!raguStatus[q.id];
       document.getElementById('btnPrev').disabled = idx === 0;
       document.getElementById('btnNext').innerText = idx === currentQuestions.length - 1 ? 'Selesai' : 'Selanjutnya';
+
+      // Pasang klik zoom pada setiap gambar di soal & opsi jawaban
+      document.querySelectorAll('#questionContent img, #optionsContainer img').forEach(imgEl => {
+        imgEl.title = 'Klik untuk memperbesar gambar';
+        imgEl.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openImageZoomModal(imgEl.getAttribute('src'));
+        });
+      });
+
+      applyExamFontScale();
       renderPalette();
       persistCurrentExamState();
     }
