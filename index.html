@@ -382,6 +382,46 @@
     </div>
   </div>
 
+  <!-- MODAL UJIAN TERKUNCI (ANTI-CURANG & FULLSCREEN LOCK ADAPTIF) -->
+  <div id="examLockModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-md flex flex-col items-center justify-center p-4 select-none">
+    <!-- Toast Peringatan Pelanggaran di Bagian Atas -->
+    <div id="examViolationBanner" class="mb-4 max-w-md w-full bg-white rounded-2xl p-3.5 shadow-xl border border-rose-200 flex items-start justify-between gap-3 transition-all">
+      <div class="flex items-start gap-3 text-left">
+        <div class="w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center font-black text-xs shrink-0 mt-0.5">✕</div>
+        <div>
+          <p class="text-xs sm:text-sm font-black text-slate-900 leading-snug" id="examViolationTitle">Anda keluar dari halaman ujian</p>
+          <p class="text-[11px] font-semibold text-slate-500 mt-0.5" id="examViolationDesc">Tercatat dan akan dievaluasi oleh guru.</p>
+        </div>
+      </div>
+      <button type="button" onclick="document.getElementById('examViolationBanner').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 font-black text-xs px-1.5 py-0.5 rounded-lg cursor-pointer" title="Tutup notifikasi">✕</button>
+    </div>
+
+    <!-- Kartu Utama Ujian Terkunci -->
+    <div class="bg-white max-w-md w-full rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 text-center space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-2xl shadow-inner">🔒</div>
+      <div>
+        <h3 class="text-xl sm:text-2xl font-black text-slate-900">Ujian Terkunci</h3>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1.5 leading-relaxed" id="examLockSubtitle">
+          Anda keluar dari layar ujian atau Mode Fullscreen. Ketuk tombol di bawah untuk kembali dan melanjutkan ujian.
+        </p>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 flex items-center gap-3 text-left">
+        <span class="w-6 h-6 rounded-full border border-slate-400 text-slate-600 flex items-center justify-center text-xs font-black shrink-0">i</span>
+        <p class="text-xs font-semibold text-slate-700 leading-snug" id="examLockInfoText">
+          Soal tidak bisa dikerjakan di luar Mode Fullscreen atau saat berpindah tab/aplikasi.
+        </p>
+      </div>
+
+      <button type="button" onclick="resumeExamFullscreen()" id="btnResumeFullscreen" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-black text-sm shadow-lg shadow-orange-500/30 transition flex items-center justify-center gap-2 cursor-pointer">
+        <span>⛶</span>
+        <span id="btnResumeFullscreenText">Kembali ke Fullscreen</span>
+      </button>
+
+      <p class="text-[11px] font-bold text-rose-600" id="examViolationCounterText">Total pelanggaran tercatat: 1 kali</p>
+    </div>
+  </div>
+
   <script>
     const FIREBASE_DB_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json";
     const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json";
@@ -474,9 +514,9 @@
     const SOAL_30_MATEMATIKA_PAKET_2 = [
       {
         id: 1, type: "Kategori",
-        text: "1. Perhatikan gambar berikut!<br><img src='soal1_p2.jpg' class='my-3 max-w-sm rounded-xl border shadow-sm mx-auto'><br>Tentukan apakah setiap gambar pilihan menunjukkan pecahan yang senilai dengan pecahan pada gambar utama!<br>Berilah tanda centang pada kolom Senilai atau Tidak Senilai untuk setiap gambar pilihan!",
+        text: "1. Perhatikan gambar berikut!<br><img src='soal1_p2.jpg' class='my-3 max-w-sm rounded-xl border shadow-sm mx-auto'><br>Tentukan apakah setiap gambar pilihan menunjukkan pecahan yang senilai dengan pecahan pada gambar utama!<br>Berilah tanda centang pada kolom Benar (Senilai) atau Salah (Tidak Senilai) untuk setiap gambar pilihan!",
         statements: ["Gambar A", "Gambar B", "Gambar C"],
-        correct: ["Senilai", "Tidak Senilai", "Senilai"],
+        correct: ["Benar", "Salah", "Benar"],
         topic: "Pecahan Senilai",
         explanation: "Gambar Utama menunjukkan 1/3. Gambar A (2/6 = 1/3) Benar, Gambar B (1/4) Salah, Gambar C (3/9 = 1/3) Benar."
       },
@@ -1741,15 +1781,15 @@
       },
       {
         id: 21, type: "Kategori",
-        text: "21. Berdasarkan isi teks <b>\"Wujudkan Lingkungan Bebas Plastik\"</b>, tentukan <b>Sesuai</b> atau <b>Tidak sesuai</b> untuk setiap pernyataan berikut!",
+        text: "21. Berdasarkan isi teks <b>\"Wujudkan Lingkungan Bebas Plastik\"</b>, tentukan <b>Sesuai</b> atau <b>Tidak Sesuai</b> untuk setiap pernyataan berikut!",
         statements: [
           "Jika dibuang sembarangan, sampah tersebut dapat menyumbat saluran air, mencemari tanah dan laut, serta membahayakan hewan",
           "Masyarakat dapat membawa tas belanja kain, menggunakan botol minum dan wadah makanan yang dapat dipakai ulang",
           "Tidak mengurangi plastik berarti memilih cara hidup yang bertanggung jawab demi menjaga bumi dan masa depan generasi mendatang"
         ],
-        correct: ["Sesuai", "Sesuai", "Tidak sesuai"],
+        correct: ["Sesuai", "Sesuai", "Tidak Sesuai"],
         topic: "Kesesuaian Pernyataan dengan Teks",
-        explanation: "Kunci: Sesuai, Sesuai, Tidak sesuai."
+        explanation: "Kunci: Sesuai, Sesuai, Tidak Sesuai."
       },
       {
         id: 22, type: "MCMA",
@@ -1801,15 +1841,15 @@
       },
       {
         id: 26, type: "Kategori",
-        text: "26. Berdasarkan cerita <b>\"Tupai dan Kera\"</b>, tentukan <b>Sesuai</b> atau <b>Tidak sesuai</b> untuk setiap pernyataan berikut!",
+        text: "26. Berdasarkan cerita <b>\"Tupai dan Kera\"</b>, tentukan <b>Sesuai</b> atau <b>Tidak Sesuai</b> untuk setiap pernyataan berikut!",
         statements: [
           "Tempat terjadinya cerita adalah di rumah tokoh Kera",
           "Lomba terjadi saat pagi hari",
           "Suasana cerita terasa menegangkan, tetapi tenang di akhir"
         ],
-        correct: ["Tidak sesuai", "Sesuai", "Tidak sesuai"],
+        correct: ["Tidak Sesuai", "Sesuai", "Tidak Sesuai"],
         topic: "Latar & Suasana Cerita",
-        explanation: "Kunci: Tidak sesuai, Sesuai, Tidak sesuai."
+        explanation: "Kunci: Tidak Sesuai, Sesuai, Tidak Sesuai."
       },
       {
         id: 27, type: "MCMA",
@@ -1874,7 +1914,7 @@
       { id: 10, type: "MCMA", text: "10. Berdasarkan tindakan Kelinci dan Kura-kura dalam cerita, nilai moral paling penting yang diajarkan adalah... (Pilih dua jawaban yang benar!)", options: ["Kerendahan hati", "Disiplin", "Ketekunan", "Ketergesa-gesaan"], correct: [0, 2], topic: "Nilai Moral", explanation: "Nilai moral utama adalah Kerendahan hati dan Ketekunan." },
       { id: 11, type: "PG", text: "11. Apa fungsi utama dari Kalimat (6) dalam mengembangkan cerita?", options: ["Memperkenalkan latar tempat baru di dalam cerita Kelinci dan Kura-kura", "Menjelaskan alasan mengapa Kelinci memutuskan untuk beristirahat.", "Menghubungkan Kelinci dan Kura-kura di garis akhir yang menyenangkan", "Menyimpulkan hasil akhir dari perlombaan tersebut dengan jujur"], correct: 1, topic: "Fungsi Kalimat", explanation: "Kalimat (6) menjelaskan alasan kelinci tidur siang karena bosan menunggu." },
       { id: 12, type: "PG", text: "12. Berdasarkan pengalaman pribadi atau pengetahuan umum Anda, peristiwa hilangnya sepeda Ameera karena lupa mengunci adalah kejadian yang...<br><br><b>Teks: Sepeda Baru untuk Ameera</b><br>Ameera sangat gembira karena mendapatkan hadiah sepeda baru dari Ayah. Sepeda itu berwarna merah cerah. Pada hari pertama, Ameera membawa sepedanya ke sekolah dengan penuh kebanggaan, meskipun jarak rumah ke sekolah hanya 100 meter. Sayangnya, karena terlalu bersemangat, ia lupa mengunci sepedanya saat masuk ke kelas. Saat pulang sekolah, Ameera terkejut mendapati sepedanya sudah hilang dari tempat parkir. Ameera pun menangis menyesal dan berjanji akan selalu berhati-hati dan disiplin dalam menjaga barang miliknya.", options: ["Tidak mungkin terjadi di lingkungan sekolah dan masyarakat", "Sangat umum dan sering terjadi di lingkungan masyarakat.", "Hanya terjadi jika sepeda tersebut bukan sepeda baru.", "Merupakan kejadian aneh dan sangat menggelikan"], correct: 1, topic: "Penalaran Situasi", explanation: "Kejadian lupa mengunci dan berisiko hilang sangat umum terjadi." },
-      { id: 13, type: "Kategori", text: "13. Tentukan dengan memberi tanda centang apakah tindakan atau pemikiran berikut Relevan atau Tidak Relevan dengan ide dalam teks!<br><br><b>Teks:</b> Penggunaan kantong plastik sekali pakai adalah penyumbang terbesar masalah sampah di kota kita. Untuk mengurangi dampaknya, pemerintah kota akan mulai menerapkan aturan baru: setiap warga wajib membawa tas belanja sendiri dan tidak boleh menggunakan kantong plastik dari toko saat berbelanja.", statements: ["Saya akan terus membeli kantong plastik baru setiap berbelanja agar praktis.", "Mengurangi penggunaan plastik adalah tanggung jawab orang dewasa, bukan anak-anak.", "Saya akan mulai memasukkan tas lipat ke dalam tas sekolah atau tas belanja Ibu saya.", "Mengganti tas plastik dengan tas dari bahan lainnya yang bisa dipakai berulang kali"], correct: ["Tidak Relevan", "Tidak Relevan", "Relevan", "Relevan"], topic: "Relevansi Teks", explanation: "Pernyataan 1 dan 2 tidak relevan; pernyataan 3 dan 4 relevan." },
+      { id: 13, type: "Kategori", text: "13. Tentukan dengan memberi tanda centang apakah tindakan atau pemikiran berikut Relevan atau Tidak Relevan dengan ide dalam teks!<br><br><b>Teks:</b> Penggunaan kantong plastik sekali pakai adalah penyumbang terbesar masalah sampah di kota kita. Untuk mengurangi dampaknya, pemerintah kota akan mulai menerapkan aturan baru: setiap warga wajib membawa tas belanja sendiri dan tidak boleh menggunakan kantong plastik dari toko saat berbelanja.", statements: ["Saya akan terus membeli kantong plastik baru setiap berbelanja agar praktis.", "Mengurangi penggunaan plastik adalah tanggung jawab orang dewasa, bukan anak-anak.", "Saya akan mulai memasukkan tas lipat ke dalam tas sekolah atau tas belanja Ibu saya.", "Mengganti tas plastik dengan tas dari bahan lainnya yang bisa dipakai berulang kali"], correct: ["Tidak Sesuai", "Tidak Sesuai", "Sesuai", "Sesuai"], topic: "Relevansi Teks", explanation: "Pernyataan 1 dan 2 tidak relevan; pernyataan 3 dan 4 relevan." },
       { id: 14, type: "MCMA", text: "14. Kegiatan itu mendapat respons positif dari warga karena mereka mendapatkan banyak keuntungan.<br>Berdasarkan kalimat tersebut di atas, apa sinonim dari kata yang dicetak miring? Pilihlah dua jawaban yang tepat!", options: ["Kemudahan", "Manfaat", "Laba", "Rugi"], correct: [1, 2], topic: "Sinonim", explanation: "Keuntungan bersinonim dengan Manfaat dan Laba." },
       { id: 15, type: "PG", text: "15. Apa gagasan pokok dari kutipan teks di atas?<br><br><b>Teks:</b> Di sebuah desa terpencil, hiduplah seorang kakek tua bernama Kakek Hariman. Ia sangat gemar menanam pohon meskipun usianya sudah senja. Suatu hari, seorang pemuda bertanya, “Kakek, mengapa kakek masih menanam pohon? Padahal, kakek mungkin tidak akan sempat menikmati buahnya?” Kakek Hariman tersenyum simpul lalu menjawab, “Aku menanam bukan hanya untuk diriku, melainkan untuk anak cucu semua agar mereka bisa berteduh dan menikmati hasilnya nanti. Selain itu, aku memang sangat mencintai kegiatanku ini.”", options: ["Cara menanam pohon yang benar di desa terpencil.", "Pertanyaan seorang pemuda kepada kakek tua yang menanam pohon", "Kegemaran Kakek Hariman menanam pohon di masa tua.", "Cerita Kakek Hariman yang mencintai semua cucunya"], correct: 2, topic: "Gagasan Pokok", explanation: "Teks menceritakan kegemaran Kakek Hariman menanam pohon di masa tua." },
       { id: 16, type: "PG", text: "16. Berdasarkan teks di atas, bagaimana watak atau karakter Kakek Hariman?", options: ["Peduli dan tidak mau diganggu.", "Sombong karena banyak menanam pohon.", "Rajin bekerja dan mudah menyerah.", "Peduli pada masa depan dan murah hati."], correct: 3, topic: "Watak Tokoh", explanation: "Kakek Hariman peduli pada masa depan generasi penerus dan ikhlas berbagi." },
@@ -1953,14 +1993,159 @@
     let latestExamScore = 0, latestSubmissionData = null;
     let lastExamDetailAnswers = {};
     let cheatLogs = [];
+    let isFullscreenSupported = false;
+    let isExamLocked = false;
+    let lastViolationTimestamp = 0;
+
+    // Helper penyimpanan aman agar tidak memicu SecurityError pada iframe sandbox
+    const memoryStorageFallback = {};
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memoryStorageFallback, key) ? memoryStorageFallback[key] : null;
+      }
+    }
+    function safeStorageSet(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        memoryStorageFallback[key] = String(value);
+      }
+    }
+    function safeStorageRemove(key) {
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {
+        delete memoryStorageFallback[key];
+      }
+    }
+
+    // Deteksi dukungan Fullscreen API secara adaptif (Android/Desktop vs iPhone/Safari/WebView/Sandbox)
+    function checkFullscreenSupport() {
+      try {
+        const docEl = document.documentElement;
+        if (!docEl) {
+          isFullscreenSupported = false;
+          return false;
+        }
+        const enabled = document.fullscreenEnabled || document.webkitFullscreenEnabled || document.msFullscreenEnabled;
+        const hasMethod = Boolean(docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen);
+        const isIPhone = /iPhone|iPod/i.test(navigator.userAgent || '');
+        const isInIframe = window.self !== window.top;
+        isFullscreenSupported = Boolean(enabled && hasMethod && !isIPhone && !isInIframe);
+        return isFullscreenSupported;
+      } catch (e) {
+        isFullscreenSupported = false;
+        return false;
+      }
+    }
+
+    function isCurrentlyFullscreen() {
+      try {
+        return Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function requestExamFullscreen() {
+      if (!checkFullscreenSupport()) return false;
+      const docEl = document.documentElement;
+      try {
+        if (docEl.requestFullscreen) {
+          const promise = docEl.requestFullscreen();
+          if (promise && typeof promise.then === 'function') await promise;
+          return true;
+        } else if (docEl.webkitRequestFullscreen) {
+          docEl.webkitRequestFullscreen();
+          return true;
+        } else if (docEl.msRequestFullscreen) {
+          docEl.msRequestFullscreen();
+          return true;
+        }
+      } catch (err) {
+        isFullscreenSupported = false;
+      }
+      return false;
+    }
+
+    function exitExamFullscreenSafe() {
+      try {
+        if (isCurrentlyFullscreen()) {
+          if (document.exitFullscreen) {
+            const p = document.exitFullscreen();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          } else if (document.msExitFullscreen) {
+            document.msExitFullscreen();
+          }
+        }
+      } catch (e) {}
+    }
+
+    function isExamScreenActive() {
+      const examView = document.getElementById('viewExam');
+      return Boolean(examView && !examView.classList.contains('hidden'));
+    }
+
+    function triggerExamLock(reasonLabel) {
+      if (!isExamScreenActive()) return;
+      if (document.getElementById('customConfirmSubmitModal')) return;
+
+      const now = Date.now();
+      if (now - lastViolationTimestamp > 1500) {
+        lastViolationTimestamp = now;
+        const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        cheatLogs.push(`${reasonLabel} pada pukul ${waktu}`);
+        persistCurrentExamState();
+      }
+
+      isExamLocked = true;
+      const modal = document.getElementById('examLockModal');
+      const banner = document.getElementById('examViolationBanner');
+      const titleEl = document.getElementById('examViolationTitle');
+      const subtitleEl = document.getElementById('examLockSubtitle');
+      const infoEl = document.getElementById('examLockInfoText');
+      const btnTextEl = document.getElementById('btnResumeFullscreenText');
+      const counterEl = document.getElementById('examViolationCounterText');
+
+      if (banner) banner.classList.remove('hidden');
+      if (titleEl) titleEl.innerText = reasonLabel;
+      if (counterEl) counterEl.innerText = `Total pelanggaran tercatat: ${cheatLogs.length} kali`;
+
+      if (checkFullscreenSupport()) {
+        if (subtitleEl) subtitleEl.innerText = "Anda keluar dari Mode Fullscreen atau halaman ujian. Ketuk tombol di bawah untuk kembali dan melanjutkan ujian.";
+        if (infoEl) infoEl.innerText = "Soal tidak bisa dikerjakan di luar Mode Fullscreen.";
+        if (btnTextEl) btnTextEl.innerText = "Kembali ke Fullscreen";
+      } else {
+        if (subtitleEl) subtitleEl.innerText = "Anda terdeteksi meninggalkan halaman ujian. Ketuk tombol di bawah untuk melanjutkan pengerjaan soal.";
+        if (infoEl) infoEl.innerText = "Harap tetap berada di halaman ujian hingga seluruh soal selesai dikumpulkan.";
+        if (btnTextEl) btnTextEl.innerText = "Lanjutkan Ujian";
+      }
+
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    async function resumeExamFullscreen() {
+      const modal = document.getElementById('examLockModal');
+      if (checkFullscreenSupport()) {
+        try {
+          await requestExamFullscreen();
+        } catch (e) {}
+      }
+      isExamLocked = false;
+      if (modal) modal.classList.add('hidden');
+    }
 
     async function fetchCloudSettingsForStudent() {
       try {
         const res = await fetch(FIREBASE_SETTINGS_URL + "?t=" + new Date().getTime());
         const data = await res.json();
         if (data) {
-          if (data.status) localStorage.setItem('tka_pkg_status_multi', JSON.stringify(data.status));
-          if (data.tokens) localStorage.setItem('tka_pkg_tokens_multi', JSON.stringify(data.tokens));
+          if (data.status) safeStorageSet('tka_pkg_status_multi', JSON.stringify(data.status));
+          if (data.tokens) safeStorageSet('tka_pkg_tokens_multi', JSON.stringify(data.tokens));
         }
       } catch (e) {
         console.warn("Menggunakan pengaturan offline/lokal:", e);
@@ -1969,7 +2154,7 @@
 
     function getAdminPackageStatus(sub, pkg) {
       try {
-        const stored = localStorage.getItem('tka_pkg_status_multi');
+        const stored = safeStorageGet('tka_pkg_status_multi');
         if (stored) {
           const statuses = JSON.parse(stored);
           const normalizedPkg = pkg.toUpperCase();
@@ -1987,7 +2172,7 @@
 
     function getAdminPackageToken(sub, pkg) {
       try {
-        const stored = localStorage.getItem('tka_pkg_tokens_multi');
+        const stored = safeStorageGet('tka_pkg_tokens_multi');
         if (stored) {
           const tokens = JSON.parse(stored);
           const normalizedPkg = pkg.toUpperCase();
@@ -2008,11 +2193,11 @@
         selectedSubject, currentPackageKey, currentUser, currentQuestions,
         currentQuestionIdx, userAnswers, raguStatus, cheatLogs, timeRemaining, isActive: true
       };
-      localStorage.setItem('tka_active_exam_session_v16', JSON.stringify(state));
+      safeStorageSet('tka_active_exam_session_v16', JSON.stringify(state));
     }
 
     function checkActiveExamSession() {
-      const saved = localStorage.getItem('tka_active_exam_session_v16');
+      const saved = safeStorageGet('tka_active_exam_session_v16');
       if (saved) {
         try {
           const state = JSON.parse(saved);
@@ -2033,10 +2218,13 @@
             renderPalette();
             loadQuestion(currentQuestionIdx);
             startCountdownTimer();
+            if (checkFullscreenSupport() && !isCurrentlyFullscreen()) {
+              triggerExamLock("Melanjutkan sesi ujian — aktifkan Mode Fullscreen");
+            }
             return true;
           }
         } catch (e) {
-          localStorage.removeItem('tka_active_exam_session_v16');
+          safeStorageRemove('tka_active_exam_session_v16');
         }
       }
       return false;
@@ -2044,9 +2232,11 @@
 
     function populateSchoolDropdown() {
       const regSelect = document.getElementById('regSchool');
-      if (regSelect.children.length <= 1) {
+      if (regSelect && regSelect.children.length <= 1) {
         LIST_SEKOLAH_MRANGGEN.forEach(sch => {
-          const o = document.createElement('option'); o.value = sch; o.innerText = sch;
+          const o = document.createElement('option');
+          o.value = sch;
+          o.innerText = sch;
           regSelect.appendChild(o);
         });
       }
@@ -2054,13 +2244,15 @@
 
     function showScreen(screenId) {
       ['viewSubjects', 'viewPackages', 'viewRegistration', 'viewExam', 'viewResult'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
       });
-      document.getElementById(screenId).classList.remove('hidden');
+      const target = document.getElementById(screenId);
+      if (target) target.classList.remove('hidden');
     }
 
     function showCustomToast(message) {
-      let existing = document.getElementById('customToastNotice');
+      const existing = document.getElementById('customToastNotice');
       if (existing) existing.remove();
       const toast = document.createElement('div');
       toast.id = 'customToastNotice';
@@ -2075,25 +2267,27 @@
       selectedSubject = sub;
       const title = sub === 'matematika' ? 'Pilih Paket Soal Matematika' : 'Pilih Paket Soal Bahasa Indonesia';
       document.getElementById('packageSelectionTitle').innerText = title;
-      
+
       const container = document.getElementById('packageGridContainer');
       container.innerHTML = '';
-      
-      const packages = sub === 'matematika' ? ['Ujicoba', 'Paket 1', 'Paket 2', 'Paket 3', 'Paket 4', 'Paket 5'] : ['Try Out 1', 'Try Out 2', 'Try Out 3', 'Try Out 4', 'Try Out 5'];
-      
+
+      const packages = sub === 'matematika'
+        ? ['Ujicoba', 'Paket 1', 'Paket 2', 'Paket 3', 'Paket 4', 'Paket 5']
+        : ['Try Out 1', 'Try Out 2', 'Try Out 3', 'Try Out 4', 'Try Out 5'];
+
       packages.forEach(pkg => {
         const status = getAdminPackageStatus(sub, pkg);
         const isBuka = status === 'buka';
         const boxColor = isBuka ? 'bg-emerald-500 text-white hover:bg-emerald-600' : 'bg-amber-400 text-slate-900 hover:bg-amber-500';
         const statusText = isBuka ? '🟢 Terbuka' : '🔒 Terkunci';
-        
+
         const card = document.createElement('div');
         card.className = `p-6 rounded-2xl shadow-md cursor-pointer font-extrabold text-lg flex flex-col items-center justify-center transition-all ${boxColor}`;
         card.innerHTML = `<span>${pkg}</span><span class="text-xs font-semibold mt-2 px-2.5 py-1 rounded-full bg-black/10">${statusText}</span>`;
         card.onclick = () => selectPackage(pkg, isBuka);
         container.appendChild(card);
       });
-      
+
       showScreen('viewPackages');
     }
 
@@ -2110,14 +2304,14 @@
     }
 
     async function startExam(e) {
-      e.preventDefault();
+      if (e) e.preventDefault();
       await fetchCloudSettingsForStudent();
-      
+
       const name = document.getElementById('regName').value.trim().toUpperCase();
       const school = document.getElementById('regSchool').value;
       const absen = document.getElementById('regAbsen').value.trim();
       const inputToken = document.getElementById('regToken').value.trim().toUpperCase();
-      
+
       if (!name || !school || !absen || !inputToken) {
         showCustomToast("Mohon lengkapi seluruh data peserta dan token ujian!");
         return;
@@ -2129,19 +2323,26 @@
         return;
       }
       document.getElementById('tokenErrorMsg').classList.add('hidden');
-      
+
       currentUser.name = name;
       currentUser.school = school;
       currentUser.className = document.getElementById('regClass').value.trim();
       currentUser.absen = absen;
-      
+
       document.getElementById('userInitial').innerText = currentUser.name.charAt(0).toUpperCase();
       document.getElementById('examStudentName').innerText = currentUser.name;
       document.getElementById('examStudentSchool').innerText = `${currentUser.school} • Kelas ${currentUser.className}`;
-      
-      userAnswers = {}; raguStatus = {}; cheatLogs = []; currentQuestionIdx = 0; timeRemaining = 75 * 60;
+
+      userAnswers = {};
+      raguStatus = {};
+      cheatLogs = [];
+      isExamLocked = false;
+      currentQuestionIdx = 0;
+      timeRemaining = 75 * 60;
       currentQuestions = [...DATABASE_SOAL[selectedSubject][currentPackageKey].questions];
-      
+
+      await requestExamFullscreen();
+
       persistCurrentExamState();
       showScreen('viewExam');
       renderPalette();
@@ -2210,14 +2411,14 @@
       let typeLabel = "Pilihan Ganda Sederhana", pointsRule = "Bobot: 1 Poin";
       if (q.type === 'MCMA') { typeLabel = "PG Kompleks (MCMA)"; pointsRule = "Bobot: 1 Poin"; }
       else if (q.type === 'Kategori') { typeLabel = "PG Kompleks Kategori"; pointsRule = "Bobot: 1 Poin"; }
-      
+
       document.getElementById('questionTypeBadge').innerText = typeLabel;
       document.getElementById('questionPointsRule').innerText = pointsRule;
       document.getElementById('questionContent').innerHTML = q.text;
-      
+
       const container = document.getElementById('optionsContainer');
       container.innerHTML = '';
-      
+
       if (q.type === 'PG') {
         const labels = ['A', 'B', 'C', 'D'];
         q.options.forEach((opt, optIdx) => {
@@ -2238,32 +2439,21 @@
         });
       } else if (q.type === 'Kategori') {
         const currentMap = userAnswers[q.id] || {};
-        // Deteksi otomatis label kolom dari kunci jawaban (Benar/Salah, Sesuai/Tidak Sesuai, Relevan/Tidak Relevan, Senilai/Tidak Senilai)
-        let posLabel = "Benar", negLabel = "Salah";
-        const firstKey = (q.correct && q.correct[0]) ? q.correct[0] : "Benar";
-        if (firstKey.toLowerCase().includes("sesuai")) {
-          posLabel = "Sesuai";
-          negLabel = q.correct.find(k => k.toLowerCase().includes("tidak")) || "Tidak Sesuai";
-        } else if (firstKey.toLowerCase().includes("relevan")) {
-          posLabel = "Relevan";
-          negLabel = "Tidak Relevan";
-        } else if (firstKey.toLowerCase().includes("senilai")) {
-          posLabel = "Senilai";
-          negLabel = "Tidak Senilai";
-        }
-
         const table = document.createElement('div');
         table.className = "overflow-hidden border border-slate-200 rounded-2xl";
-        let rowsHtml = `<table class="w-full text-left text-xs sm:text-sm"><thead class="bg-slate-100 text-slate-700 font-bold"><tr><th class="p-3">Pernyataan</th><th class="p-3 text-center w-24">${posLabel}</th><th class="p-3 text-center w-28">${negLabel}</th></tr></thead><tbody class="divide-y divide-slate-100">`;
+        const isSesuaiType = Array.isArray(q.correct) && q.correct.some(c => String(c).toLowerCase().includes('sesuai'));
+        const col1Label = isSesuaiType ? 'Sesuai' : 'Benar';
+        const col2Label = isSesuaiType ? 'Tidak Sesuai' : 'Salah';
+        let rowsHtml = `<table class="w-full text-left text-xs sm:text-sm"><thead class="bg-slate-100 text-slate-700 font-bold"><tr><th class="p-3">Pernyataan</th><th class="p-3 text-center w-24">${col1Label}</th><th class="p-3 text-center w-28">${col2Label}</th></tr></thead><tbody class="divide-y divide-slate-100">`;
         q.statements.forEach((stmt, sIdx) => {
           const userVal = currentMap[sIdx];
-          rowsHtml += `<tr class="hover:bg-slate-50"><td class="p-3 text-slate-800">${stmt}</td><td class="p-3 text-center"><input type="radio" name="kat_${q.id}_${sIdx}" ${userVal === posLabel ? 'checked' : ''} onchange="saveAnswerKategori(${q.id}, ${sIdx}, '${posLabel}')" class="w-4 h-4 text-emerald-600 cursor-pointer"></td><td class="p-3 text-center"><input type="radio" name="kat_${q.id}_${sIdx}" ${userVal === negLabel ? 'checked' : ''} onchange="saveAnswerKategori(${q.id}, ${sIdx}, '${negLabel}')" class="w-4 h-4 text-rose-600 cursor-pointer"></td></tr>`;
+          rowsHtml += `<tr class="hover:bg-slate-50"><td class="p-3 text-slate-800">${stmt}</td><td class="p-3 text-center"><input type="radio" name="kat_${q.id}_${sIdx}" ${userVal === col1Label ? 'checked' : ''} onchange="saveAnswerKategori(${q.id}, ${sIdx}, '${col1Label}')" class="w-4 h-4 text-emerald-600 cursor-pointer"></td><td class="p-3 text-center"><input type="radio" name="kat_${q.id}_${sIdx}" ${userVal === col2Label ? 'checked' : ''} onchange="saveAnswerKategori(${q.id}, ${sIdx}, '${col2Label}')" class="w-4 h-4 text-rose-600 cursor-pointer"></td></tr>`;
         });
         rowsHtml += `</tbody></table>`;
         table.innerHTML = rowsHtml;
         container.appendChild(table);
       }
-      
+
       document.getElementById('checkRagu').checked = !!raguStatus[q.id];
       document.getElementById('btnPrev').disabled = idx === 0;
       document.getElementById('btnNext').innerText = idx === currentQuestions.length - 1 ? 'Selesai' : 'Selanjutnya';
@@ -2296,7 +2486,7 @@
 
     function confirmSubmitExam() {
       const count = Object.keys(userAnswers).length;
-      let existingModal = document.getElementById('customConfirmSubmitModal');
+      const existingModal = document.getElementById('customConfirmSubmitModal');
       if (existingModal) existingModal.remove();
 
       const modal = document.createElement('div');
@@ -2317,7 +2507,7 @@
     }
 
     async function saveSubmission(sub) {
-      const local = localStorage.getItem('tka_submissions_multi');
+      const local = safeStorageGet('tka_submissions_multi');
       const list = local ? JSON.parse(local) : [];
       const normKey = `${(sub.subject || '').trim().toUpperCase()}__${(sub.package || '').trim().toUpperCase()}__${(sub.school || '').trim().toUpperCase()}__${(sub.name || '').trim().replace(/\s+/g, ' ').toUpperCase()}`;
       const filteredLocal = list.filter(item => {
@@ -2325,8 +2515,8 @@
         return k !== normKey;
       });
       filteredLocal.push(sub);
-      localStorage.setItem('tka_submissions_multi', JSON.stringify(filteredLocal));
-      localStorage.removeItem('tka_active_exam_session_v16');
+      safeStorageSet('tka_submissions_multi', JSON.stringify(filteredLocal));
+      safeStorageRemove('tka_active_exam_session_v16');
 
       const safeKey = normKey.replace(/[^A-Z0-9_-]/g, '_');
       const specificRecordUrl = FIREBASE_DB_URL.replace(/\.json$/, `/${safeKey}.json`);
@@ -2346,40 +2536,44 @@
         } catch (e) {}
       }, Math.floor(Math.random() * 5000));
     }
-    
+
     function submitExam() {
       clearInterval(examTimerInterval);
+      isExamLocked = false;
+      const lockModal = document.getElementById('examLockModal');
+      if (lockModal) lockModal.classList.add('hidden');
+      exitExamFullscreenSafe();
+
       let totalRawScore = 0;
       let detailAnswersRecord = {};
-      
+
       currentQuestions.forEach((q) => {
-        let earned = 0; let isFullyCorrect = false;
+        let earned = 0;
+        let isFullyCorrect = false;
         if (q.type === 'PG') {
           if (userAnswers[q.id] === q.correct) { earned = 1; isFullyCorrect = true; }
         } else if (q.type === 'MCMA') {
-          const userArr = userAnswers[q.id] || []; const correctArr = q.correct;
+          const userArr = userAnswers[q.id] || [];
+          const correctArr = q.correct;
           if (userArr.length === correctArr.length && userArr.every(val => correctArr.includes(val))) { earned = 1; isFullyCorrect = true; }
         } else if (q.type === 'Kategori') {
-          const userMap = userAnswers[q.id] || {}; let allMatch = true;
-          q.statements.forEach((_, sIdx) => {
-            const uVal = (userMap[sIdx] || '').toLowerCase();
-            const cVal = (q.correct[sIdx] || '').toLowerCase();
-            if (uVal !== cVal) allMatch = false;
-          });
+          const userMap = userAnswers[q.id] || {};
+          let allMatch = true;
+          q.statements.forEach((_, sIdx) => { if (userMap[sIdx] !== q.correct[sIdx]) allMatch = false; });
           if (allMatch && Object.keys(userMap).length === q.statements.length) { earned = 1; isFullyCorrect = true; }
         }
         totalRawScore += earned;
         detailAnswersRecord[q.id] = { earned: earned, isCorrect: isFullyCorrect, topic: q.topic || 'Indikator Soal ' + q.id };
       });
       lastExamDetailAnswers = detailAnswersRecord;
-      
+
       const maxScoreActual = currentQuestions.length;
       const final100 = Math.min(100, Math.round((totalRawScore / maxScoreActual) * 100));
       latestExamScore = final100;
       const isPass = final100 >= 70;
       const durationSeconds = Math.max(0, (75 * 60) - timeRemaining);
       const durMin = Math.floor(durationSeconds / 60);
-      
+
       const record = {
         id: 'TKA-' + Date.now(),
         date: new Date().toLocaleDateString('id-ID') + ' ' + new Date().toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'}),
@@ -2389,22 +2583,22 @@
         rawScore: totalRawScore, maxRawScore: maxScoreActual, finalScore: final100,
         status: isPass ? 'Lulus' : 'Remedial', durationMinutes: durMin, detailAnswers: detailAnswersRecord, cheatCount: cheatLogs.length, cheatLogs: cheatLogs
       };
-      
+
       latestSubmissionData = record;
       saveSubmission(record);
-      
+
       document.getElementById('resTotalScore').innerText = `${totalRawScore}`;
       document.getElementById('resMaxScoreLabel').innerText = `dari maks ${maxScoreActual}`;
       document.getElementById('resScale100').innerText = `${final100}`;
       document.getElementById('resStatus').innerText = isPass ? 'Lulus' : 'Remedial';
       document.getElementById('resStatus').className = `text-base font-black mt-1 block ${isPass ? 'text-emerald-600' : 'text-rose-600'}`;
       document.getElementById('resDuration').innerText = `${durMin} Menit`;
-      
+
       const certBox = document.getElementById('certificateClaimBox');
       if (isPass) certBox.classList.remove('hidden'); else certBox.classList.add('hidden');
-      
+
       const motBox = document.getElementById('motivationBox');
-      let motText = ""; let motClass = "";
+      let motText = "", motClass = "";
       if (final100 >= 90) {
         motClass = "bg-emerald-50 border-emerald-300 text-emerald-950";
         motText = "🌟 <b>Luar Biasa! Prestasi Gemilang!</b><br>Kamu memiliki pemahaman materi yang sangat matang.";
@@ -2420,6 +2614,7 @@
       }
       motBox.className = `my-4 p-4 rounded-2xl border text-xs sm:text-sm shadow-sm ${motClass}`;
       motBox.innerHTML = motText;
+
       const btnDisc = document.getElementById('btnDiscussionToggle');
       let lockedMsg = document.getElementById('lockedDiscussionMsg');
       if (final100 >= 90) {
@@ -2442,15 +2637,28 @@
     function openCertificateModal() {
       if (!latestSubmissionData) return;
       const sub = latestSubmissionData;
+      const score = Number(sub.finalScore) || 0;
+      let predikat = "BAIK / LULUS";
+      if (score >= 90) predikat = "SANGAT MEMUASKAN / DENGAN PUJIAN";
+      else if (score >= 80) predikat = "SANGAT BAIK";
+
       document.getElementById('certStudentName').innerText = sub.name.toUpperCase();
       document.getElementById('certStudentSchool').innerText = sub.school.toUpperCase();
       document.getElementById('certSubjectName').innerText = sub.subject;
       document.getElementById('certPackageName').innerText = sub.package;
-      document.getElementById('certScore').innerText = sub.finalScore;
+      document.getElementById('certScore').innerText = score;
+      document.getElementById('certPredicate').innerText = predikat;
+      document.getElementById('certNumber').innerText = `No: 400.3.11.1/TKA-MRG/2026/${Math.floor(1000 + Math.random() * 9000)}`;
       document.getElementById('certificateModal').classList.remove('hidden');
     }
-    function closeCertificateModal() { document.getElementById('certificateModal').classList.add('hidden'); }
-    function toggleDiscussion() { document.getElementById('discussionSection').classList.toggle('hidden'); }
+
+    function closeCertificateModal() {
+      document.getElementById('certificateModal').classList.add('hidden');
+    }
+
+    function toggleDiscussion() {
+      document.getElementById('discussionSection').classList.toggle('hidden');
+    }
 
     function renderDiscussions() {
       const container = document.getElementById('discussionContainer');
@@ -2474,13 +2682,26 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      const examView = document.getElementById('viewExam');
-      if (document.hidden && examView && !examView.classList.contains('hidden')) {
-        const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        cheatLogs.push(`Meninggalkan layar/tab ujian pada pukul ${waktu}`);
-        persistCurrentExamState();
+      if (document.hidden && isExamScreenActive()) {
+        triggerExamLock("Anda keluar dari halaman ujian (pindah tab/aplikasi)");
       }
     });
+
+    window.addEventListener('blur', () => {
+      if (isExamScreenActive() && !isExamLocked) {
+        triggerExamLock("Anda keluar dari layar ujian");
+      }
+    });
+
+    function handleFullscreenChange() {
+      if (isExamScreenActive() && checkFullscreenSupport() && !isCurrentlyFullscreen()) {
+        triggerExamLock("Anda keluar dari Mode Fullscreen");
+      }
+    }
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+    document.addEventListener('msfullscreenchange', handleFullscreenChange);
 
     window.addEventListener('DOMContentLoaded', () => {
       populateSchoolDropdown();
