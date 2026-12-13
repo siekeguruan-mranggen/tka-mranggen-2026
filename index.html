@@ -185,6 +185,9 @@
           <button type="button" onclick="setPortalWallpaper('catatan')" data-wp="catatan" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="7. Pesisir & Limasan Demak (wallpaper7.jpeg)">🕌</button>
           <button type="button" onclick="setPortalWallpaper('pulau')" data-wp="pulau" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="8. Stasiun Ruang Angkasa (wallpaper8.jpeg)">🚀</button>
         </div>
+        <button type="button" id="btnToggleMusic" onclick="toggleBackgroundMusic()" class="px-2.5 py-1.5 text-xs font-extrabold rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition cursor-pointer shrink-0" title="Putar / Jeda Musik Latar (musik_latar.mp3)">
+          🎵
+        </button>
         <button type="button" id="btnToggleSound" onclick="togglePortalSound()" class="px-2.5 py-1.5 text-xs font-extrabold rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer shrink-0" title="Aktifkan / Matikan Efek Suara">
           🔊
         </button>
@@ -194,6 +197,7 @@
       </div>
     </div>
   </header>
+  <audio id="customBgMusic" src="musik_latar.mp3" loop preload="none"></audio>
 
   <!-- CONTAINER UTAMA -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
@@ -253,6 +257,11 @@
                 </linearGradient>
                 <linearGradient id="rulerGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#fef08a"/>
+                  <stop offset="55%" stop-color="#eab308"/>
+                  <stop offset="100%" stop-color="#a16207"/>
+                </linearGradient>
+              </defs>
+
               <!-- Lengkungan Batu Gerbang Berblok -->
               <path d="M 46,220 L 46,118 A 114,104 0 0,1 274,118 L 274,220 Z" fill="url(#stoneArchMat)" stroke="#292524" stroke-width="5"/>
               <path d="M 160,14 L 160,64 M 92,34 L 116,74 M 228,34 L 204,74 M 56,88 L 96,104 M 264,88 L 224,104 M 46,154 L 84,154 M 274,154 L 236,154" stroke="#292524" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
@@ -1800,9 +1809,38 @@
     let examFontScaleStep = 0;
     let lightboxZoomLevel = 1;
     let isPortalSoundOn = true;
+    let isBgMusicPlaying = false;
     let fiveMinWarningPlayed = false;
     let cachedLeaderboardSubmissions = [];
     let liveHeartbeatInterval = null;
+
+    function toggleBackgroundMusic() {
+      const audioEl = document.getElementById('customBgMusic');
+      const btn = document.getElementById('btnToggleMusic');
+      if (!audioEl) return;
+
+      if (!isBgMusicPlaying) {
+        audioEl.volume = 0.35;
+        audioEl.play().then(() => {
+          isBgMusicPlaying = true;
+          safeStorageSet('tka_portal_music_on', '1');
+          if (btn) {
+            btn.innerText = '🎶';
+            btn.className = "px-2.5 py-1.5 text-xs font-extrabold rounded-xl bg-teal-600 text-white border border-teal-700 transition cursor-pointer shrink-0";
+          }
+        }).catch(() => {
+          showCustomToast("Pastikan file musik_latar.mp3 sudah diunggah di folder yang sama dengan index.html.");
+        });
+      } else {
+        audioEl.pause();
+        isBgMusicPlaying = false;
+        safeStorageSet('tka_portal_music_on', '0');
+        if (btn) {
+          btn.innerText = '🎵';
+          btn.className = "px-2.5 py-1.5 text-xs font-extrabold rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition cursor-pointer shrink-0";
+        }
+      }
+    }
 
     // Deteksi Kecamatan berdasarkan Asal Sekolah (Mranggen, Sayung, Dempet, Gajah)
     const SET_SD_MRANGGEN = new Set(LIST_SEKOLAH_MRANGGEN.slice(0, 53).map(s => s.toUpperCase()));
@@ -3087,6 +3125,12 @@
       setPortalWallpaper(savedTheme);
       const savedSound = safeStorageGet('tka_portal_sound_on');
       if (savedSound === '0') togglePortalSound();
+      if (safeStorageGet('tka_portal_music_on') === '1') {
+        document.addEventListener('click', function autoPlayOnce() {
+          if (!isBgMusicPlaying) toggleBackgroundMusic();
+          document.removeEventListener('click', autoPlayOnce);
+        }, { once: true });
+      }
       populateSchoolDropdown();
       onLeaderboardSubjectChange();
       flushPendingUploads(false);
