@@ -100,15 +100,24 @@
     <div class="bg-gradient-to-r from-indigo-50 via-sky-50 to-teal-50 p-5 rounded-3xl border border-indigo-200/80 shadow-sm no-print space-y-2.5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h3 class="text-xs font-black uppercase tracking-wider text-indigo-950">📢 Pengumuman Live ke Portal Siswa</h3>
-          <p class="text-[11px] text-slate-600">Teks ini akan langsung muncul di bagian atas halaman Portal Siswa secara real-time (kosongkan untuk menyembunyikan).</p>
+          <h3 class="text-xs font-black uppercase tracking-wider text-indigo-950">📢 Pengumuman Live & Kode Kunci Pembahasan</h3>
+          <p class="text-[11px] text-slate-600">Atur pengumuman berjalan di Portal Siswa serta kode khusus untuk membuka Kunci & Pembahasan setelah ujian selesai.</p>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="saveLiveAnnouncement()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl shadow-xs transition cursor-pointer">💾 Tayangkan Pengumuman</button>
-          <button type="button" onclick="clearLiveAnnouncement()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl border border-slate-300 transition cursor-pointer">Hapus</button>
+          <button type="button" onclick="saveLiveAnnouncement()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl shadow-xs transition cursor-pointer">💾 Simpan Pengaturan</button>
+          <button type="button" onclick="clearLiveAnnouncement()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl border border-slate-300 transition cursor-pointer">Hapus Teks</button>
         </div>
       </div>
-      <input type="text" id="adminAnnouncementInput" placeholder="Contoh: Sesi 1 dimulai pukul 08.00 WIB. Gunakan token sesuai instruksi pengawas ruang..." class="w-full px-4 py-2.5 rounded-xl border border-indigo-200 bg-white text-xs font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500">
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <div class="sm:col-span-8">
+          <label class="block text-[10px] font-black uppercase text-indigo-900 mb-1">Teks Pengumuman Berjalan:</label>
+          <input type="text" id="adminAnnouncementInput" placeholder="Contoh: Sesi 1 dimulai pukul 08.00 WIB. Gunakan token sesuai instruksi pengawas ruang..." class="w-full px-4 py-2.5 rounded-xl border border-indigo-200 bg-white text-xs font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div class="sm:col-span-4">
+          <label class="block text-[10px] font-black uppercase text-amber-900 mb-1">🔑 Kode Kunci Pembahasan:</label>
+          <input type="text" id="adminDiscussionCodeInput" placeholder="Contoh: BAHAS26" class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50/70 text-xs font-mono font-black uppercase tracking-widest text-amber-950 outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+      </div>
     </div>
 
     <!-- KONTROL KUNCI & TOKEN (TEMA PAPAN KAYU PETUALANGAN) -->
@@ -934,7 +943,7 @@
       matematika: { "Ujicoba": false, "Paket 1": true, "Paket 2": true, "Paket 3": true, "Paket 4": true, "Paket 5": true },
       indonesia: { "Try Out 1": true, "Try Out 2": true, "Try Out 3": true, "Try Out 4": true, "Try Out 5": true }
     };
-    let cachedCloudData = { status: DEFAULT_STATUS, tokens: DEFAULT_TOKENS, schedules: {}, shuffle: DEFAULT_SHUFFLE, announcement: "" };
+    let cachedCloudData = { status: DEFAULT_STATUS, tokens: DEFAULT_TOKENS, schedules: {}, shuffle: DEFAULT_SHUFFLE, announcement: "", discussionCode: "BAHAS26" };
 
     function getNormalizedStatus(statusMap, sub, pkg) {
       if (!statusMap || !statusMap[sub]) return false;
@@ -996,6 +1005,8 @@
         if (data) cachedCloudData = data;
         const annInput = document.getElementById('adminAnnouncementInput');
         if (annInput) annInput.value = cachedCloudData.announcement || '';
+        const discInput = document.getElementById('adminDiscussionCodeInput');
+        if (discInput) discInput.value = cachedCloudData.discussionCode || 'BAHAS26';
         renderAdminLockControls(cachedCloudData.status, cachedCloudData.tokens);
       } catch (e) {
         renderAdminLockControls(DEFAULT_STATUS, DEFAULT_TOKENS);
@@ -1004,16 +1015,20 @@
 
     async function saveLiveAnnouncement() {
       const val = (document.getElementById('adminAnnouncementInput')?.value || '').trim();
+      const discCode = (document.getElementById('adminDiscussionCodeInput')?.value || '').trim().toUpperCase() || 'BAHAS26';
       try {
         cachedCloudData.announcement = val;
+        cachedCloudData.discussionCode = discCode;
+        const discInput = document.getElementById('adminDiscussionCodeInput');
+        if (discInput) discInput.value = discCode;
         await fetch(FIREBASE_SETTINGS_URL, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(cachedCloudData)
         });
-        alert(val ? '✅ Pengumuman berhasil ditayangkan di Portal Siswa!' : '✅ Pengumuman berhasil dikosongkan.');
+        alert(`✅ Pengaturan berhasil disimpan ke Cloud!\n🔑 Kode Kunci Pembahasan aktif: ${discCode}`);
       } catch (e) {
-        alert('Gagal menyimpan pengumuman ke cloud.');
+        alert('Gagal menyimpan pengaturan ke cloud.');
       }
     }
 
