@@ -1091,50 +1091,7 @@
         alert("Gagal memperbarui pengaturan acak soal ke cloud.");
       }
     }
-    function renderAdminLockControls(statusMap, tokenMap) {
-      statusMap = statusMap || DEFAULT_STATUS;
-      tokenMap = tokenMap || DEFAULT_TOKENS;
-      const container = document.getElementById('adminLockControls');
-      container.innerHTML = '';
-      const keys = currentAdminSubject === 'matematika'
-        ? ["Ujicoba", "Paket 1", "Paket 2", "Paket 3", "Paket 4", "Paket 5"]
-        : ["Try Out 1", "Try Out 2", "Try Out 3", "Try Out 4", "Try Out 5"];
-      
-      keys.forEach(pkg => {
-        const isOpen = getNormalizedStatus(statusMap, currentAdminSubject, pkg);
-        const tokenVal = getNormalizedToken(tokenMap, currentAdminSubject, pkg);
-        const sched = (cachedCloudData.schedules && cachedCloudData.schedules[currentAdminSubject] && cachedCloudData.schedules[currentAdminSubject][pkg]) || { start: '', end: '' };
-        const box = document.createElement('div');
-        box.className = `p-3.5 rounded-2xl border-2 text-center transition ${isOpen ? 'bg-gradient-to-b from-amber-50 to-orange-50/70 border-amber-400' : 'bg-stone-100 border-stone-300'}`;
-        box.innerHTML = `
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="font-black text-xs ${isOpen ? 'text-amber-950' : 'text-stone-700'}">${isOpen ? '🪵' : '⛓️'} ${pkg}</span>
-            <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${isOpen ? 'bg-emerald-600 text-white' : 'bg-rose-700 text-white'}">${isOpen ? '🟢 Terbuka' : '🔒 Terkunci'}</span>
-          </div>
-          <div class="grid grid-cols-2 gap-1.5 mb-2 text-left">
-            <div>
-              <label class="block text-[9px] font-extrabold uppercase text-slate-500 mb-0.5">Token Akses:</label>
-              <input type="text" value="${tokenVal}" class="w-full px-2 py-1 text-xs font-mono font-black uppercase rounded-lg border border-amber-300 outline-none text-center bg-white" onchange="updateToken('${pkg}', this.value)">
-            </div>
-            <div>
-              <label class="block text-[9px] font-extrabold uppercase text-slate-500 mb-0.5">Aksi Manual:</label>
-              <button onclick="toggleLock('${pkg}')" class="w-full py-1 px-2 rounded-lg text-xs font-black transition cursor-pointer ${isOpen ? 'bg-amber-500 hover:bg-amber-600 text-amber-950' : 'bg-emerald-600 hover:bg-emerald-700 text-white'}">${isOpen ? 'Kunci Sekarang' : 'Buka Sekarang'}</button>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-1.5 text-left pt-1.5 border-t border-slate-200/70">
-            <div>
-              <label class="block text-[8px] font-bold uppercase text-slate-500">Jam Buka Otomatis:</label>
-              <input type="time" value="${sched.start || ''}" onchange="updateSchedule('${pkg}', 'start', this.value)" class="w-full px-1.5 py-0.5 text-[11px] font-bold rounded border border-slate-300 bg-white">
-            </div>
-            <div>
-              <label class="block text-[8px] font-bold uppercase text-slate-500">Jam Tutup Otomatis:</label>
-              <input type="time" value="${sched.end || ''}" onchange="updateSchedule('${pkg}', 'end', this.value)" class="w-full px-1.5 py-0.5 text-[11px] font-bold rounded border border-slate-300 bg-white">
-            </div>
-          </div>
-        `;
-        container.appendChild(box);
-      });
-    }
+
     async function updateSchedule(pkg, field, val) {
       try {
         if (!cachedCloudData.schedules) cachedCloudData.schedules = {};
