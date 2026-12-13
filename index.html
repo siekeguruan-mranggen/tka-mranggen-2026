@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id" translate="no">
 <head>
@@ -113,7 +112,7 @@
     }
     .card-subject:hover { transform: translateY(-4px); }
 
-    /* DESAIN GERBANG PETUALANGAN MATA PELAJARAN */
+    /* DESAIN GERBANG PETUALANGAN & PAPAN KAYU */
     .adventure-banner-wood {
       background:
         repeating-linear-gradient(
@@ -130,310 +129,250 @@
     }
     .adventure-gate-card {
       position: relative;
-      border-radius: 2rem;
-      background:
-        radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.22), transparent 65%),
-        linear-gradient(180deg, #9c9288 0%, #6d635b 48%, #423a33 100%);
-      border: 4px solid #261e18;
-      box-shadow: inset 0 3px 2px rgba(255, 255, 255, 0.4), 0 11px 0 #231b15, 0 22px 35px rgba(0, 0, 0, 0.38);
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.42));
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.24s ease;
       cursor: pointer;
-    }
-    .adventure-gate-card.gate-indonesia {
-      background:
-        radial-gradient(circle at 50% 20%, rgba(253, 224, 71, 0.22), transparent 65%),
-        linear-gradient(180deg, #c27636 0%, #8f4b1a 48%, #592808 100%);
-      border-color: #381503;
-      box-shadow: inset 0 3px 2px rgba(254, 240, 138, 0.45), 0 11px 0 #331202, 0 22px 35px rgba(0, 0, 0, 0.38);
     }
     .adventure-gate-card:hover {
-      transform: translateY(-6px) scale(1.02);
+      transform: translateY(-7px) scale(1.03);
+      filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.5));
     }
     .adventure-gate-card:active {
-      transform: translateY(4px);
+      transform: translateY(3px) scale(0.99);
     }
-
-    /* PAPAN KAYU PETUALANGAN PILIH PAKET */
-    .wooden-signpost {
+    .wood-sign-open {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(78, 34, 8, 0.14) 0px,
+          rgba(78, 34, 8, 0.14) 2px,
+          transparent 2px,
+          transparent 10px
+        ),
+        linear-gradient(180deg, #d9873c 0%, #b86624 52%, #8e4712 100%);
+      border: 3px solid #522305;
+      box-shadow: inset 0 2px 1px rgba(255, 237, 194, 0.5), 0 7px 0 #4a1e04, 0 14px 24px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
       position: relative;
-      border-radius: 1.35rem;
+    }
+    .wood-sign-open:hover {
+      transform: translateY(-6px) scale(1.02);
+      filter: brightness(1.05);
+    }
+    .wood-sign-locked {
       background:
         repeating-linear-gradient(
           0deg,
-          rgba(69, 26, 3, 0.16) 0px,
-          rgba(69, 26, 3, 0.16) 2px,
+          rgba(25, 14, 8, 0.25) 0px,
+          rgba(25, 14, 8, 0.25) 2px,
           transparent 2px,
-          transparent 12px
+          transparent 10px
         ),
-        linear-gradient(180deg, #d18540 0%, #a85e24 52%, #763a0e 100%);
-      border: 3.5px solid #451d05;
-      box-shadow: inset 0 2px 1px rgba(255, 237, 213, 0.45), 0 9px 0 #3a1603, 0 16px 26px rgba(0, 0, 0, 0.32);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
-      cursor: pointer;
-    }
-    .wooden-signpost:hover {
-      transform: translateY(-5px) scale(1.02);
-    }
-    .wooden-signpost:active {
-      transform: translateY(3px);
-    }
-    .wooden-signpost.locked-board {
-      background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(28, 25, 23, 0.28) 0px,
-          rgba(28, 25, 23, 0.28) 2px,
-          transparent 2px,
-          transparent 12px
-        ),
-        linear-gradient(180deg, #8a5634 0%, #63391e 55%, #42230f 100%);
-      border-color: #291509;
-      box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.2), 0 9px 0 #231107, 0 14px 22px rgba(0, 0, 0, 0.3);
-      cursor: not-allowed;
+        linear-gradient(180deg, #7c563a 0%, #5a3c26 55%, #3d2717 100%);
+      border: 3px solid #29180c;
+      box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.18), 0 7px 0 #241409, 0 12px 20px rgba(0, 0, 0, 0.35);
+      position: relative;
     }
     .wood-nail {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 9999px;
-      background: radial-gradient(circle at 30% 30%, #f1f5f9, #64748b 65%, #1e293b);
+      background: radial-gradient(circle at 30% 30%, #f1f5f9, #64748b 65%, #1e293b 100%);
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-      display: inline-block;
     }
-    .wood-post-leg {
+    .wood-post {
       width: 24px;
       height: 22px;
-      margin: 0 auto;
-      background: linear-gradient(90deg, #5c2a0a 0%, #9c5321 45%, #4a2006 100%);
-      border-left: 3px solid #351503;
-      border-right: 3px solid #351503;
-      border-bottom: 3px solid #351503;
+      margin: -2px auto 0 auto;
+      background: linear-gradient(90deg, #5c2a08 0%, #9b511b 45%, #4b2005 100%);
+      border-left: 2px solid #381603;
+      border-right: 2px solid #381603;
+      border-bottom: 3px solid #2b1002;
       border-bottom-left-radius: 6px;
       border-bottom-right-radius: 6px;
     }
-    
+    .wood-rope-hang {
+      width: 6px;
+      height: 18px;
+      background: repeating-linear-gradient(45deg, #d97706, #d97706 3px, #78350f 3px, #78350f 6px);
+      border-left: 1px solid #451a03;
+      border-right: 1px solid #451a03;
+    }
+
+    #questionContent img, #optionsContainer img { cursor: zoom-in; transition: transform 0.15s ease; }
+    #questionContent img:hover, #optionsContainer img:hover { transform: scale(1.01); }
     @media print {
-      body { background: white !important; }
+      body { background: white !important; background-image: none !important; }
+      body::before { display: none !important; }
       body * { visibility: hidden; }
       #certificateModal, #certificateModal * { visibility: visible; }
-      #certificateModal { position: fixed; left: 0; top: 0; width: 100%; background: white; padding: 0; margin: 0; }
+      #certificateModal { position: absolute; left: 0; top: 0; width: 100%; border: none !important; box-shadow: none !important; padding: 0 !important; }
       .no-print { display: none !important; }
+      @page { size: landscape; margin: 10mm; }
     }
   </style>
 </head>
-<body class="theme-petualangan text-slate-800 min-h-screen flex flex-col">
-
+<body class="theme-petualangan text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-white no-select">
+  
   <!-- HEADER -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-teal-200/70 shadow-sm no-print">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-white border border-teal-100 flex items-center justify-center p-1 shadow-xs overflow-hidden">
-          <img src="logo_demak.png" alt="Logo Kab. Demak" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'font-black text-lg text-teal-700\'>∑</span>';">
+  <header class="bg-white/90 backdrop-blur-md border-b border-teal-100 sticky top-0 z-40 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer" onclick="showScreen('viewSubjects')">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-teal-500 via-emerald-500 to-cyan-600 flex items-center justify-center text-white font-black text-base sm:text-xl shadow-md shadow-teal-300/40 shrink-0">
+          Σ
         </div>
         <div>
-          <span class="text-[9px] sm:text-xs font-extrabold text-teal-700 tracking-wider uppercase block leading-none">PEMERINTAH KABUPATEN DEMAK</span>
-          <h1 class="text-xs sm:text-base font-black text-slate-900 tracking-tight leading-tight">TRYOUT TKA KELAS 6 SD / MI</h1>
+          <span class="block text-[9px] sm:text-xs font-black text-teal-800 tracking-wider uppercase">
+            PEMERINTAH KABUPATEN DEMAK
+          </span>
+          <h1 class="font-extrabold text-slate-800 leading-tight text-xs sm:text-sm">
+            TRYOUT TKA KELAS 6 SD / MI
+          </h1>
         </div>
       </div>
-      <div class="flex items-center space-x-1.5 sm:space-x-2 overflow-x-auto py-1">
-        <!-- PILIHAN WALLPAPER 3D ANAK-ANAK -->
-        <div class="flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 gap-0.5 sm:gap-1" title="Ganti Latar Belakang">
-          <button type="button" onclick="setPortalWallpaper('petualangan')" data-wp="petualangan" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-black transition cursor-pointer shrink-0">🦄</button>
-          <button type="button" onclick="setPortalWallpaper('demak')" data-wp="demak" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer shrink-0">⚔️</button>
-          <button type="button" onclick="setPortalWallpaper('angkasa')" data-wp="angkasa" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer shrink-0">🧱</button>
-          <button type="button" onclick="setPortalWallpaper('mentari')" data-wp="mentari" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer shrink-0">🌴</button>
-          <button type="button" onclick="setPortalWallpaper('pesisir')" data-wp="pesisir" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer shrink-0">🌈</button>
-          <button type="button" onclick="setPortalWallpaper('perpustakaan')" data-wp="perpustakaan" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer shrink-0">🏰</button>
-          <button type="button" onclick="setPortalWallpaper('catatan')" data-wp="catatan" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer shrink-0">🕌</button>
-          <button type="button" onclick="setPortalWallpaper('pulau')" data-wp="pulau" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer shrink-0">🚀</button>
+      <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-2">
+        <!-- PEMILIH WALLPAPER / TEMA (8 PILIHAN PEMANDANGAN .JPEG) -->
+        <div class="flex items-center justify-between sm:justify-start flex-1 sm:flex-initial gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200 overflow-x-auto" title="Pilih gaya wallpaper latar">
+          <span class="text-[10px] font-extrabold text-slate-500 px-1.5 hidden lg:inline">🎨 Latar:</span>
+          <button type="button" onclick="setPortalWallpaper('petualangan')" data-wp="petualangan" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-black bg-teal-600 text-white shadow-xs transition cursor-pointer shrink-0" title="1. Taman Impian Unicorn (wallpaper1.jpeg)">🦄</button>
+          <button type="button" onclick="setPortalWallpaper('demak')" data-wp="demak" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="2. Kastil Land of Dawn (wallpaper2.jpeg)">⚔️</button>
+          <button type="button" onclick="setPortalWallpaper('angkasa')" data-wp="angkasa" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="3. Dunia Balok Roblox (wallpaper3.jpeg)">🧱</button>
+          <button type="button" onclick="setPortalWallpaper('mentari')" data-wp="mentari" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="4. Pesisir Senja Vice City (wallpaper4.jpeg)">🌴</button>
+          <button type="button" onclick="setPortalWallpaper('pesisir')" data-wp="pesisir" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="5. Lembah Gunung & Pelangi (wallpaper5.jpeg)">🌈</button>
+          <button type="button" onclick="setPortalWallpaper('perpustakaan')" data-wp="perpustakaan" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="6. Pulau Cendekia (wallpaper6.jpeg)">🏰</button>
+          <button type="button" onclick="setPortalWallpaper('catatan')" data-wp="catatan" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="7. Pesisir & Limasan Demak (wallpaper7.jpeg)">🕌</button>
+          <button type="button" onclick="setPortalWallpaper('pulau')" data-wp="pulau" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="8. Stasiun Ruang Angkasa (wallpaper8.jpeg)">🚀</button>
         </div>
-
-        <button type="button" id="btnToggleSound" onclick="togglePortalSound()" class="px-2.5 py-1.5 text-xs font-extrabold rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer shrink-0" title="Suara Efek Tombol & Notifikasi">
+        <button type="button" id="btnToggleSound" onclick="togglePortalSound()" class="px-2.5 py-1.5 text-xs font-extrabold rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer shrink-0" title="Aktifkan / Matikan Efek Suara">
           🔊
         </button>
+        <span class="hidden sm:inline-block px-3.5 py-1.5 text-xs font-bold rounded-xl bg-teal-50 text-teal-800 border border-teal-200">
+          Portal Siswa
+        </span>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-
+  <!-- CONTAINER UTAMA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
+    
     <!-- SCREEN 0: PILIH MATA PELAJARAN -->
-    <div id="viewSubjects" class="max-w-4xl mx-auto w-full text-center py-3 sm:py-5">
-      <div class="mb-4">
-        <img src="logo_demak.png" alt="Logo Kabupaten Demak" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-2.5 object-contain drop-shadow-md" onerror="this.style.display='none';">
-        <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-xs text-teal-900 text-xs font-extrabold mb-3 shadow-sm border border-teal-200">
-          🎓 TKA SD/MI KABUPATEN DEMAK • Tahun Ajaran 2026/2027
+    <div id="viewSubjects" class="max-w-4xl mx-auto w-full text-center py-4 sm:py-6">
+      <div class="bg-white/75 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none rounded-3xl p-4 sm:p-0 mb-5 sm:mb-0 border border-white/80 sm:border-none shadow-sm sm:shadow-none">
+        <div class="flex justify-center mb-2 sm:mb-3">
+          <img src="logo_demak.png" alt="Logo Kabupaten Demak" onerror="this.style.display='none'" class="w-14 h-18 sm:w-20 sm:h-24 object-contain drop-shadow-md">
         </div>
-      </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-black bg-teal-100 text-teal-900 mb-2 sm:mb-3 border border-teal-200 shadow-sm">
+          🎓 TKA SD/MI • Tahun Ajaran 2026/2027
+        </span>
 
-      <!-- PAPAN KAYU GANTUNG: PILIH MATA PELAJARAN -->
-      <div class="relative max-w-lg mx-auto mb-3 pt-4">
-        <!-- Tali Gantung Kiri & Kanan -->
-        <svg viewBox="0 0 360 28" class="w-full h-7 -mb-2 pointer-events-none select-none overflow-visible">
-          <line x1="78" y1="-10" x2="78" y2="26" stroke="#78350f" stroke-width="6" stroke-dasharray="5 3"/>
-          <line x1="78" y1="-10" x2="78" y2="26" stroke="#d97706" stroke-width="2.5" stroke-dasharray="5 3"/>
-          <line x1="282" y1="-10" x2="282" y2="26" stroke="#78350f" stroke-width="6" stroke-dasharray="5 3"/>
-          <line x1="282" y1="-10" x2="282" y2="26" stroke="#d97706" stroke-width="2.5" stroke-dasharray="5 3"/>
-        </svg>
-        <div class="adventure-banner-wood rounded-2xl px-5 py-3.5 sm:px-8 sm:py-4">
-          <div class="flex items-center justify-between gap-2">
+        <!-- PAPAN KAYU GANTUNG JUDUL -->
+        <div class="max-w-md mx-auto">
+          <div class="flex justify-between px-14">
+            <div class="wood-rope-hang"></div>
+            <div class="wood-rope-hang"></div>
+          </div>
+          <div class="adventure-banner-wood rounded-2xl px-6 py-3 sm:py-4 flex items-center justify-between gap-2">
             <span class="wood-nail"></span>
-            <h2 class="text-xl sm:text-3xl font-black text-amber-200 tracking-wider drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)] uppercase">
-              PILIH MATA PELAJARAN
-            </h2>
+            <h2 class="text-xl sm:text-3xl font-black text-amber-100 tracking-wider drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)]">PILIH MATA PELAJARAN</h2>
             <span class="wood-nail"></span>
           </div>
         </div>
-      </div>
 
-      <div class="mb-6">
-        <p class="text-slate-800 text-xs sm:text-sm font-extrabold bg-white/90 backdrop-blur-xs px-4 py-1.5 rounded-full inline-block shadow-xs border border-white">
+        <p class="text-slate-700 sm:text-slate-800 text-xs sm:text-sm max-w-lg mx-auto mt-3 sm:mb-7 font-bold bg-white/80 inline-block px-4 py-1 rounded-full shadow-2xs">
           Ketuk gerbang petualangan di bawah untuk memilih paket soal!
         </p>
       </div>
       
-      <div class="grid grid-cols-2 gap-3.5 sm:gap-8 max-w-3xl mx-auto mb-8 px-1 sm:px-2">
+      <div class="grid grid-cols-2 gap-3 sm:gap-8 max-w-3xl mx-auto mb-8 px-1 sm:px-2">
         <!-- GERBANG MATEMATIKA -->
-        <div onclick="selectSubject('matematika')" class="adventure-gate-card p-2.5 sm:p-4 pt-5 sm:pt-6 flex flex-col justify-between text-center select-none">
-          <div class="mx-auto -mt-8 sm:-mt-10 mb-1.5 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-gradient-to-b from-emerald-400 via-emerald-600 to-teal-900 border-2 border-amber-300 shadow-md z-10">
+        <div onclick="selectSubject('matematika')" class="adventure-gate-card pt-2 flex flex-col justify-between text-center select-none">
+          <div class="mx-auto mb-1 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-gradient-to-b from-emerald-400 via-emerald-600 to-teal-900 border-2 border-amber-300 shadow-lg z-10 pointer-events-none">
             <span class="text-[9px] sm:text-xs font-black text-white tracking-wide drop-shadow block leading-tight">🧭 Angka & Logika</span>
           </div>
-          <div class="relative mx-auto w-full max-w-[270px] h-32 sm:h-44 flex items-center justify-center">
-            <svg viewBox="0 0 280 175" class="w-full h-full drop-shadow-xl overflow-visible">
+          <div class="relative mx-auto w-full max-w-[270px] h-32 sm:h-44 flex items-center justify-center pointer-events-none">
+            <svg viewBox="0 0 280 175" class="w-full h-full overflow-visible">
               <defs>
-                <linearGradient id="stoneArchGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#d6d3d1"/>
-                  <stop offset="50%" stop-color="#8c857e"/>
-                  <stop offset="100%" stop-color="#44403c"/>
+                <linearGradient id="stoneArch" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#cbd5e1"/>
+                  <stop offset="50%" stop-color="#94a3b8"/>
+                  <stop offset="100%" stop-color="#475569"/>
                 </linearGradient>
-                <linearGradient id="emeraldDoorGrad" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient id="emeraldDoor" x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stop-color="#10b981"/>
-                  <stop offset="55%" stop-color="#047857"/>
-                  <stop offset="100%" stop-color="#022c22"/>
-                </linearGradient>
-                <linearGradient id="crystalBlue" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#7dd3fc"/>
-                  <stop offset="100%" stop-color="#0284c7"/>
-                </linearGradient>
-                <linearGradient id="crystalPurple" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#e879f9"/>
-                  <stop offset="100%" stop-color="#7e22ce"/>
+                  <stop offset="100%" stop-color="#064e3b"/>
                 </linearGradient>
               </defs>
-              <!-- Pijakan Batu Bawah -->
-              <rect x="24" y="152" width="232" height="14" rx="7" fill="#57534e" stroke="#1c1917" stroke-width="4"/>
-              <!-- Lengkungan Batu Gerbang -->
-              <path d="M 42,154 L 42,86 A 98,82 0 0,1 238,86 L 238,154 Z" fill="url(#stoneArchGrad)" stroke="#1c1917" stroke-width="5"/>
-              <path d="M 58,154 L 58,88 A 82,68 0 0,1 222,88 L 222,154 Z" fill="url(#emeraldDoorGrad)" stroke="#fbbf24" stroke-width="4.5"/>
-              <!-- Garis Batu Blok Lengkungan -->
-              <line x1="140" y1="4" x2="140" y2="20" stroke="#292524" stroke-width="3.5"/>
-              <line x1="80" y1="22" x2="91" y2="35" stroke="#292524" stroke-width="3.5"/>
-              <line x1="200" y1="22" x2="189" y2="35" stroke="#292524" stroke-width="3.5"/>
-              <line x1="42" y1="78" x2="58" y2="78" stroke="#292524" stroke-width="3.5"/>
-              <line x1="222" y1="78" x2="238" y2="78" stroke="#292524" stroke-width="3.5"/>
-              <!-- Permata Kecil di Batu -->
-              <polygon points="62,56 68,48 74,56 68,64" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
-              <polygon points="206,56 212,48 218,56 212,64" fill="#e879f9" stroke="#0f172a" stroke-width="1.5"/>
-              <!-- Daun Pintu Kayu-Zamrud Berukir Emas -->
-              <line x1="140" y1="21" x2="140" y2="152" stroke="#1c1917" stroke-width="4"/>
-              <rect x="70" y="68" width="58" height="72" rx="8" fill="#065f46" stroke="#fde047" stroke-width="2.5"/>
-              <rect x="152" y="68" width="58" height="72" rx="8" fill="#065f46" stroke="#fde047" stroke-width="2.5"/>
-              <circle cx="122" cy="104" r="4" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
-              <circle cx="158" cy="104" r="4" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
-              <!-- Kristal Ungu & Biru Kiri -->
-              <polygon points="18,150 10,98 26,82 40,104 32,150" fill="url(#crystalBlue)" stroke="#1e3a8a" stroke-width="2.5"/>
-              <polygon points="32,152 28,88 46,70 58,94 48,152" fill="url(#crystalPurple)" stroke="#4c1d95" stroke-width="2.5"/>
-              <!-- Kompas Emas Petualang -->
-              <circle cx="48" cy="136" r="26" fill="#fbbf24" stroke="#78350f" stroke-width="4"/>
-              <circle cx="48" cy="136" r="19" fill="#fefce8" stroke="#b45309" stroke-width="1.5"/>
-              <polygon points="48,120 53,136 48,132 43,136" fill="#ef4444"/>
-              <polygon points="48,152 53,136 48,140 43,136" fill="#0284c7"/>
-              <circle cx="48" cy="136" r="3.5" fill="#78350f"/>
-              <!-- Penggaris & Angka 3D Kanan -->
-              <g transform="rotate(24 205 105)">
-                <rect x="188" y="48" width="26" height="102" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
-                <line x1="188" y1="64" x2="198" y2="64" stroke="#854d0e" stroke-width="2"/>
-                <line x1="188" y1="80" x2="201" y2="80" stroke="#854d0e" stroke-width="2"/>
-                <line x1="188" y1="96" x2="198" y2="96" stroke="#854d0e" stroke-width="2"/>
-                <line x1="188" y1="112" x2="201" y2="112" stroke="#854d0e" stroke-width="2"/>
-              </g>
-              <text x="206" y="152" font-size="40" font-weight="900" fill="#4ade80" stroke="#14532d" stroke-width="3">3</text>
-              <text x="232" y="154" font-size="42" font-weight="900" fill="#c084fc" stroke="#3b0764" stroke-width="3">3</text>
+              <path d="M 48 165 L 48 82 A 92 80 0 0 1 232 82 L 232 165 Z" fill="url(#stoneArch)" stroke="#334155" stroke-width="5"/>
+              <path d="M 65 165 L 65 86 A 75 65 0 0 1 215 86 L 215 165 Z" fill="url(#emeraldDoor)" stroke="#fbbf24" stroke-width="4"/>
+              <line x1="140" y1="22" x2="140" y2="165" stroke="#fbbf24" stroke-width="4"/>
+              <rect x="78" y="88" width="48" height="62" rx="8" fill="none" stroke="#34d399" stroke-width="2.5"/>
+              <rect x="154" y="88" width="48" height="62" rx="8" fill="none" stroke="#34d399" stroke-width="2.5"/>
+              <polygon points="44,82 28,118 46,154 62,118" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+              <polygon points="62,74 48,108 64,142 78,108" fill="#a855f7" stroke="#f3e8ff" stroke-width="2"/>
+              <circle cx="62" cy="138" r="24" fill="#f59e0b" stroke="#fef3c7" stroke-width="3"/>
+              <circle cx="62" cy="138" r="18" fill="#ffffff"/>
+              <polygon points="62,123 66,138 62,153 58,138" fill="#ef4444"/>
+              <rect x="195" y="65" width="22" height="90" rx="3" transform="rotate(24 195 65)" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
+              <text x="202" y="156" font-size="30" font-weight="900" fill="#22c55e" stroke="#14532d" stroke-width="1.5">3</text>
+              <text x="223" y="156" font-size="30" font-weight="900" fill="#a855f7" stroke="#4c1d95" stroke-width="1.5">3</text>
             </svg>
           </div>
-          <div class="mt-1.5 rounded-2xl bg-gradient-to-b from-emerald-500 via-emerald-700 to-teal-950 border-2 sm:border-3 border-amber-300 p-2 sm:p-3 shadow-lg">
+          <div class="-mt-1 rounded-2xl bg-gradient-to-b from-emerald-500 via-emerald-700 to-teal-950 border-2 sm:border-3 border-amber-300 p-2 sm:p-3 shadow-xl pointer-events-none">
             <h3 class="text-amber-200 text-base sm:text-3xl font-black tracking-wider drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)]">MATEMATIKA</h3>
             <p class="text-[9px] sm:text-xs text-emerald-100 font-bold mt-0.5">Paket 1 – 5 • Masuk ➜</p>
           </div>
         </div>
 
         <!-- GERBANG BAHASA INDONESIA -->
-        <div onclick="selectSubject('indonesia')" class="adventure-gate-card gate-indonesia p-2.5 sm:p-4 pt-5 sm:pt-6 flex flex-col justify-between text-center select-none">
-          <div class="mx-auto -mt-8 sm:-mt-10 mb-1.5 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-gradient-to-b from-fuchsia-500 via-purple-600 to-indigo-950 border-2 border-amber-300 shadow-md z-10">
+        <div onclick="selectSubject('indonesia')" class="adventure-gate-card pt-2 flex flex-col justify-between text-center select-none">
+          <div class="mx-auto mb-1 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-gradient-to-b from-fuchsia-500 via-purple-600 to-indigo-950 border-2 border-amber-300 shadow-lg z-10 pointer-events-none">
             <span class="text-[9px] sm:text-xs font-black text-white tracking-wide drop-shadow block leading-tight">📜 Kata & Sastra</span>
           </div>
-          <div class="relative mx-auto w-full max-w-[270px] h-32 sm:h-44 flex items-center justify-center">
-            <svg viewBox="0 0 280 175" class="w-full h-full drop-shadow-xl overflow-visible">
+          <div class="relative mx-auto w-full max-w-[270px] h-32 sm:h-44 flex items-center justify-center pointer-events-none">
+            <svg viewBox="0 0 280 175" class="w-full h-full overflow-visible">
               <defs>
-                <linearGradient id="woodArchGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#f59e0b"/>
-                  <stop offset="50%" stop-color="#b45309"/>
-                  <stop offset="100%" stop-color="#78350f"/>
+                <linearGradient id="woodArch" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#b45309"/>
+                  <stop offset="100%" stop-color="#451a03"/>
                 </linearGradient>
-                <linearGradient id="purpleDoorGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#9333ea"/>
-                  <stop offset="55%" stop-color="#581c87"/>
-                  <stop offset="100%" stop-color="#2e1065"/>
+                <linearGradient id="royalGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#c084fc"/>
+                  <stop offset="100%" stop-color="#3b0764"/>
                 </linearGradient>
               </defs>
-              <!-- Pijakan Kayu-Emas Bawah -->
-              <rect x="24" y="152" width="232" height="14" rx="7" fill="#78350f" stroke="#292524" stroke-width="4"/>
-              <!-- Lengkungan Gerbang Kayu-Emas Perpustakaan -->
-              <path d="M 42,154 L 42,86 A 98,82 0 0,1 238,86 L 238,154 Z" fill="url(#woodArchGrad)" stroke="#292524" stroke-width="5"/>
-              <path d="M 58,154 L 58,88 A 82,68 0 0,1 222,88 L 222,154 Z" fill="url(#purpleDoorGrad)" stroke="#fbbf24" stroke-width="4.5"/>
-              <!-- Bintang Emas Puncak & Samping Gerbang -->
-              <polygon points="140,8 145,20 158,21 148,29 151,42 140,35 129,42 132,29 122,21 135,20" fill="#fde047" stroke="#92400e" stroke-width="2"/>
-              <polygon points="68,46 71,53 79,54 73,59 75,67 68,62 61,67 63,59 57,54 65,53" fill="#fde047" stroke="#92400e" stroke-width="1.5"/>
-              <polygon points="212,46 215,53 223,54 217,59 219,67 212,62 205,67 207,59 201,54 209,53" fill="#fde047" stroke="#92400e" stroke-width="1.5"/>
-              <!-- Cahaya Lorong Perpustakaan -->
-              <rect x="124" y="36" width="32" height="116" fill="#f5d0fe" opacity="0.35"/>
-              <!-- Rak Buku di Dalam Gerbang -->
-              <rect x="74" y="64" width="132" height="6" fill="#78350f"/>
-              <rect x="74" y="98" width="132" height="6" fill="#78350f"/>
-              <rect x="82" y="42" width="11" height="22" rx="2" fill="#f87171"/>
-              <rect x="95" y="44" width="12" height="20" rx="2" fill="#38bdf8"/>
-              <rect x="109" y="40" width="10" height="24" rx="2" fill="#facc15"/>
-              <rect x="160" y="42" width="11" height="22" rx="2" fill="#4ade80"/>
-              <rect x="173" y="44" width="12" height="20" rx="2" fill="#fb923c"/>
-              <rect x="82" y="76" width="12" height="22" rx="2" fill="#c084fc"/>
-              <rect x="96" y="78" width="11" height="20" rx="2" fill="#facc15"/>
-              <rect x="164" y="76" width="11" height="22" rx="2" fill="#38bdf8"/>
-              <rect x="177" y="78" width="12" height="20" rx="2" fill="#f87171"/>
-              <!-- Gulungan Naskah Kuno Kiri -->
-              <path d="M 20,94 L 68,94 L 62,150 L 14,150 Z" fill="#fef3c7" stroke="#92400e" stroke-width="2.5"/>
-              <ellipse cx="44" cy="94" rx="25" ry="6.5" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
-              <ellipse cx="38" cy="150" rx="25" ry="6.5" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
-              <line x1="27" y1="110" x2="55" y2="110" stroke="#b45309" stroke-width="2"/>
-              <line x1="25" y1="121" x2="53" y2="121" stroke="#b45309" stroke-width="2"/>
-              <line x1="24" y1="132" x2="49" y2="132" stroke="#b45309" stroke-width="2"/>
-              <!-- Buku Terbuka & Pena Bulu Kanan -->
-              <path d="M 156,126 Q 188,116 208,128 L 208,158 Q 188,147 156,158 Z" fill="#fffbeb" stroke="#78350f" stroke-width="2.5"/>
-              <path d="M 260,126 Q 228,116 208,128 L 208,158 Q 228,147 260,158 Z" fill="#fef3c7" stroke="#78350f" stroke-width="2.5"/>
-              <path d="M 208,128 C 217,96 236,72 260,62 C 251,88 234,108 208,128 Z" fill="#ec4899" stroke="#831843" stroke-width="2"/>
+              <path d="M 48 165 L 48 82 A 92 80 0 0 1 232 82 L 232 165 Z" fill="url(#woodArch)" stroke="#fbbf24" stroke-width="4"/>
+              <path d="M 65 165 L 65 86 A 75 65 0 0 1 215 86 L 215 165 Z" fill="url(#royalGlow)"/>
+              <polygon points="140,26 145,38 158,38 148,46 152,58 140,50 128,58 132,46 122,38 135,38" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
+              <line x1="72" y1="92" x2="208" y2="92" stroke="#78350f" stroke-width="5"/>
+              <line x1="72" y1="128" x2="208" y2="128" stroke="#78350f" stroke-width="5"/>
+              <rect x="86" y="68" width="11" height="22" rx="2" fill="#f43f5e"/>
+              <rect x="99" y="66" width="11" height="24" rx="2" fill="#38bdf8"/>
+              <rect x="112" y="70" width="11" height="20" rx="2" fill="#facc15"/>
+              <rect x="162" y="68" width="11" height="22" rx="2" fill="#4ade80"/>
+              <rect x="175" y="66" width="11" height="24" rx="2" fill="#fb923c"/>
+              <rect x="88" y="104" width="11" height="22" rx="2" fill="#a855f7"/>
+              <rect x="101" y="106" width="11" height="20" rx="2" fill="#fde047"/>
+              <rect x="166" y="104" width="11" height="22" rx="2" fill="#38bdf8"/>
+              <rect x="179" y="106" width="11" height="20" rx="2" fill="#f43f5e"/>
+              <rect x="34" y="102" width="44" height="54" rx="6" fill="#fef3c7" stroke="#92400e" stroke-width="2.5"/>
+              <ellipse cx="56" cy="102" rx="22" ry="6" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+              <line x1="44" y1="116" x2="68" y2="116" stroke="#b45309" stroke-width="2"/>
+              <line x1="44" y1="126" x2="68" y2="126" stroke="#b45309" stroke-width="2"/>
+              <line x1="44" y1="136" x2="62" y2="136" stroke="#b45309" stroke-width="2"/>
+              <path d="M 155 152 Q 182 140 202 152 L 202 126 Q 182 115 155 126 Z" fill="#fffbeb" stroke="#78350f" stroke-width="2.5"/>
+              <path d="M 249 152 Q 222 140 202 152 L 202 126 Q 222 115 249 126 Z" fill="#fef3c7" stroke="#78350f" stroke-width="2.5"/>
+              <path d="M 202 132 Q 214 96 238 82 Q 232 108 202 132 Z" fill="#ec4899" stroke="#831843" stroke-width="2"/>
             </svg>
           </div>
-          <div class="mt-1.5 rounded-2xl bg-gradient-to-b from-fuchsia-600 via-purple-700 to-indigo-950 border-2 sm:border-3 border-amber-300 p-2 sm:p-3 shadow-lg">
+          <div class="-mt-1 rounded-2xl bg-gradient-to-b from-fuchsia-600 via-purple-700 to-indigo-950 border-2 sm:border-3 border-amber-300 p-2 sm:p-3 shadow-xl pointer-events-none">
             <h3 class="text-amber-200 text-xs sm:text-2xl font-black tracking-wide drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)] leading-tight">BAHASA INDONESIA</h3>
             <p class="text-[9px] sm:text-xs text-purple-100 font-bold mt-0.5">Try Out 1 – 5 • Masuk ➜</p>
           </div>
         </div>
-      </div>
-
-      <!-- TOMBOL CEK RIWAYAT NILAI & PIAGAM MANDIRI -->
-      <div class="max-w-2xl mx-auto mb-6">
-        <button type="button" onclick="openStudentHistoryModal()" class="w-full py-3.5 px-5 rounded-2xl bg-white/95 hover:bg-teal-50 text-teal-900 font-extrabold text-xs sm:text-sm shadow-md border border-teal-200 transition flex items-center justify-center gap-2.5 cursor-pointer">
-          <span class="text-base">🔍</span>
-          <span>Cek Riwayat Nilai & Cetak Ulang Piagam Saya</span>
-        </button>
       </div>
 
       <!-- PAPAN PERINGKAT TOP 10 SISWA (LEADERBOARD) -->
@@ -454,10 +393,10 @@
             <select id="lbPackageFilter" onchange="renderLeaderboard()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 font-bold text-xs outline-none cursor-pointer">
               <option value="ALL">Semua Paket</option>
             </select>
-            <button type="button" onclick="loadLeaderboardData(true)" class="px-2.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-xs shadow-xs transition cursor-pointer" title="Segarkan Peringkat">🔄</button>
+            <button type="button" onclick="loadLeaderboardData(true)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer" title="Segarkan Peringkat">🔄</button>
           </div>
         </div>
-        <div id="leaderboardContainer" class="space-y-2 max-h-80 overflow-y-auto pr-1 custom-scrollbar">
+        <div id="leaderboardContainer" class="space-y-2 max-h-72 overflow-y-auto pr-1 custom-scrollbar">
           <div class="text-center py-6 text-xs font-semibold text-slate-400">Memuat peringkat siswa...</div>
         </div>
       </div>
@@ -467,31 +406,17 @@
       </div>
     </div>
 
-    <!-- SCREEN 0.5: PILIH PAKET SOAL (PAPAN KAYU PETUALANGAN) -->
-    <div id="viewPackages" class="hidden max-w-4xl mx-auto w-full text-center py-5">
-      <button onclick="showScreen('viewSubjects')" class="inline-flex items-center px-4 py-2 rounded-full bg-white/90 hover:bg-white text-xs font-black text-teal-800 hover:text-teal-950 mb-5 shadow-sm border border-teal-200 transition cursor-pointer">
-        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
-        Kembali ke Gerbang Mapel
+    <!-- SCREEN 0.5: PILIH PAKET SOAL -->
+    <div id="viewPackages" class="hidden max-w-4xl mx-auto w-full text-center py-6">
+      <button onclick="showScreen('viewSubjects')" class="inline-flex items-center text-xs font-bold text-teal-700 hover:text-teal-900 mb-5 cursor-pointer bg-white/90 px-3.5 py-1.5 rounded-full shadow-xs">
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Kembali ke Pilihan Mapel
       </button>
-
-      <!-- PAPAN KAYU JUDUL PAKET -->
-      <div class="max-w-lg mx-auto mb-3">
-        <div class="adventure-banner-wood rounded-2xl px-5 py-3">
-          <div class="flex items-center justify-between">
-            <span class="wood-nail"></span>
-            <h2 class="text-lg sm:text-2xl font-black text-amber-200 tracking-wide drop-shadow-[0_2px_2px_rgba(0,0,0,0.85)] uppercase" id="packageSelectionTitle">
-              Pilih Paket Petualangan
-            </h2>
-            <span class="wood-nail"></span>
-          </div>
-        </div>
-      </div>
-      <p class="text-slate-800 text-xs sm:text-sm max-w-lg mx-auto mb-8 font-bold bg-white/85 px-4 py-1.5 rounded-full inline-block shadow-xs">
-        Papan dengan <span class="text-emerald-700 font-black">Lencana Bintang</span> siap dikerjakan, papan <span class="text-amber-800 font-black">Berantai 🔒</span> masih terkunci.
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight" id="packageSelectionTitle">Pilih Paket Soal</h2>
+      <p class="text-slate-600 text-xs sm:text-sm max-w-lg mx-auto mt-1 mb-8 font-medium bg-white/80 inline-block px-4 py-1 rounded-full">
+        Papan kayu <span class="text-emerald-700 font-bold">Terbuka</span> siap dikerjakan, papan <span class="text-amber-700 font-bold">Terkunci</span> menunggu dibuka oleh admin.
       </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mb-8 px-2" id="packageGridContainer"></div>
-
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-3xl mx-auto mb-8" id="packageGridContainer"></div>
       <div class="pt-4 text-xs font-bold text-slate-500 text-center no-print">
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
@@ -506,10 +431,6 @@
       <div class="text-center mb-6">
         <h2 class="text-2xl font-black text-slate-800">Data Peserta Ujian</h2>
         <p class="text-xs font-bold text-teal-700 mt-1" id="regPackageTitle">Paket Ujian</p>
-        <div id="autoFillNoticeBar" class="hidden mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800">
-          <span>💾 Identitas terisi otomatis</span>
-          <button type="button" onclick="clearSavedStudentIdentity()" class="underline text-rose-600 hover:text-rose-800 font-black cursor-pointer">Ganti Siswa</button>
-        </div>
       </div>
       <div class="space-y-4">
         <div>
@@ -517,19 +438,9 @@
           <input type="text" id="regName" placeholder="Tulis nama lengkap siswa..." class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-teal-500 outline-none text-xs sm:text-sm font-medium bg-slate-50/50 uppercase">
         </div>
         <div>
-          <label class="block text-xs font-bold text-teal-800 uppercase tracking-wider mb-1.5">1. Pilih Wilayah Kecamatan</label>
-          <select id="regDistrict" onchange="onRegDistrictChange()" class="w-full px-4 py-3 rounded-2xl border border-teal-300 focus:ring-2 focus:ring-teal-500 outline-none text-xs sm:text-sm font-bold bg-teal-50/40 text-teal-950 cursor-pointer">
-            <option value="" disabled selected>-- Pilih Kecamatan --</option>
-            <option value="MRANGGEN">Kecamatan Mranggen</option>
-            <option value="SAYUNG">Kecamatan Sayung</option>
-            <option value="DEMPET">Kecamatan Dempet</option>
-            <option value="GAJAH">Kecamatan Gajah</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">2. Pilih Asal Sekolah (SD/MI)</label>
-          <select id="regSchool" disabled class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-teal-500 outline-none text-xs sm:text-sm font-semibold bg-slate-100 text-slate-500 cursor-not-allowed custom-scrollbar">
-            <option value="" disabled selected>-- Pilih Kecamatan Terlebih Dahulu --</option>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Pilih Asal Sekolah (SD/MI)</label>
+          <select id="regSchool" class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-teal-500 outline-none text-xs sm:text-sm font-semibold bg-white cursor-pointer custom-scrollbar">
+            <option value="" disabled selected>-- Pilih SD Asal Peserta --</option>
           </select>
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -696,12 +607,6 @@
             <span>🏆 Cetak Piagam Penghargaan</span>
           </button>
         </div>
-        <div id="offlineRetryBox" class="hidden p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 mb-5 text-center space-y-2">
-          <p class="text-xs font-extrabold">⚠️ Koneksi internet sempat terputus saat mengirim nilai. Data aman tersimpan di perangkat ini.</p>
-          <button type="button" onclick="flushPendingUploads(true)" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-amber-950 font-black text-xs shadow-sm transition cursor-pointer">
-            🔄 Kirim Ulang Nilai ke Server Sekarang
-          </button>
-        </div>
         <div class="space-y-3 pt-2">
           <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3">
             <button onclick="shareResultToWhatsApp()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition inline-flex items-center gap-1.5 shadow-sm cursor-pointer">
@@ -805,50 +710,6 @@
     </div>
   </div>
 
-  <!-- MODAL CEK RIWAYAT NILAI & PIAGAM SISWA -->
-  <div id="studentHistoryModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="bg-white max-w-2xl w-full rounded-3xl p-5 sm:p-7 shadow-2xl border border-teal-200 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center text-lg">🎓</span>
-          <div>
-            <h3 class="text-base sm:text-lg font-black text-slate-900">Cek Riwayat Nilai & Piagam</h3>
-            <p class="text-[11px] font-semibold text-slate-500">Cari hasil tryout yang pernah dikerjakan dan cetak piagam</p>
-          </div>
-        </div>
-        <button type="button" onclick="closeStudentHistoryModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs cursor-pointer">✕ Tutup</button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label class="block text-[10px] font-black uppercase text-teal-800 mb-1">1. Pilih Kecamatan</label>
-          <select id="histDistrict" onchange="onHistDistrictChange()" class="w-full px-3 py-2.5 rounded-xl border border-teal-300 text-xs font-bold bg-teal-50/40 text-teal-950 outline-none cursor-pointer">
-            <option value="">-- Semua Kecamatan --</option>
-            <option value="MRANGGEN">Kecamatan Mranggen</option>
-            <option value="SAYUNG">Kecamatan Sayung</option>
-            <option value="DEMPET">Kecamatan Dempet</option>
-            <option value="GAJAH">Kecamatan Gajah</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-[10px] font-black uppercase text-slate-700 mb-1">2. Pilih Asal Sekolah</label>
-          <select id="histSchool" onchange="searchStudentHistory()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white text-slate-800 outline-none cursor-pointer">
-            <option value="">-- Semua Sekolah --</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="flex gap-2">
-        <input type="text" id="histNameInput" onkeyup="searchStudentHistory()" placeholder="Ketik nama lengkap siswa (min. 3 huruf)..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold uppercase outline-none focus:ring-2 focus:ring-teal-500">
-        <button type="button" onclick="refreshAndSearchHistory()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-xs shadow-sm transition cursor-pointer">🔍 Cari</button>
-      </div>
-
-      <div id="studentHistoryResults" class="space-y-2.5 max-h-80 overflow-y-auto pr-1 custom-scrollbar">
-        <div class="text-center py-8 text-xs font-semibold text-slate-400">Ketik nama siswa di atas untuk menampilkan riwayat nilai & piagam.</div>
-      </div>
-    </div>
-  </div>
-
   <!-- MODAL UJIAN TERKUNCI (ANTI-CURANG & FULLSCREEN LOCK ADAPTIF) -->
   <div id="examLockModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-md flex flex-col items-center justify-center p-4 select-none">
     <!-- Toast Peringatan Pelanggaran di Bagian Atas -->
@@ -900,78 +761,68 @@
         <button type="button" onclick="closeImageZoomModal()" class="ml-2 px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 rounded-xl text-xs font-black cursor-pointer">✕ Tutup</button>
       </div>
     </div>
-    <div class="flex-1 overflow-auto flex items-center justify-center my-2" onclick="if(event.target===this) closeImageZoomModal()">
-      <img id="imageZoomTarget" src="" alt="Perbesaran Gambar Soal" class="max-h-[82vh] max-w-[94vw] rounded-2xl shadow-2xl transition-transform duration-150 bg-white p-1" style="transform: scale(1);">
+    <div class="flex-1 overflow-auto flex items-center justify-center my-3 custom-scrollbar" style="touch-action: pinch-zoom pan-x pan-y;" onclick="if(event.target === this) closeImageZoomModal()">
+      <img id="imageZoomTarget" src="" alt="Perbesaran Gambar Soal" class="max-w-none rounded-xl shadow-2xl border border-slate-700 transition-transform duration-150 origin-center" style="width: 90vw; max-width: 900px;">
+    </div>
+    <div class="text-center text-[11px] font-semibold text-slate-300">
+      Ketuk tombol <b>Perbesar (+)</b> atau geser layar untuk membaca detail gambar, lalu tekan <b>Tutup</b> untuk kembali menjawab.
     </div>
   </div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxJ74r95J6fK2i4x20X4n8p9P_lA54W711Z_zF799xG-fS6_o9t/exec";
-    const FIREBASE_DB_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/submissions.json";
-    const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/settings.json";
-
-    // DAFTAR SEKOLAH PER KECAMATAN (MRANGGEN, SAYUNG, DEMPET & GAJAH)
-    const SEKOLAH_PER_KECAMATAN = {
-      MRANGGEN: [
-        "SD NEGERI BANDUNGREJO 1 MRANGGEN", "SD NEGERI BANDUNGREJO 2 MRANGGEN", "SD NEGERI BANYUMENENG 1",
-        "SD NEGERI BANYUMENENG 2", "SD NEGERI BATURSARI 1", "SD NEGERI BATURSARI 2", "SD NEGERI BATURSARI 3",
-        "SD NEGERI BATURSARI 4", "SD NEGERI BATURSARI 5", "SD NEGERI BATURSARI 6", "SD NEGERI BATURSARI 7",
-        "SD NEGERI BRUMBUNG", "SD NEGERI CANDISARI 1", "SD NEGERI CANDISARI 2", "SD NEGERI JAMUS 1",
-        "SD NEGERI KALITENGAH 1", "SD NEGERI KALITENGAH 2", "SD NEGERI KANGKUNG 1", "SD NEGERI KANGKUNG 2",
-        "SD NEGERI KANGKUNG 3", "SD NEGERI KARANGASEM", "SD NEGERI KARANGSONO 1", "SD NEGERI KARANGSONO 2",
-        "SD NEGERI KARANGSONO 3", "SD NEGERI KEBONBATUR 1", "SD NEGERI KEBONBATUR 2", "SD NEGERI KEMBANGARUM 1",
-        "SD NEGERI KEMBANGARUM 2", "SD NEGERI KEMBANGARUM 4", "SD NEGERI MENUR", "SD NEGERI MRANGGEN 1",
-        "SD NEGERI MRANGGEN 2", "SD NEGERI MRANGGEN 3", "SD NEGERI MRANGGEN 4", "SD NEGERI NGEMPLAK",
-        "SD NEGERI SUMBEREJO 1", "SD NEGERI SUMBEREJO 2", "SD NEGERI TAMANSARI 1", "SD NEGERI TEGALARUM 1",
-        "SD NEGERI TEGALARUM 2", "SD NEGERI WARU", "SD NEGERI WRINGINJAJAR 1", "SD NEGERI WRINGINJAJAR 3",
-        "SDS INSAN TELADAN", "SDS ISLAM DIPONEGORO", "SDS ISLAM KAFRAWI", "SDS IT AZ-ZAHRO MRANGGEN",
-        "SDS IT MIFTAHUL HIDAYAH", "SDS IT PERMATA BUNDA", "SDS KRISTEN DIAN WACANA", "SDS KY AGENG GIRI",
-        "SDS MUHAMMADIYAH PUCANG GADING", "SDS TERPADU DARUNNAJAH"
-      ],
-      SAYUNG: [
-        "SD NEGERI BANJARSARI 1", "SD NEGERI BANJARSARI 2", "SD NEGERI BEDONO 1", "SD NEGERI BULUSARI",
-        "SD NEGERI DALEMAN", "SD NEGERI DOMBO 1", "SD NEGERI JETAKSARI 1", "SD NEGERI KALISARI 1",
-        "SD NEGERI KALISARI 3", "SD NEGERI KARANGASEM 1", "SD NEGERI KARANGASEM 2", "SD NEGERI LOIRENG",
-        "SD NEGERI PILANGSARI", "SD NEGERI PRAMPELAN 1", "SD NEGERI PURWOSARI 1", "SD NEGERI PURWOSARI 2",
-        "SD NEGERI SAYUNG 1", "SD NEGERI SAYUNG 2", "SD NEGERI SAYUNG 3", "SD NEGERI SAYUNG 4",
-        "SD NEGERI SIDOGEMAH 1", "SD NEGERI SIDOGEMAH 2", "SD NEGERI SIDOREJO 1", "SD NEGERI SRIWULAN 1",
-        "SD NEGERI SRIWULAN 3", "SD NEGERI SRIWULAN 4", "SD NEGERI SURODADI 1", "SD NEGERI SURODADI 2",
-        "SD NEGERI TAMBAKROTO", "SD NEGERI TIMBULSLOKO 1", "SD NEGERI TIMBULSLOKO 2", "SD NEGERI TUGU 1",
-        "SDS ISLAM SITI SULAECHAH 2"
-      ],
-      DEMPET: [
-        "SD NEGERI KEBONSARI 1", "SD NEGERI BALEREJO 1", "SD NEGERI BALEREJO 2",
-        "SD NEGERI BALEREJO 3", "SD NEGERI BALEROMO 1", "SD NEGERI BALEROMO 2",
-        "SD NEGERI BOTOSENGON 1", "SD NEGERI BOTOSENGON 2", "SD NEGERI BRAKAS",
-        "SD NEGERI DEMPET 1", "SD NEGERI DEMPET 2", "SD NEGERI DEMPET 3",
-        "SD NEGERI DEMPET 4", "SD NEGERI GEMPOL DENOK", "SD NEGERI HARJOWINANGUN 1",
-        "SD NEGERI HARJOWINANGUN 2", "SD NEGERI JERUK GULUNG", "SD NEGERI KARANGREJO 1",
-        "SD NEGERI KARANGREJO 2", "SD NEGERI KEBONSARI 2", "SD NEGERI KEDUNGORI 1",
-        "SD NEGERI KRAMAT 1", "SD NEGERI KRAMAT 2", "SD NEGERI KRAMAT 3",
-        "SD NEGERI KUNIR 1", "SD NEGERI KUNIR 2", "SD NEGERI KUWU 1",
-        "SD NEGERI MERAK 1", "SD NEGERI MERAK 2", "SD NEGERI SIDOMULYO 1",
-        "SD NEGERI SIDOMULYO 2", "SD NEGERI SIDOMULYO 3", "SDS I UNGGULAN HUBBUL WATHAN"
-      ],
-      GAJAH: [
-        "SD NEGERI BANJARSARI 1 GAJAH", "SD NEGERI BANJARSARI 2 GAJAH", "SD NEGERI BOYOLALI",
-        "SD NEGERI GAJAH 1", "SD NEGERI GAJAH 2", "SD NEGERI GEDANGALAS 1",
-        "SD NEGERI GEDANGALAS 2", "SD NEGERI GEDANGALAS 3", "SD NEGERI JATISONO 1",
-        "SD NEGERI KEDONDONG 1", "SD NEGERI KEDONDONG 2", "SD NEGERI KEDONDONG 3",
-        "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2", "SD NEGERI MLATIHARJO 1",
-        "SD NEGERI MLATIHARJO 2", "SD NEGERI MLEKANG 2", "SD NEGERI MLEKANG 3",
-        "SD NEGERI MOJOSIMO", "SD NEGERI SAMBIROTO", "SD NEGERI SAMBUNG 1",
-        "SD NEGERI SARI 1", "SD NEGERI SARI 2", "SD NEGERI SURODADI",
-        "SD NEGERI TAMBIREJO", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI TANJUNGANYAR 2",
-        "SD NEGERI TLOGOPANDOGAN 1", "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI WILALUNG 2",
-        "SD NEGERI WILALUNG 3"
-      ]
-    };
-
+    const FIREBASE_DB_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json";
+    const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0aHffP-wqb_ElNVQtrHJltD2YOMVXzBqdbHqtUzcQzwU59g05agv-pDALvwIbAHFgoA/exec";
+    
+    // DAFTAR GABUNGAN MRANGGEN, SAYUNG, DEMPET & GAJAH
     const LIST_SEKOLAH_MRANGGEN = [
-      ...SEKOLAH_PER_KECAMATAN.MRANGGEN,
-      ...SEKOLAH_PER_KECAMATAN.SAYUNG,
-      ...SEKOLAH_PER_KECAMATAN.DEMPET,
-      ...SEKOLAH_PER_KECAMATAN.GAJAH
+      "SD NEGERI BANDUNGREJO 1 MRANGGEN", "SD NEGERI BANDUNGREJO 2 MRANGGEN", "SD NEGERI BANYUMENENG 1",
+      "SD NEGERI BANYUMENENG 2", "SD NEGERI BATURSARI 1", "SD NEGERI BATURSARI 2", "SD NEGERI BATURSARI 3",
+      "SD NEGERI BATURSARI 4", "SD NEGERI BATURSARI 5", "SD NEGERI BATURSARI 6", "SD NEGERI BATURSARI 7",
+      "SD NEGERI BRUMBUNG", "SD NEGERI CANDISARI 1", "SD NEGERI CANDISARI 2", "SD NEGERI JAMUS 1",
+      "SD NEGERI KALITENGAH 1", "SD NEGERI KALITENGAH 2", "SD NEGERI KANGKUNG 1", "SD NEGERI KANGKUNG 2",
+      "SD NEGERI KANGKUNG 3", "SD NEGERI KARANGASEM", "SD NEGERI KARANGSONO 1", "SD NEGERI KARANGSONO 2",
+      "SD NEGERI KARANGSONO 3", "SD NEGERI KEBONBATUR 1", "SD NEGERI KEBONBATUR 2", "SD NEGERI KEMBANGARUM 1",
+      "SD NEGERI KEMBANGARUM 2", "SD NEGERI KEMBANGARUM 4", "SD NEGERI MENUR", "SD NEGERI MRANGGEN 1",
+      "SD NEGERI MRANGGEN 2", "SD NEGERI MRANGGEN 3", "SD NEGERI MRANGGEN 4", "SD NEGERI NGEMPLAK",
+      "SD NEGERI SUMBEREJO 1", "SD NEGERI SUMBEREJO 2", "SD NEGERI TAMANSARI 1", "SD NEGERI TEGALARUM 1",
+      "SD NEGERI TEGALARUM 2", "SD NEGERI WARU", "SD NEGERI WRINGINJAJAR 1", "SD NEGERI WRINGINJAJAR 3",
+      "SDS INSAN TELADAN", "SDS ISLAM DIPONEGORO", "SDS ISLAM KAFRAWI", "SDS IT AZ-ZAHRO MRANGGEN",
+      "SDS IT MIFTAHUL HIDAYAH", "SDS IT PERMATA BUNDA", "SDS KRISTEN DIAN WACANA", "SDS KY AGENG GIRI",
+      "SDS MUHAMMADIYAH PUCANG GADING", "SDS TERPADU DARUNNAJAH",
+      // WILAYAH KECAMATAN SAYUNG
+      "SD NEGERI BANJARSARI 1", "SD NEGERI BANJARSARI 2", "SD NEGERI BEDONO 1", "SD NEGERI BULUSARI",
+      "SD NEGERI DALEMAN", "SD NEGERI DOMBO 1", "SD NEGERI JETAKSARI 1", "SD NEGERI KALISARI 1",
+      "SD NEGERI KALISARI 3", "SD NEGERI KARANGASEM 1", "SD NEGERI KARANGASEM 2", "SD NEGERI LOIRENG",
+      "SD NEGERI PILANGSARI", "SD NEGERI PRAMPELAN 1", "SD NEGERI PURWOSARI 1", "SD NEGERI PURWOSARI 2",
+      "SD NEGERI SAYUNG 1", "SD NEGERI SAYUNG 2", "SD NEGERI SAYUNG 3", "SD NEGERI SAYUNG 4",
+      "SD NEGERI SIDOGEMAH 1", "SD NEGERI SIDOGEMAH 2", "SD NEGERI SIDOREJO 1", "SD NEGERI SRIWULAN 1",
+      "SD NEGERI SRIWULAN 3", "SD NEGERI SRIWULAN 4", "SD NEGERI SURODADI 1", "SD NEGERI SURODADI 2",
+      "SD NEGERI TAMBAKROTO", "SD NEGERI TIMBULSLOKO 1", "SD NEGERI TIMBULSLOKO 2", "SD NEGERI TUGU 1",
+      "SDS ISLAM SITI SULAECHAH 2",
+      // WILAYAH KECAMATAN DEMPET
+      "SD NEGERI KEBONSARI 1", "SD NEGERI BALEREJO 1", "SD NEGERI BALEREJO 2",
+      "SD NEGERI BALEREJO 3", "SD NEGERI BALEROMO 1", "SD NEGERI BALEROMO 2",
+      "SD NEGERI BOTOSENGON 1", "SD NEGERI BOTOSENGON 2", "SD NEGERI BRAKAS",
+      "SD NEGERI DEMPET 1", "SD NEGERI DEMPET 2", "SD NEGERI DEMPET 3",
+      "SD NEGERI DEMPET 4", "SD NEGERI GEMPOL DENOK", "SD NEGERI HARJOWINANGUN 1",
+      "SD NEGERI HARJOWINANGUN 2", "SD NEGERI JERUK GULUNG", "SD NEGERI KARANGREJO 1",
+      "SD NEGERI KARANGREJO 2", "SD NEGERI KEBONSARI 2", "SD NEGERI KEDUNGORI 1",
+      "SD NEGERI KRAMAT 1", "SD NEGERI KRAMAT 2", "SD NEGERI KRAMAT 3",
+      "SD NEGERI KUNIR 1", "SD NEGERI KUNIR 2", "SD NEGERI KUWU 1",
+      "SD NEGERI MERAK 1", "SD NEGERI MERAK 2", "SD NEGERI SIDOMULYO 1",
+      "SD NEGERI SIDOMULYO 2", "SD NEGERI SIDOMULYO 3", "SDS I UNGGULAN HUBBUL WATHAN",
+      // WILAYAH KECAMATAN GAJAH (31 SD)
+      "SD NEGERI MOJOSIMO", "SD NEGERI KEDONDONG 1", "SD NEGERI GAJAH 2",
+      "SD NEGERI WILALUNG 3", "SD NEGERI KEDONDONG 3", "SD NEGERI SAMBIROTO",
+      "SD NEGERI JATISONO 1", "SD NEGERI TANJUNGANYAR 2", "SD NEGERI WILALUNG 2",
+      "SD NEGERI TLOGOPANDOGAN 1", "SD NEGERI TLOGOPANDOGAN 2", "SD NEGERI GEDANGALAS 2", "SD NEGERI SARI 1",
+      "SD NEGERI SURODADI", "SD NEGERI KEDONDONG 2", "SD NEGERI BANJARSARI 1 GAJAH",
+      "SD NEGERI GEDANGALAS 1", "SD NEGERI GEDANGALAS 3", "SD NEGERI BOYOLALI",
+      "SD NEGERI MLATIHARJO 1", "SD NEGERI GAJAH 1", "SD NEGERI MLATIHARJO 2",
+      "SD NEGERI SAMBUNG 1", "SD NEGERI MEDINI 1", "SD NEGERI MEDINI 2",
+      "SD NEGERI MLEKANG 3", "SD NEGERI TANJUNGANYAR 1", "SD NEGERI MLEKANG 2",
+      "SD NEGERI SARI 2", "SD NEGERI TAMBIREJO", "SD NEGERI BANJARSARI 2 GAJAH"
     ];
 
     const SOAL_30_MATEMATIKA = [
@@ -2497,126 +2348,8 @@
     let isPortalSoundOn = true;
     let fiveMinWarningPlayed = false;
     let cachedLeaderboardSubmissions = [];
-    let bgmLoopTimer = null;
-    let bgmStepIndex = 0;
-    let liveHeartbeatInterval = null;
-    const FIREBASE_LIVE_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/live_sessions";
 
-    function getStudentSessionKey() {
-      const sub = (selectedSubject || 'MAT').toUpperCase();
-      const pkg = (currentPackageKey || 'PKG').toUpperCase();
-      const sch = (currentUser.school || 'SCH').toUpperCase();
-      const nm = (currentUser.name || 'USR').trim().replace(/\s+/g, ' ').toUpperCase();
-      return `${sub}__${pkg}__${sch}__${nm}`.replace(/[^A-Z0-9_-]/g, '_');
-    }
-
-    async function sendLiveHeartbeat(customStatus) {
-      if (!isExamScreenActive() || !currentUser.name) return;
-      try {
-        const key = getStudentSessionKey();
-        const answeredCount = Object.keys(userAnswers).filter(k => isQuestionAnswered(Number(k))).length;
-        const payload = {
-          name: currentUser.name,
-          school: currentUser.school,
-          district: document.getElementById('regDistrict')?.value || '',
-          className: currentUser.className || 'VI',
-          subject: selectedSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia',
-          package: currentPackageKey,
-          currentNo: currentQuestionIdx + 1,
-          answeredCount: answeredCount,
-          totalQuestions: currentQuestions.length || 30,
-          minsLeft: Math.max(0, Math.ceil(timeRemaining / 60)),
-          status: customStatus || (isExamLocked ? 'Terkunci (Keluar Layar)' : 'Aktif Mengerjakan'),
-          cheatCount: cheatLogs.length,
-          updatedAt: Date.now()
-        };
-        await fetch(`${FIREBASE_LIVE_URL}/${key}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      } catch (e) {}
-    }
-
-    async function clearLiveHeartbeat() {
-      if (liveHeartbeatInterval) {
-        clearInterval(liveHeartbeatInterval);
-        liveHeartbeatInterval = null;
-      }
-      try {
-        const key = getStudentSessionKey();
-        await fetch(`${FIREBASE_LIVE_URL}/${key}.json`, { method: 'DELETE' });
-      } catch (e) {}
-    }
-
-    function startLiveHeartbeatLoop() {
-      if (liveHeartbeatInterval) clearInterval(liveHeartbeatInterval);
-      sendLiveHeartbeat('Aktif Mengerjakan');
-      liveHeartbeatInterval = setInterval(() => {
-        if (isExamScreenActive()) sendLiveHeartbeat();
-      }, 25000);
-    }
-
-    function enqueuePendingUpload(sub) {
-      try {
-        const raw = safeStorageGet('tka_pending_uploads_v1');
-        const queue = raw ? JSON.parse(raw) : [];
-        const normKey = `${(sub.subject || '').toUpperCase()}__${(sub.package || '').toUpperCase()}__${(sub.school || '').toUpperCase()}__${(sub.name || '').toUpperCase()}`;
-        const filtered = queue.filter(item => `${(item.subject || '').toUpperCase()}__${(item.package || '').toUpperCase()}__${(item.school || '').toUpperCase()}__${(item.name || '').toUpperCase()}` !== normKey);
-        filtered.push(sub);
-        safeStorageSet('tka_pending_uploads_v1', JSON.stringify(filtered));
-      } catch (e) {}
-    }
-
-    async function flushPendingUploads(showFeedback = false) {
-      try {
-        const raw = safeStorageGet('tka_pending_uploads_v1');
-        if (!raw) return;
-        const queue = JSON.parse(raw);
-        if (!Array.isArray(queue) || queue.length === 0) return;
-
-        const remaining = [];
-        for (const sub of queue) {
-          const normKey = `${(sub.subject || '').trim().toUpperCase()}__${(sub.package || '').trim().toUpperCase()}__${(sub.school || '').trim().toUpperCase()}__${(sub.name || '').trim().replace(/\s+/g, ' ').toUpperCase()}`;
-          const safeKey = normKey.replace(/[^A-Z0-9_-]/g, '_');
-          const specificRecordUrl = FIREBASE_DB_URL.replace(/\.json$/, `/${safeKey}.json`);
-          try {
-            const res = await fetch(specificRecordUrl, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(sub)
-            });
-            if (!res.ok) remaining.push(sub);
-          } catch (err) {
-            remaining.push(sub);
-          }
-        }
-        safeStorageSet('tka_pending_uploads_v1', JSON.stringify(remaining));
-        const retryBox = document.getElementById('offlineRetryBox');
-        if (remaining.length === 0) {
-          if (retryBox) retryBox.classList.add('hidden');
-          if (showFeedback) showCustomToast("Semua nilai cadangan berhasil dikirim ke server!");
-        } else if (showFeedback) {
-          showCustomToast("Masih ada " + remaining.length + " data menunggu sinyal internet.");
-        }
-      } catch (e) {}
-    }
-
-    function unlockAudioEngineOnFirstGesture() {
-      try {
-        if (typeof Tone !== 'undefined' && Tone.context && Tone.context.state !== 'running') {
-          Tone.start();
-        }
-      } catch (e) {}
-    }
-
-    function startPortalBgm() {}
-    function stopPortalBgm() {}
-
-    document.addEventListener('pointerdown', unlockAudioEngineOnFirstGesture, { once: true });
-    document.addEventListener('keydown', unlockAudioEngineOnFirstGesture, { once: true });
-
-    async function togglePortalSound() {
+    function togglePortalSound() {
       isPortalSoundOn = !isPortalSoundOn;
       const btn = document.getElementById('btnToggleSound');
       if (btn) {
@@ -2626,13 +2359,7 @@
           : "px-2.5 py-1.5 text-xs font-extrabold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 border border-slate-200 transition cursor-pointer shrink-0";
       }
       safeStorageSet('tka_portal_sound_on', isPortalSoundOn ? '1' : '0');
-      if (isPortalSoundOn) {
-        await unlockAudioEngineOnFirstGesture();
-        startPortalBgm();
-        playSoundEffect('click');
-      } else {
-        stopPortalBgm();
-      }
+      if (isPortalSoundOn) playSoundEffect('click');
     }
 
     async function playSoundEffect(type) {
@@ -2645,7 +2372,7 @@
           oscillator: { type: 'sine' },
           envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.2 }
         }).toDestination();
-        synth.volume.value = -6;
+        synth.volume.value = -10;
 
         const now = Tone.now();
         if (type === 'click') {
@@ -2662,7 +2389,6 @@
           synth.triggerAttackRelease('G4', '16n', now);
           synth.triggerAttackRelease('C5', '8n', now + 0.14);
         }
-        setTimeout(() => { try { synth.dispose(); } catch (e) {} }, 1000);
       } catch (e) {}
     }
 
@@ -2688,20 +2414,10 @@
       if (!subSel || !pkgSel) return;
       const isMat = subSel.value === 'Matematika';
       const pkgs = isMat
-        ? ['ALL', 'Paket 1', 'Paket 2', 'Paket 3', 'Paket 4', 'Paket 5']
+        ? ['ALL', 'Ujicoba', 'Paket 1', 'Paket 2', 'Paket 3', 'Paket 4', 'Paket 5']
         : ['ALL', 'Try Out 1', 'Try Out 2', 'Try Out 3', 'Try Out 4', 'Try Out 5'];
       pkgSel.innerHTML = pkgs.map(p => `<option value="${p}">${p === 'ALL' ? 'Semua Paket' : p}</option>`).join('');
       renderLeaderboard();
-    }
-
-    function getCleanLeaderboardScore(s) {
-      let score = Number(s.finalScore);
-      const raw = Number(s.rawScore) || 0;
-      const max = Number(s.maxRawScore) || 30;
-      if (isNaN(score) || score === 0 || score > 100) {
-        score = raw > 0 ? Math.min(100, Math.round((raw / max) * 100)) : 0;
-      }
-      return Math.min(100, score);
     }
 
     async function loadLeaderboardData(forceRefresh = false) {
@@ -2737,16 +2453,15 @@
       const pkgFilter = document.getElementById('lbPackageFilter')?.value || 'ALL';
 
       let filtered = cachedLeaderboardSubmissions.filter(s =>
-        (s.subject || '').toLowerCase() === subFilter.toLowerCase() &&
-        (s.package || '').trim().toLowerCase() !== 'ujicoba'
+        (s.subject || '').toLowerCase() === subFilter.toLowerCase()
       );
       if (pkgFilter !== 'ALL') {
         filtered = filtered.filter(s => (s.package || '').toLowerCase() === pkgFilter.toLowerCase());
       }
 
       filtered.sort((a, b) => {
-        const scoreB = getCleanLeaderboardScore(b);
-        const scoreA = getCleanLeaderboardScore(a);
+        const scoreB = Number(b.finalScore) || 0;
+        const scoreA = Number(a.finalScore) || 0;
         if (scoreB !== scoreA) return scoreB - scoreA;
         return (Number(a.durationMinutes) || 999) - (Number(b.durationMinutes) || 999);
       });
@@ -2764,7 +2479,7 @@
         else if (rank === 2) badge = `<span class="w-6 h-6 rounded-lg bg-slate-300 text-slate-900 font-black text-xs flex items-center justify-center shrink-0">🥈</span>`;
         else if (rank === 3) badge = `<span class="w-6 h-6 rounded-lg bg-orange-300 text-orange-950 font-black text-xs flex items-center justify-center shrink-0">🥉</span>`;
 
-        const scoreVal = getCleanLeaderboardScore(s);
+        const scoreVal = Number(s.finalScore) || 0;
         return `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl border border-slate-100 hover:bg-teal-50/50 transition">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -2957,7 +2672,6 @@
       if (banner) banner.classList.remove('hidden');
       if (titleEl) titleEl.innerText = reasonLabel;
       if (counterEl) counterEl.innerText = `Total pelanggaran tercatat: ${cheatLogs.length} kali`;
-      sendLiveHeartbeat('Terkunci (Keluar Layar)');
 
       if (checkFullscreenSupport()) {
         if (subtitleEl) subtitleEl.innerText = "Anda keluar dari Mode Fullscreen atau halaman ujian. Ketuk tombol di bawah untuk kembali dan melanjutkan ujian.";
@@ -2981,7 +2695,6 @@
       }
       isExamLocked = false;
       if (modal) modal.classList.add('hidden');
-      sendLiveHeartbeat('Aktif Mengerjakan');
     }
 
     async function fetchCloudSettingsForStudent() {
@@ -2991,53 +2704,13 @@
         if (data) {
           if (data.status) safeStorageSet('tka_pkg_status_multi', JSON.stringify(data.status));
           if (data.tokens) safeStorageSet('tka_pkg_tokens_multi', JSON.stringify(data.tokens));
-          if (data.schedules) safeStorageSet('tka_pkg_schedules_multi', JSON.stringify(data.schedules));
         }
       } catch (e) {
         console.warn("Menggunakan pengaturan offline/lokal:", e);
       }
     }
 
-    function getScheduleWindowInfo(sub, pkg) {
-      try {
-        const storedSched = safeStorageGet('tka_pkg_schedules_multi');
-        if (!storedSched) return null;
-        const schedules = JSON.parse(storedSched);
-        if (!schedules || !schedules[sub]) return null;
-        let sched = null;
-        for (let k in schedules[sub]) {
-          if (k.toUpperCase() === pkg.toUpperCase()) {
-            sched = schedules[sub][k];
-            break;
-          }
-        }
-        if (!sched || (!sched.start && !sched.end)) return null;
-        const now = new Date();
-        const curMins = now.getHours() * 60 + now.getMinutes();
-        let startMins = null;
-        let endMins = null;
-        if (sched.start && sched.start.includes(':')) {
-          const [sh, sm] = sched.start.split(':').map(Number);
-          startMins = sh * 60 + sm;
-        }
-        if (sched.end && sched.end.includes(':')) {
-          const [eh, em] = sched.end.split(':').map(Number);
-          endMins = eh * 60 + em;
-        }
-        let withinSchedule = true;
-        if (startMins !== null && curMins < startMins) withinSchedule = false;
-        if (endMins !== null && curMins > endMins) withinSchedule = false;
-        return { start: sched.start || '', end: sched.end || '', withinSchedule };
-      } catch (e) {
-        return null;
-      }
-    }
-
     function getAdminPackageStatus(sub, pkg) {
-      const schedInfo = getScheduleWindowInfo(sub, pkg);
-      if (schedInfo) {
-        return schedInfo.withinSchedule ? 'buka' : 'kunci';
-      }
       try {
         const stored = safeStorageGet('tka_pkg_status_multi');
         if (stored) {
@@ -3096,49 +2769,35 @@
             raguStatus = state.raguStatus || {};
             cheatLogs = state.cheatLogs || [];
             timeRemaining = state.timeRemaining;
-            document.getElementById('userInitial').innerText = (currentUser.name || 'S').charAt(0).toUpperCase();
+            document.getElementById('userInitial').innerText = currentUser.name.charAt(0).toUpperCase();
             document.getElementById('examStudentName').innerText = currentUser.name;
             document.getElementById('examStudentSchool').innerText = `${currentUser.school} • Kelas ${currentUser.className}`;
             showScreen('viewExam');
             renderPalette();
             loadQuestion(currentQuestionIdx);
             startCountdownTimer();
-            startLiveHeartbeatLoop();
+            if (checkFullscreenSupport() && !isCurrentlyFullscreen()) {
+              triggerExamLock("Melanjutkan sesi ujian — aktifkan Mode Fullscreen");
+            }
+            return true;
           }
-        } catch (e) {}
+        } catch (e) {
+          safeStorageRemove('tka_active_exam_session_v16');
+        }
       }
-    }
-
-    function onRegDistrictChange() {
-      const distSelect = document.getElementById('regDistrict');
-      const regSelect = document.getElementById('regSchool');
-      if (!distSelect || !regSelect) return;
-
-      const selectedDist = distSelect.value;
-      const schools = SEKOLAH_PER_KECAMATAN[selectedDist] || [];
-
-      if (!selectedDist || schools.length === 0) {
-        regSelect.disabled = true;
-        regSelect.className = "w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-teal-500 outline-none text-xs sm:text-sm font-semibold bg-slate-100 text-slate-500 cursor-not-allowed custom-scrollbar";
-        regSelect.innerHTML = `<option value="" disabled selected>-- Pilih Kecamatan Terlebih Dahulu --</option>`;
-        return;
-      }
-
-      const distLabel = distSelect.options[distSelect.selectedIndex].text;
-      regSelect.disabled = false;
-      regSelect.className = "w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-teal-500 outline-none text-xs sm:text-sm font-semibold bg-white text-slate-800 cursor-pointer custom-scrollbar";
-      regSelect.innerHTML = `<option value="" disabled selected>-- Pilih SD/MI di ${distLabel} (${schools.length} Sekolah) --</option>`;
-
-      schools.forEach(sch => {
-        const o = document.createElement('option');
-        o.value = sch;
-        o.innerText = sch;
-        regSelect.appendChild(o);
-      });
+      return false;
     }
 
     function populateSchoolDropdown() {
-      onRegDistrictChange();
+      const regSelect = document.getElementById('regSchool');
+      if (regSelect && regSelect.children.length <= 1) {
+        LIST_SEKOLAH_MRANGGEN.forEach(sch => {
+          const o = document.createElement('option');
+          o.value = sch;
+          o.innerText = sch;
+          regSelect.appendChild(o);
+        });
+      }
     }
 
     function showScreen(screenId) {
@@ -3164,35 +2823,8 @@
     async function selectSubject(sub) {
       await fetchCloudSettingsForStudent();
       selectedSubject = sub;
-      const title = sub === 'matematika' ? '📐 PETA PAKET MATEMATIKA' : '📖 PETA PAKET BAHASA INDONESIA';
+      const title = sub === 'matematika' ? 'Pilih Paket Soal Matematika' : 'Pilih Paket Soal Bahasa Indonesia';
       document.getElementById('packageSelectionTitle').innerText = title;
-
-      // Cek riwayat nilai siswa yang tersimpan di perangkat untuk menampilkan bintang pencapaian
-      let savedIdentity = null;
-      try {
-        const rawId = safeStorageGet('tka_saved_student_identity_v1');
-        if (rawId) savedIdentity = JSON.parse(rawId);
-      } catch (e) {}
-
-      const subLabel = sub === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
-      const bestScoreMap = {};
-      if (savedIdentity && savedIdentity.name && savedIdentity.school) {
-        const targetName = savedIdentity.name.trim().replace(/\s+/g, ' ').toUpperCase();
-        const targetSchool = savedIdentity.school.trim().toUpperCase();
-        cachedLeaderboardSubmissions.forEach(item => {
-          if (
-            (item.subject || '').toLowerCase() === subLabel.toLowerCase() &&
-            (item.name || '').trim().replace(/\s+/g, ' ').toUpperCase() === targetName &&
-            (item.school || '').trim().toUpperCase() === targetSchool
-          ) {
-            const pkgKey = (item.package || '').trim().toUpperCase();
-            const sc = getCleanLeaderboardScore(item);
-            if (bestScoreMap[pkgKey] === undefined || sc > bestScoreMap[pkgKey]) {
-              bestScoreMap[pkgKey] = sc;
-            }
-          }
-        });
-      }
 
       const container = document.getElementById('packageGridContainer');
       container.innerHTML = '';
@@ -3204,267 +2836,56 @@
       packages.forEach(pkg => {
         const status = getAdminPackageStatus(sub, pkg);
         const isBuka = status === 'buka';
-        const schedInfo = getScheduleWindowInfo(sub, pkg);
-        const prevScore = bestScoreMap[pkg.toUpperCase()];
-        const hasHistory = prevScore !== undefined;
-
-        // Tentukan 1-3 bintang pencapaian jika sudah pernah mengerjakan
-        let starsHtml = '';
-        if (hasHistory) {
-          const starCount = prevScore >= 90 ? 3 : (prevScore >= 70 ? 2 : 1);
-          starsHtml = `<div class="flex items-center justify-center gap-1 -mt-7 mb-1.5 drop-shadow">
-            ${[1, 2, 3].map(n => `<span class="text-lg sm:text-xl ${n <= starCount ? 'text-amber-300' : 'text-amber-950/50'}">★</span>`).join('')}
-          </div>`;
-        } else {
-          starsHtml = `<div class="flex items-center justify-center gap-1 -mt-7 mb-1.5 opacity-60">
-            <span class="text-base text-amber-950/50">★</span><span class="text-lg text-amber-950/50">★</span><span class="text-base text-amber-950/50">★</span>
-          </div>`;
-        }
-
-        const schedBadge = schedInfo
-          ? `<span class="block text-[10px] font-bold text-amber-100/90 mt-1">⏰ ${schedInfo.start || '00:00'} - ${schedInfo.end || '23:59'} WIB</span>`
-          : '';
 
         const wrapper = document.createElement('div');
         wrapper.className = 'flex flex-col items-center';
 
-        const card = document.createElement('div');
-        card.className = `w-full p-4 pt-5 rounded-2xl select-none wooden-signpost ${isBuka ? '' : 'locked-board'}`;
-
         if (isBuka) {
-          card.innerHTML = `
-            ${starsHtml}
-            <div class="flex items-center justify-between px-1 mb-1">
-              <span class="wood-nail"></span>
-              <span class="wood-nail"></span>
-            </div>
-            <div class="flex items-center justify-center gap-3 my-1">
-              <div class="w-11 h-11 rounded-full bg-gradient-to-b from-emerald-400 to-emerald-700 border-2 border-amber-300 flex items-center justify-center text-amber-200 font-black text-xl shadow-md shrink-0">
-                ★
+          wrapper.innerHTML = `
+            <div class="w-full wood-sign-open rounded-2xl p-5 text-center cursor-pointer select-none">
+              <div class="flex items-center justify-between mb-1">
+                <span class="wood-nail"></span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black shadow">🟢 TERBUKA</span>
+                <span class="wood-nail"></span>
               </div>
-              <div class="text-left">
-                <span class="block text-lg sm:text-xl font-black text-white tracking-wide drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)] uppercase leading-tight">${pkg}</span>
-                <span class="block text-xs font-extrabold text-amber-200 drop-shadow">
-                  ${hasHistory ? `SKOR TERBAIK: ${prevScore}` : 'SIAP BERPETUALANG!'}
-                </span>
+              <h3 class="text-xl sm:text-2xl font-black text-amber-100 tracking-wide drop-shadow-[0_2px_2px_rgba(0,0,0,0.85)]">${pkg.toUpperCase()}</h3>
+              <div class="mt-2.5 inline-block px-4 py-1 rounded-xl bg-amber-300 text-amber-950 font-black text-xs shadow">
+                ▶ MULAI PETUALANGAN
               </div>
             </div>
-            ${schedBadge}
-            <div class="flex items-center justify-between px-1 mt-2">
-              <span class="wood-nail"></span>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-600/95 border border-emerald-200 text-[10px] font-black text-white uppercase tracking-wider shadow-xs">🟢 Terbuka</span>
-              <span class="wood-nail"></span>
-            </div>
+            <div class="wood-post"></div>
           `;
         } else {
-          card.innerHTML = `
-            ${starsHtml}
-            <!-- Rantai Besi & Gembok 3D Melintang -->
-            <svg viewBox="0 0 240 54" class="w-full h-11 -mt-1 -mb-3 pointer-events-none select-none drop-shadow-md">
-              <path d="M 8,12 Q 120,44 232,12" fill="none" stroke="#94a3b8" stroke-width="6" stroke-dasharray="10 5" stroke-linecap="round"/>
-              <path d="M 8,12 Q 120,44 232,12" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="10 5" stroke-linecap="round"/>
-              <rect x="176" y="22" width="22" height="19" rx="4" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.5"/>
-              <path d="M 181,22 L 181,16 A 6,6 0 0,1 193,16 L 193,22" fill="none" stroke="#475569" stroke-width="3"/>
-              <circle cx="187" cy="31" r="2.2" fill="#0f172a"/>
-            </svg>
-            <div class="relative py-1">
-              <span class="block text-lg sm:text-xl font-black text-stone-100 tracking-wide drop-shadow-[0_2px_2px_rgba(0,0,0,0.95)] uppercase">${pkg}</span>
-              <div class="my-1.5 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-700 border-2 border-stone-200 text-white font-black text-[11px] uppercase shadow-md">
-                <span>🔒</span> <span>TERKUNCI</span>
+          wrapper.innerHTML = `
+            <div class="w-full wood-sign-locked rounded-2xl p-5 text-center cursor-not-allowed select-none opacity-95">
+              <div class="flex items-center justify-between mb-1">
+                <span class="wood-nail"></span>
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-700 text-white text-[10px] font-black">🔒 TERKUNCI</span>
+                <span class="wood-nail"></span>
               </div>
-              ${schedBadge}
+              <h3 class="text-xl sm:text-2xl font-black text-stone-200 tracking-wide drop-shadow">${pkg.toUpperCase()}</h3>
+              <div class="mt-2 py-1 bg-stone-900/70 border-y border-stone-500 text-xs font-black text-amber-300 tracking-widest">
+                ⛓️ 🔒 ⛓️
+              </div>
             </div>
-            <div class="flex items-center justify-between px-1 mt-1">
-              <span class="wood-nail"></span>
-              <span class="wood-nail"></span>
-            </div>
+            <div class="wood-post"></div>
           `;
         }
 
-        card.onclick = () => selectPackage(pkg, isBuka);
-        const leg = document.createElement('div');
-        leg.className = 'relative w-full flex flex-col items-center';
-        leg.innerHTML = `
-          <svg viewBox="0 0 220 26" class="w-48 h-6 -mt-1 pointer-events-none select-none overflow-visible">
-            <path d="M 28,2 Q 110,28 192,2" fill="none" stroke="#92400e" stroke-width="4.5" stroke-dasharray="6 3" stroke-linecap="round"/>
-            <path d="M 28,2 Q 110,28 192,2" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6 3" stroke-linecap="round"/>
-          </svg>
-          <div class="wood-post-leg -mt-5"></div>
-        `;
-
-        wrapper.appendChild(card);
-        wrapper.appendChild(leg);
+        wrapper.onclick = () => selectPackage(pkg, isBuka);
         container.appendChild(wrapper);
       });
 
       showScreen('viewPackages');
     }
 
-    function saveStudentIdentityCache(data) {
-      safeStorageSet('tka_saved_student_identity_v1', JSON.stringify(data));
-    }
-
-    function loadSavedStudentIdentity() {
-      try {
-        const raw = safeStorageGet('tka_saved_student_identity_v1');
-        if (!raw) return;
-        const data = JSON.parse(raw);
-        if (!data || !data.name) return;
-        const nameEl = document.getElementById('regName');
-        const distEl = document.getElementById('regDistrict');
-        const schEl = document.getElementById('regSchool');
-        const clsEl = document.getElementById('regClass');
-        const absEl = document.getElementById('regAbsen');
-        const noticeBar = document.getElementById('autoFillNoticeBar');
-
-        if (nameEl) nameEl.value = data.name || '';
-        if (distEl && data.district) {
-          distEl.value = data.district;
-          onRegDistrictChange();
-        }
-        if (schEl && data.school) {
-          schEl.value = data.school;
-        }
-        if (clsEl && data.className) clsEl.value = data.className;
-        if (absEl && data.absen) absEl.value = data.absen;
-        if (noticeBar) noticeBar.classList.remove('hidden');
-      } catch (e) {}
-    }
-
-    function clearSavedStudentIdentity() {
-      safeStorageRemove('tka_saved_student_identity_v1');
-      document.getElementById('regName').value = '';
-      document.getElementById('regDistrict').value = '';
-      onRegDistrictChange();
-      document.getElementById('regClass').value = 'VI';
-      document.getElementById('regAbsen').value = '';
-      document.getElementById('regToken').value = '';
-      const noticeBar = document.getElementById('autoFillNoticeBar');
-      if (noticeBar) noticeBar.classList.add('hidden');
-      showCustomToast("Identitas siswa dikosongkan. Silakan isi data peserta baru.");
-    }
-
-    function openStudentHistoryModal() {
-      const modal = document.getElementById('studentHistoryModal');
-      if (!modal) return;
-      onHistDistrictChange();
-      try {
-        const raw = safeStorageGet('tka_saved_student_identity_v1');
-        if (raw) {
-          const saved = JSON.parse(raw);
-          if (saved.district) {
-            document.getElementById('histDistrict').value = saved.district;
-            onHistDistrictChange();
-          }
-          if (saved.school) document.getElementById('histSchool').value = saved.school;
-          if (saved.name) document.getElementById('histNameInput').value = saved.name;
-        }
-      } catch (e) {}
-      modal.classList.remove('hidden');
-      searchStudentHistory();
-    }
-
-    function closeStudentHistoryModal() {
-      const modal = document.getElementById('studentHistoryModal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function onHistDistrictChange() {
-      const dist = document.getElementById('histDistrict')?.value || '';
-      const schSel = document.getElementById('histSchool');
-      if (!schSel) return;
-      const list = dist ? (SEKOLAH_PER_KECAMATAN[dist] || []) : LIST_SEKOLAH_MRANGGEN;
-      schSel.innerHTML = `<option value="">-- Semua Sekolah (${list.length} SD) --</option>` +
-        list.map(s => `<option value="${s}">${s}</option>`).join('');
-      searchStudentHistory();
-    }
-
-    async function refreshAndSearchHistory() {
-      const box = document.getElementById('studentHistoryResults');
-      if (box) box.innerHTML = `<div class="text-center py-6 text-xs font-bold text-teal-700">🔄 Mengambil data terbaru dari server...</div>`;
-      await loadLeaderboardData(false);
-      searchStudentHistory();
-    }
-
-    function searchStudentHistory() {
-      const box = document.getElementById('studentHistoryResults');
-      if (!box) return;
-      const dist = document.getElementById('histDistrict')?.value || '';
-      const sch = document.getElementById('histSchool')?.value || '';
-      const qName = (document.getElementById('histNameInput')?.value || '').trim().toUpperCase();
-
-      if (!sch && qName.length < 3) {
-        box.innerHTML = `<div class="text-center py-8 text-xs font-semibold text-slate-400">Pilih sekolah atau ketik minimal 3 huruf nama siswa untuk mencari hasil ujian.</div>`;
-        return;
-      }
-
-      let matches = cachedLeaderboardSubmissions.filter(item => {
-        if (dist) {
-          const allowed = SEKOLAH_PER_KECAMATAN[dist] || [];
-          if (!allowed.includes((item.school || '').trim().toUpperCase())) return false;
-        }
-        if (sch && (item.school || '').trim().toUpperCase() !== sch.trim().toUpperCase()) return false;
-        if (qName && !(item.name || '').trim().toUpperCase().includes(qName)) return false;
-        return true;
-      });
-
-      if (matches.length === 0) {
-        box.innerHTML = `<div class="text-center py-8 text-xs font-semibold text-slate-500">Belum ditemukan data ujian yang cocok. Coba klik tombol <b>🔍 Cari</b> untuk menyegarkan data server.</div>`;
-        return;
-      }
-
-      box.innerHTML = matches.slice(0, 30).map(item => {
-        const score = getCleanLeaderboardScore(item);
-        const isPass = score >= 70;
-        const encoded = encodeURIComponent(JSON.stringify(item));
-        return `
-          <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-black text-xs sm:text-sm text-slate-900 truncate">${item.name || '-'}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isPass ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${isPass ? 'LULUS' : 'REMEDIAL'}</span>
-              </div>
-              <p class="text-[11px] font-semibold text-slate-600 truncate mt-0.5">${item.school || '-'}</p>
-              <p class="text-[11px] font-bold text-teal-800 mt-0.5">${item.subject || '-'} • ${item.package || '-'} (Skor: ${item.rawScore || 0}/${item.maxRawScore || 30})</p>
-            </div>
-            <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
-              <div class="text-right">
-                <span class="block text-[9px] font-bold uppercase text-slate-400">Nilai</span>
-                <span class="text-xl font-black text-teal-800">${score}</span>
-              </div>
-              ${isPass ? `<button type="button" onclick="openHistoryCertificate('${encoded}')" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-amber-950 font-black text-xs shadow-xs transition cursor-pointer">🏆 Piagam</button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openHistoryCertificate(encoded) {
-      const item = JSON.parse(decodeURIComponent(encoded));
-      const score = getCleanLeaderboardScore(item);
-      let predikat = "BAIK / LULUS";
-      if (score >= 90) predikat = "SANGAT MEMUASKAN / DENGAN PUJIAN";
-      else if (score >= 80) predikat = "SANGAT BAIK";
-
-      document.getElementById('certStudentName').innerText = (item.name || '').toUpperCase();
-      document.getElementById('certStudentSchool').innerText = (item.school || '').toUpperCase();
-      document.getElementById('certSubjectName').innerText = item.subject || 'Matematika';
-      document.getElementById('certPackageName').innerText = item.package || 'Paket 1';
-      document.getElementById('certScore').innerText = score;
-      document.getElementById('certPredicate').innerText = predikat;
-      document.getElementById('certNumber').innerText = `No: 400.3.11.1/TKA-MRG/2026/${Math.floor(1000 + Math.random() * 9000)}`;
-      closeStudentHistoryModal();
-      document.getElementById('certificateModal').classList.remove('hidden');
-    }
-
     function selectPackage(pkg, isBuka) {
       if (!isBuka) {
-        showCustomToast("Maaf, paket soal ini masih dikunci atau di luar jam jadwal ujian!");
+        showCustomToast("Maaf, paket soal ini masih dikunci oleh Admin!");
         return;
       }
       currentPackageKey = pkg;
       document.getElementById('regPackageTitle').innerText = `${selectedSubject.toUpperCase()} - ${pkg}`;
-      loadSavedStudentIdentity();
       document.getElementById('regToken').value = "";
       document.getElementById('tokenErrorMsg').classList.add('hidden');
       showScreen('viewRegistration');
@@ -3475,13 +2896,12 @@
       await fetchCloudSettingsForStudent();
 
       const name = document.getElementById('regName').value.trim().toUpperCase();
-      const district = document.getElementById('regDistrict')?.value || '';
       const school = document.getElementById('regSchool').value;
       const absen = document.getElementById('regAbsen').value.trim();
       const inputToken = document.getElementById('regToken').value.trim().toUpperCase();
 
-      if (!name || !district || !school || !absen || !inputToken) {
-        showCustomToast("Mohon pilih kecamatan, asal sekolah, dan lengkapi seluruh data peserta!");
+      if (!name || !school || !absen || !inputToken) {
+        showCustomToast("Mohon lengkapi seluruh data peserta dan token ujian!");
         return;
       }
       const validToken = getAdminPackageToken(selectedSubject, currentPackageKey).toUpperCase();
@@ -3496,14 +2916,6 @@
       currentUser.school = school;
       currentUser.className = document.getElementById('regClass').value.trim();
       currentUser.absen = absen;
-
-      saveStudentIdentityCache({
-        name: currentUser.name,
-        district: district,
-        school: currentUser.school,
-        className: currentUser.className,
-        absen: currentUser.absen
-      });
 
       document.getElementById('userInitial').innerText = currentUser.name.charAt(0).toUpperCase();
       document.getElementById('examStudentName').innerText = currentUser.name;
@@ -3526,7 +2938,6 @@
       renderPalette();
       loadQuestion(0);
       startCountdownTimer();
-      startLiveHeartbeatLoop();
     }
 
     function startCountdownTimer() {
@@ -3709,21 +3120,15 @@
 
       const safeKey = normKey.replace(/[^A-Z0-9_-]/g, '_');
       const specificRecordUrl = FIREBASE_DB_URL.replace(/\.json$/, `/${safeKey}.json`);
-      const retryBox = document.getElementById('offlineRetryBox');
       try {
-        const res = await fetch(specificRecordUrl, {
+        await fetch(specificRecordUrl, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(sub)
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        if (retryBox) retryBox.classList.add('hidden');
         document.getElementById('submitStatusText').innerText = "Nilai tryout Anda telah otomatis tersimpan (dan memperbarui data sebelumnya jika ada) di server cloud Korwil Mranggen.";
       } catch (err) {
-        console.warn("Gagal kirim Firebase, masuk antrean offline:", err);
-        enqueuePendingUpload(sub);
-        if (retryBox) retryBox.classList.remove('hidden');
-        document.getElementById('submitStatusText').innerText = "⚠️ Koneksi terputus: Nilai tersimpan aman di perangkat dan akan dikirim ulang otomatis saat sinyal kembali.";
+        console.warn("Gagal kirim Firebase:", err);
       }
       setTimeout(() => {
         try {
@@ -3734,7 +3139,6 @@
 
     function submitExam() {
       clearInterval(examTimerInterval);
-      clearLiveHeartbeat();
       isExamLocked = false;
       const lockModal = document.getElementById('examLockModal');
       if (lockModal) lockModal.classList.add('hidden');
@@ -3984,9 +3388,7 @@
       loadLeaderboardData(false);
       checkActiveExamSession();
       fetchCloudSettingsForStudent();
-      flushPendingUploads(false);
     });
   </script>
 </body>
 </html>
-```
