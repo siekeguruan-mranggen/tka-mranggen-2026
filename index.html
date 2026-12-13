@@ -649,8 +649,8 @@
             <button onclick="shareResultToWhatsApp()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition inline-flex items-center gap-1.5 shadow-sm cursor-pointer">
               <span>📱</span> <span>Kirim Hasil ke WhatsApp</span>
             </button>
-            <button onclick="toggleDiscussion()" id="btnDiscussionToggle" class="px-4 py-2.5 bg-teal-50 hover:bg-teal-100 text-teal-800 font-bold text-xs rounded-xl transition inline-flex items-center gap-1.5 shadow-sm border border-teal-200 cursor-pointer">
-              <span>📖</span> <span>Kunci & Pembahasan</span>
+            <button onclick="toggleDiscussion()" id="btnDiscussionToggle" class="px-4 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs rounded-xl transition inline-flex items-center gap-1.5 shadow-sm border border-amber-300 cursor-pointer">
+              <span>🔒</span> <span>Kunci & Pembahasan</span>
             </button>
             <button onclick="showScreen('viewSubjects')" class="px-4 py-2.5 bg-slate-800 text-white hover:bg-slate-900 font-bold text-xs rounded-xl transition cursor-pointer">
               Menu Utama
@@ -663,11 +663,33 @@
       </div>
       
       <div id="discussionSection" class="hidden space-y-4">
-        <h3 class="text-lg font-bold text-slate-900" id="discussionTitle">Pembahasan Soal</h3>
+        <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 px-4 py-3 rounded-2xl">
+          <h3 class="text-sm sm:text-base font-black text-emerald-950" id="discussionTitle">🔓 Kunci Jawaban & Pembahasan Soal</h3>
+          <span class="text-[11px] font-bold text-emerald-700">Terverifikasi Kode Guru/Admin</span>
+        </div>
         <div id="discussionContainer" class="space-y-4"></div>
       </div>
     </div>
   </main>
+
+  <!-- MODAL KODE KHUSUS PEMBAHASAN -->
+  <div id="discussionCodeModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white max-w-sm w-full rounded-3xl p-6 shadow-2xl border-2 border-amber-200 text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-2xl shadow-inner">🔑</div>
+      <div>
+        <h3 class="text-lg font-black text-slate-900">Masukkan Kode Pembahasan</h3>
+        <p class="text-xs text-slate-500 font-medium mt-1">Kunci jawaban dan pembahasan hanya dapat dibuka menggunakan kode khusus dari Guru / Admin.</p>
+      </div>
+      <div class="space-y-2 text-left">
+        <input type="text" id="inputDiscussionCode" onkeydown="if(event.key==='Enter') verifyDiscussionCode()" placeholder="Ketik kode khusus..." class="w-full px-4 py-3 rounded-2xl border-2 border-amber-300 focus:ring-2 focus:ring-amber-500 outline-none text-center text-sm font-mono font-black uppercase tracking-widest bg-amber-50/50">
+        <p id="discussionCodeErrorMsg" class="hidden text-rose-600 text-xs font-bold text-center">⚠️ Kode pembahasan salah! Silakan tanyakan kepada Guru/Admin.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="closeDiscussionCodeModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">Batal</button>
+        <button type="button" onclick="verifyDiscussionCode()" class="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-amber-950 font-black text-xs shadow-md cursor-pointer">Buka Pembahasan</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL PIAGAM DIGITAL -->
   <div id="certificateModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
@@ -1841,6 +1863,8 @@
     let currentQuestionIdx = 0, userAnswers = {}, raguStatus = {}, examTimerInterval = null, timeRemaining = 75 * 60;
     let latestExamScore = 0, latestSubmissionData = null;
     let lastExamDetailAnswers = {};
+    let isDiscussionUnlocked = false;
+    let adminDiscussionCode = "BAHAS26";
     let cheatLogs = [];
     let isFullscreenSupported = false;
     let isExamLocked = false;
@@ -2412,6 +2436,10 @@
           if (data.tokens) safeStorageSet('tka_pkg_tokens_multi', JSON.stringify(data.tokens));
           if (data.schedules) safeStorageSet('tka_pkg_schedules_multi', JSON.stringify(data.schedules));
           if (data.shuffle) safeStorageSet('tka_pkg_shuffle_multi', JSON.stringify(data.shuffle));
+          if (data.discussionCode && String(data.discussionCode).trim().length > 0) {
+            adminDiscussionCode = String(data.discussionCode).trim().toUpperCase();
+            safeStorageSet('tka_discussion_code_v1', adminDiscussionCode);
+          }
           const annText = document.getElementById('liveAnnouncementText');
           if (annText) {
             const customMsg = data.announcement ? String(data.announcement).trim() : '';
@@ -2420,7 +2448,10 @@
               : 'Selamat datang di Portal Simulasi Tryout TKA Kelas VI SD/MI Kabupaten Demak • Pilih mata pelajaran dan masukkan token sesuai arahan pengawas ruang!';
           }
         }
-      } catch (e) {}
+      } catch (e) {
+        const cachedCode = safeStorageGet('tka_discussion_code_v1');
+        if (cachedCode) adminDiscussionCode = cachedCode;
+      }
     }
 
     function getAdminPackageStatus(sub, pkg) {
@@ -3141,6 +3172,9 @@
       }
 
       renderTopicMasteryChart();
+      isDiscussionUnlocked = false;
+      const btnDisc = document.getElementById('btnDiscussionToggle');
+      if (btnDisc) btnDisc.innerHTML = `<span>🔒</span> <span>Kunci & Pembahasan</span>`;
       document.getElementById('discussionSection').classList.add('hidden');
       renderDiscussionList();
 
@@ -3252,9 +3286,49 @@
       });
     }
 
-    function toggleDiscussion() {
+    async function toggleDiscussion() {
       const sec = document.getElementById('discussionSection');
-      if (sec) sec.classList.toggle('hidden');
+      if (!sec) return;
+      if (isDiscussionUnlocked) {
+        sec.classList.toggle('hidden');
+        return;
+      }
+      await fetchCloudSettingsForStudent();
+      const inputEl = document.getElementById('inputDiscussionCode');
+      const errEl = document.getElementById('discussionCodeErrorMsg');
+      if (inputEl) inputEl.value = '';
+      if (errEl) errEl.classList.add('hidden');
+      document.getElementById('discussionCodeModal').classList.remove('hidden');
+      if (inputEl) setTimeout(() => inputEl.focus(), 100);
+    }
+
+    function closeDiscussionCodeModal() {
+      document.getElementById('discussionCodeModal').classList.add('hidden');
+    }
+
+    function verifyDiscussionCode() {
+      const inputEl = document.getElementById('inputDiscussionCode');
+      const errEl = document.getElementById('discussionCodeErrorMsg');
+      const entered = (inputEl?.value || '').trim().toUpperCase();
+      if (!entered || entered !== adminDiscussionCode) {
+        if (errEl) errEl.classList.remove('hidden');
+        playSoundEffect('warning');
+        if (inputEl) inputEl.focus();
+        return;
+      }
+      isDiscussionUnlocked = true;
+      closeDiscussionCodeModal();
+      playSoundEffect('success');
+      const btnDisc = document.getElementById('btnDiscussionToggle');
+      if (btnDisc) {
+        btnDisc.className = "px-4 py-2.5 bg-teal-50 hover:bg-teal-100 text-teal-800 font-bold text-xs rounded-xl transition inline-flex items-center gap-1.5 shadow-sm border border-teal-200 cursor-pointer";
+        btnDisc.innerHTML = `<span>📖</span> <span>Kunci & Pembahasan</span>`;
+      }
+      const sec = document.getElementById('discussionSection');
+      if (sec) {
+        sec.classList.remove('hidden');
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     function openCertificateModal() {
