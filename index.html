@@ -6,6 +6,7 @@
   <meta name="google" content="notranslate">
   <title>TRYOUT TKA KELAS 6 SD / MI - PEMERINTAH KABUPATEN DEMAK</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cinzel:wght@600;700;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
   <style>
     body { 
@@ -154,6 +155,9 @@
           <button type="button" onclick="setPortalWallpaper('catatan')" data-wp="catatan" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="7. Pesisir & Limasan Demak (wallpaper7.jpeg)">🕌</button>
           <button type="button" onclick="setPortalWallpaper('pulau')" data-wp="pulau" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="8. Stasiun Ruang Angkasa (wallpaper8.jpeg)">🚀</button>
         </div>
+        <button type="button" id="btnToggleSound" onclick="togglePortalSound()" class="px-2.5 py-1.5 text-xs font-extrabold rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer shrink-0" title="Aktifkan / Matikan Efek Suara">
+          🔊
+        </button>
         <span class="hidden sm:inline-block px-3.5 py-1.5 text-xs font-bold rounded-xl bg-teal-50 text-teal-800 border border-teal-200">
           Portal Siswa
         </span>
@@ -205,6 +209,33 @@
           </div>
         </div>
       </div>
+
+      <!-- PAPAN PERINGKAT TOP 10 SISWA (LEADERBOARD) -->
+      <div class="max-w-3xl mx-auto mb-6 bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 shadow-xl border border-teal-100 text-left">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg shadow-inner">🏆</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-slate-900">Papan Peringkat Top 10 Siswa</h3>
+              <p class="text-[11px] font-semibold text-slate-500">Peraih nilai tertinggi simulasi TKA Kelas VI</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <select id="lbSubjectFilter" onchange="onLeaderboardSubjectChange()" class="px-2.5 py-1.5 rounded-xl border border-teal-200 bg-teal-50/80 text-teal-900 font-bold text-xs outline-none cursor-pointer">
+              <option value="Matematika">📐 Matematika</option>
+              <option value="Bahasa Indonesia">📖 Bahasa Indonesia</option>
+            </select>
+            <select id="lbPackageFilter" onchange="renderLeaderboard()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 font-bold text-xs outline-none cursor-pointer">
+              <option value="ALL">Semua Paket</option>
+            </select>
+            <button type="button" onclick="loadLeaderboardData(true)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer" title="Segarkan Peringkat">🔄</button>
+          </div>
+        </div>
+        <div id="leaderboardContainer" class="space-y-2 max-h-72 overflow-y-auto pr-1 custom-scrollbar">
+          <div class="text-center py-6 text-xs font-semibold text-slate-400">Memuat peringkat siswa...</div>
+        </div>
+      </div>
+
       <div class="pt-4 text-xs font-bold text-slate-500 text-center no-print">
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
@@ -393,6 +424,16 @@
             <span class="text-[10px] text-slate-400 block">Pengerjaan</span>
           </div>
         </div>
+
+        <!-- GRAFIK RAPOR MINI PER MATERI -->
+        <div class="my-6 p-5 rounded-2xl bg-slate-50/90 border border-slate-200/80 text-left">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs sm:text-sm font-black text-slate-800 uppercase tracking-wider">📊 Rapor Penguasaan per Materi</h4>
+            <span class="text-[11px] font-bold text-slate-500">Analisis Otomatis</span>
+          </div>
+          <div id="topicMasteryChart" class="space-y-2.5 max-h-64 overflow-y-auto pr-1 custom-scrollbar"></div>
+        </div>
+
         <div id="certificateClaimBox" class="hidden p-4 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-white shadow-lg mb-6 text-center">
           <span class="text-2xl block mb-1">🎉</span>
           <h4 class="font-black text-sm uppercase tracking-wide">Selamat! Kamu Memenuhi Syarat Kelulusan</h4>
@@ -402,12 +443,15 @@
           </button>
         </div>
         <div class="space-y-3 pt-2">
-          <div class="flex flex-wrap justify-center gap-3">
-            <button onclick="toggleDiscussion()" id="btnDiscussionToggle" class="px-5 py-2.5 bg-teal-50 hover:bg-teal-100 text-teal-800 font-bold text-xs rounded-xl transition items-center gap-1.5 shadow-sm border border-teal-200 cursor-pointer">
-              <span>📖</span> <span>Lihat Kunci & Pembahasan Soal</span>
+          <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3">
+            <button onclick="shareResultToWhatsApp()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition inline-flex items-center gap-1.5 shadow-sm cursor-pointer">
+              <span>📱</span> <span>Kirim Hasil ke WhatsApp</span>
             </button>
-            <button onclick="showScreen('viewSubjects')" class="px-5 py-2.5 bg-slate-800 text-white hover:bg-slate-900 font-bold text-xs rounded-xl transition cursor-pointer">
-              Kembali ke Menu Utama
+            <button onclick="toggleDiscussion()" id="btnDiscussionToggle" class="px-4 py-2.5 bg-teal-50 hover:bg-teal-100 text-teal-800 font-bold text-xs rounded-xl transition inline-flex items-center gap-1.5 shadow-sm border border-teal-200 cursor-pointer">
+              <span>📖</span> <span>Kunci & Pembahasan</span>
+            </button>
+            <button onclick="showScreen('viewSubjects')" class="px-4 py-2.5 bg-slate-800 text-white hover:bg-slate-900 font-bold text-xs rounded-xl transition cursor-pointer">
+              Menu Utama
             </button>
           </div>
         </div>
@@ -2136,6 +2180,52 @@
     let lastViolationTimestamp = 0;
     let examFontScaleStep = 0; // -1 kecil, 0 normal, 1 besar, 2 sangat besar
     let lightboxZoomLevel = 1;
+    let isPortalSoundOn = true;
+    let fiveMinWarningPlayed = false;
+    let cachedLeaderboardSubmissions = [];
+
+    function togglePortalSound() {
+      isPortalSoundOn = !isPortalSoundOn;
+      const btn = document.getElementById('btnToggleSound');
+      if (btn) {
+        btn.innerText = isPortalSoundOn ? '🔊' : '🔇';
+        btn.className = isPortalSoundOn
+          ? "px-2.5 py-1.5 text-xs font-extrabold rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer shrink-0"
+          : "px-2.5 py-1.5 text-xs font-extrabold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 border border-slate-200 transition cursor-pointer shrink-0";
+      }
+      safeStorageSet('tka_portal_sound_on', isPortalSoundOn ? '1' : '0');
+      if (isPortalSoundOn) playSoundEffect('click');
+    }
+
+    async function playSoundEffect(type) {
+      if (!isPortalSoundOn || typeof Tone === 'undefined') return;
+      try {
+        if (Tone.context && Tone.context.state !== 'running') {
+          await Tone.start();
+        }
+        const synth = new Tone.Synth({
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.2 }
+        }).toDestination();
+        synth.volume.value = -10;
+
+        const now = Tone.now();
+        if (type === 'click') {
+          synth.triggerAttackRelease('C6', '32n', now);
+        } else if (type === 'warning') {
+          synth.triggerAttackRelease('A5', '16n', now);
+          synth.triggerAttackRelease('F5', '16n', now + 0.16);
+        } else if (type === 'success') {
+          synth.triggerAttackRelease('C5', '16n', now);
+          synth.triggerAttackRelease('E5', '16n', now + 0.12);
+          synth.triggerAttackRelease('G5', '16n', now + 0.24);
+          synth.triggerAttackRelease('C6', '8n', now + 0.36);
+        } else if (type === 'finish') {
+          synth.triggerAttackRelease('G4', '16n', now);
+          synth.triggerAttackRelease('C5', '8n', now + 0.14);
+        }
+      } catch (e) {}
+    }
 
     function setPortalWallpaper(themeKey) {
       const validThemes = ['petualangan', 'angkasa', 'demak', 'mentari', 'perpustakaan', 'pesisir', 'pulau', 'catatan'];
@@ -2151,6 +2241,96 @@
       });
 
       safeStorageSet('tka_portal_wallpaper_theme', chosen);
+    }
+
+    function onLeaderboardSubjectChange() {
+      const subSel = document.getElementById('lbSubjectFilter');
+      const pkgSel = document.getElementById('lbPackageFilter');
+      if (!subSel || !pkgSel) return;
+      const isMat = subSel.value === 'Matematika';
+      const pkgs = isMat
+        ? ['ALL', 'Ujicoba', 'Paket 1', 'Paket 2', 'Paket 3', 'Paket 4', 'Paket 5']
+        : ['ALL', 'Try Out 1', 'Try Out 2', 'Try Out 3', 'Try Out 4', 'Try Out 5'];
+      pkgSel.innerHTML = pkgs.map(p => `<option value="${p}">${p === 'ALL' ? 'Semua Paket' : p}</option>`).join('');
+      renderLeaderboard();
+    }
+
+    async function loadLeaderboardData(forceRefresh = false) {
+      const container = document.getElementById('leaderboardContainer');
+      if (forceRefresh && container) {
+        container.innerHTML = `<div class="text-center py-6 text-xs font-semibold text-teal-700">🔄 Memperbarui peringkat terbaru...</div>`;
+      }
+      try {
+        const res = await fetch(FIREBASE_DB_URL + "?t=" + new Date().getTime());
+        const dataObj = await res.json();
+        if (dataObj) {
+          const rawList = Array.isArray(dataObj)
+            ? dataObj.filter(x => x && typeof x === 'object')
+            : Object.values(dataObj).filter(x => x && typeof x === 'object');
+          const uniqueMap = new Map();
+          rawList.forEach(item => {
+            const key = `${(item.subject || '').trim().toUpperCase()}__${(item.package || '').trim().toUpperCase()}__${(item.school || '').trim().toUpperCase()}__${(item.name || '').trim().replace(/\s+/g, ' ').toUpperCase()}`;
+            uniqueMap.set(key, item);
+          });
+          cachedLeaderboardSubmissions = Array.from(uniqueMap.values());
+        }
+      } catch (e) {
+        const local = safeStorageGet('tka_submissions_multi');
+        if (local) cachedLeaderboardSubmissions = JSON.parse(local);
+      }
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const container = document.getElementById('leaderboardContainer');
+      if (!container) return;
+      const subFilter = document.getElementById('lbSubjectFilter')?.value || 'Matematika';
+      const pkgFilter = document.getElementById('lbPackageFilter')?.value || 'ALL';
+
+      let filtered = cachedLeaderboardSubmissions.filter(s =>
+        (s.subject || '').toLowerCase() === subFilter.toLowerCase()
+      );
+      if (pkgFilter !== 'ALL') {
+        filtered = filtered.filter(s => (s.package || '').toLowerCase() === pkgFilter.toLowerCase());
+      }
+
+      filtered.sort((a, b) => {
+        const scoreB = Number(b.finalScore) || 0;
+        const scoreA = Number(a.finalScore) || 0;
+        if (scoreB !== scoreA) return scoreB - scoreA;
+        return (Number(a.durationMinutes) || 999) - (Number(b.durationMinutes) || 999);
+      });
+
+      const top10 = filtered.slice(0, 10);
+      if (top10.length === 0) {
+        container.innerHTML = `<div class="text-center py-6 text-xs font-semibold text-slate-400">Belum ada data nilai untuk ${subFilter} (${pkgFilter === 'ALL' ? 'Semua Paket' : pkgFilter}).</div>`;
+        return;
+      }
+
+      container.innerHTML = top10.map((s, idx) => {
+        const rank = idx + 1;
+        let badge = `<span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-black text-xs flex items-center justify-center shrink-0">${rank}</span>`;
+        if (rank === 1) badge = `<span class="w-6 h-6 rounded-lg bg-amber-400 text-amber-950 font-black text-xs flex items-center justify-center shrink-0 shadow-xs">🥇</span>`;
+        else if (rank === 2) badge = `<span class="w-6 h-6 rounded-lg bg-slate-300 text-slate-900 font-black text-xs flex items-center justify-center shrink-0">🥈</span>`;
+        else if (rank === 3) badge = `<span class="w-6 h-6 rounded-lg bg-orange-300 text-orange-950 font-black text-xs flex items-center justify-center shrink-0">🥉</span>`;
+
+        const scoreVal = Number(s.finalScore) || 0;
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl border border-slate-100 hover:bg-teal-50/50 transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${badge}
+              <div class="min-w-0">
+                <p class="text-xs font-black text-slate-900 truncate">${s.name || '-'}</p>
+                <p class="text-[10px] font-semibold text-slate-500 truncate">${s.school || '-'} • <span class="text-teal-700 font-bold">${s.package || '-'}</span></p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900 font-black text-xs">${scoreVal}</span>
+              <span class="block text-[9px] font-bold text-slate-400 mt-0.5">${s.durationMinutes || '-'} mnt</span>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function changeExamFontSize(delta) {
@@ -2550,10 +2730,12 @@
       raguStatus = {};
       cheatLogs = [];
       isExamLocked = false;
+      fiveMinWarningPlayed = false;
       currentQuestionIdx = 0;
       timeRemaining = 75 * 60;
       currentQuestions = [...DATABASE_SOAL[selectedSubject][currentPackageKey].questions];
 
+      playSoundEffect('click');
       await requestExamFullscreen();
 
       persistCurrentExamState();
@@ -2570,7 +2752,14 @@
         const mins = Math.floor(timeRemaining / 60);
         const secs = timeRemaining % 60;
         display.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-        if (timeRemaining <= 300) display.parentElement.classList.add('animate-pulse');
+        if (timeRemaining <= 300) {
+          display.parentElement.classList.add('animate-pulse');
+          if (!fiveMinWarningPlayed && timeRemaining > 0) {
+            fiveMinWarningPlayed = true;
+            playSoundEffect('warning');
+            showCustomToast("Perhatian: Sisa waktu ujian tinggal 5 menit lagi!");
+          }
+        }
         if (timeRemaining <= 0) {
           clearInterval(examTimerInterval);
           showCustomToast("Waktu habis! Jawaban dikumpulkan otomatis.");
@@ -2673,19 +2862,19 @@
       applyExamFontScale();
       attachZoomListenersToExamImages();
       renderPalette();
-      persistCurrentExamState();
     }
-
-    function saveAnswerPG(qId, val) { userAnswers[qId] = val; renderPalette(); persistCurrentExamState(); }
+    function saveAnswerPG(qId, val) { userAnswers[qId] = val; playSoundEffect('click'); renderPalette(); persistCurrentExamState(); }
     function saveAnswerMCMA(qId, optIdx) {
       if (!userAnswers[qId]) userAnswers[qId] = [];
       const i = userAnswers[qId].indexOf(optIdx);
       if (i > -1) userAnswers[qId].splice(i, 1); else userAnswers[qId].push(optIdx);
+      playSoundEffect('click');
       renderPalette(); persistCurrentExamState();
     }
     function saveAnswerKategori(qId, stmtIdx, val) {
       if (!userAnswers[qId]) userAnswers[qId] = {};
       userAnswers[qId][stmtIdx] = val;
+      playSoundEffect('click');
       renderPalette(); persistCurrentExamState();
     }
     function toggleRaguCurrent() {
@@ -2694,10 +2883,11 @@
       renderPalette(); persistCurrentExamState();
     }
     function nextQuestion() {
+      playSoundEffect('click');
       if (currentQuestionIdx < currentQuestions.length - 1) loadQuestion(currentQuestionIdx + 1);
       else confirmSubmitExam();
     }
-    function prevQuestion() { if (currentQuestionIdx > 0) loadQuestion(currentQuestionIdx - 1); }
+    function prevQuestion() { if (currentQuestionIdx > 0) { playSoundEffect('click'); loadQuestion(currentQuestionIdx - 1); } }
 
     function confirmSubmitExam() {
       const count = Object.keys(userAnswers).length;
@@ -2827,9 +3017,15 @@
       }
 
       const certBox = document.getElementById('certificateClaimBox');
-      if (isPass) certBox.classList.remove('hidden');
-      else certBox.classList.add('hidden');
+      if (isPass) {
+        certBox.classList.remove('hidden');
+        playSoundEffect('success');
+      } else {
+        certBox.classList.add('hidden');
+        playSoundEffect('finish');
+      }
 
+      renderTopicMasteryChart();
       document.getElementById('discussionSection').classList.add('hidden');
       renderDiscussionList();
 
@@ -2853,7 +3049,66 @@
       };
 
       saveSubmission(latestSubmissionData);
+      loadLeaderboardData(true);
       showScreen('viewResult');
+    }
+
+    function renderTopicMasteryChart() {
+      const container = document.getElementById('topicMasteryChart');
+      if (!container) return;
+      const topicMap = {};
+      Object.values(lastExamDetailAnswers).forEach(item => {
+        const t = item.topic || 'Materi Umum';
+        if (!topicMap[t]) topicMap[t] = { correct: 0, total: 0 };
+        topicMap[t].total += 1;
+        if (item.isCorrect) topicMap[t].correct += 1;
+      });
+
+      const entries = Object.entries(topicMap);
+      if (entries.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400">Data penguasaan materi tidak tersedia.</p>`;
+        return;
+      }
+
+      container.innerHTML = entries.map(([topicName, stat]) => {
+        const pct = Math.round((stat.correct / stat.total) * 100);
+        let barColor = 'bg-amber-500';
+        let badgeColor = 'text-amber-800 bg-amber-100';
+        if (pct >= 80) { barColor = 'bg-emerald-500'; badgeColor = 'text-emerald-800 bg-emerald-100'; }
+        else if (pct < 50) { barColor = 'bg-rose-500'; badgeColor = 'text-rose-800 bg-rose-100'; }
+
+        return `
+          <div class="bg-white p-2.5 rounded-xl border border-slate-100 space-y-1">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-slate-800 truncate" title="${topicName}">${topicName}</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-black shrink-0 ${badgeColor}">${stat.correct}/${stat.total} (${pct}%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div class="${barColor} h-2 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function shareResultToWhatsApp() {
+      if (!latestSubmissionData) return;
+      const d = latestSubmissionData;
+      const statusIcon = d.status === 'Lulus' ? '✅ LULUS' : '📚 PERLU LATIHAN LAGI';
+      const text =
+        `*HASIL SIMULASI TRYOUT TKA SD/MI 2026*\n` +
+        `-----------------------------------\n` +
+        `👤 *Nama:* ${d.name}\n` +
+        `🏫 *Sekolah:* ${d.school}\n` +
+        `📘 *Mapel:* ${d.subject} (${d.package})\n` +
+        `🎯 *Skor Benar:* ${d.rawScore} dari ${d.maxRawScore} soal\n` +
+        `🏆 *Nilai Akhir:* *${d.finalScore}*\n` +
+        `📌 *Status:* ${statusIcon}\n` +
+        `⏱️ *Waktu:* ${d.durationMinutes} menit\n` +
+        `-----------------------------------\n` +
+        `_Dikerjakan melalui Portal Tryout TKA Kab. Demak_`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank');
     }
 
     function renderDiscussionList() {
@@ -2931,7 +3186,11 @@
     window.addEventListener('DOMContentLoaded', () => {
       const savedTheme = safeStorageGet('tka_portal_wallpaper_theme') || 'petualangan';
       setPortalWallpaper(savedTheme);
+      const savedSound = safeStorageGet('tka_portal_sound_on');
+      if (savedSound === '0') togglePortalSound();
       populateSchoolDropdown();
+      onLeaderboardSubjectChange();
+      loadLeaderboardData(false);
       checkActiveExamSession();
       fetchCloudSettingsForStudent();
     });
