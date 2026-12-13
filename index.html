@@ -62,14 +62,33 @@
     /* DESAIN PAPAN KAYU JUDUL & GERBANG PETUALANGAN */
     .adventure-banner-wood {
       background:
-        repeating-linear-gradient(0deg, rgba(55, 20, 4, 0.16) 0px, rgba(55, 20, 4, 0.16) 2px, transparent 2px, transparent 11px),
-        linear-gradient(180deg, #e08d3c 0%, #a85a1f 52%, #6e310a 100%);
-      border: 4px solid #3f1b05;
+        repeating-linear-gradient(0deg, rgba(55, 20, 4, 0.18) 0px, rgba(55, 20, 4, 0.18) 2px, transparent 2px, transparent 10px),
+        linear-gradient(180deg, #eba04c 0%, #b86220 48%, #733108 100%);
+      border: 4px solid #3c1803;
       box-shadow:
-        inset 0 3px 2px rgba(255, 236, 179, 0.55),
-        0 7px 0 #381603,
-        0 16px 28px rgba(0, 0, 0, 0.35);
+        inset 0 3px 2px rgba(255, 244, 196, 0.65),
+        inset 0 -3px 4px rgba(45, 16, 2, 0.55),
+        0 7px 0 #361502,
+        0 18px 32px rgba(0, 0, 0, 0.38);
       position: relative;
+    }
+
+    .adventure-ribbon-mat {
+      background: linear-gradient(180deg, #16a34a 0%, #15803d 55%, #14532d 100%);
+      border: 2.5px solid #052e16;
+      box-shadow:
+        inset 0 2px 1px rgba(187, 247, 208, 0.75),
+        0 5px 12px rgba(0, 0, 0, 0.4);
+      clip-path: polygon(6% 0%, 94% 0%, 100% 50%, 94% 100%, 6% 100%, 0% 50%);
+    }
+
+    .adventure-ribbon-indo {
+      background: linear-gradient(180deg, #9333ea 0%, #7e22ce 55%, #4c1d95 100%);
+      border: 2.5px solid #2e1065;
+      box-shadow:
+        inset 0 2px 1px rgba(233, 213, 255, 0.75),
+        0 5px 12px rgba(0, 0, 0, 0.4);
+      clip-path: polygon(6% 0%, 94% 0%, 100% 50%, 94% 100%, 6% 100%, 0% 50%);
     }
 
     .adventure-gate-card {
@@ -77,13 +96,13 @@
       background: transparent;
       border: none;
       box-shadow: none;
-      filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.38));
-      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.24s ease;
+      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.42));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
       cursor: pointer;
     }
     .adventure-gate-card:hover {
-      transform: translateY(-6px) scale(1.03);
-      filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.48));
+      transform: translateY(-7px) scale(1.035);
+      filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.52));
     }
     .adventure-gate-card:active {
       transform: translateY(2px) scale(0.99);
@@ -92,28 +111,29 @@
     /* PAPAN KAYU PAKET SOAL */
     .wood-plank-open {
       background:
-        repeating-linear-gradient(0deg, rgba(62, 24, 5, 0.15) 0px, rgba(62, 24, 5, 0.15) 2px, transparent 2px, transparent 12px),
-        linear-gradient(180deg, #e59342 0%, #b56424 50%, #7c3b0e 100%);
-      border: 3.5px solid #451c04;
+        repeating-linear-gradient(0deg, rgba(62, 24, 5, 0.16) 0px, rgba(62, 24, 5, 0.16) 2px, transparent 2px, transparent 11px),
+        linear-gradient(180deg, #eea14e 0%, #bc6623 50%, #783509 100%);
+      border: 3.5px solid #421903;
       box-shadow:
-        inset 0 2px 2px rgba(255, 240, 190, 0.5),
-        0 6px 0 #3b1703,
-        0 14px 22px rgba(0, 0, 0, 0.32);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        inset 0 2.5px 2px rgba(255, 244, 198, 0.6),
+        inset 0 -3px 4px rgba(42, 14, 1, 0.5),
+        0 6px 0 #381502,
+        0 15px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .wood-plank-open:hover {
-      transform: translateY(-5px) scale(1.02);
+      transform: translateY(-5px) scale(1.025);
     }
 
     .wood-plank-locked {
       background:
-        repeating-linear-gradient(0deg, rgba(30, 18, 10, 0.28) 0px, rgba(30, 18, 10, 0.28) 2px, transparent 2px, transparent 12px),
-        linear-gradient(180deg, #8b684d 0%, #614531 52%, #3f2b1d 100%);
-      border: 3.5px solid #291a10;
+        repeating-linear-gradient(0deg, rgba(28, 16, 8, 0.3) 0px, rgba(28, 16, 8, 0.3) 2px, transparent 2px, transparent 11px),
+        linear-gradient(180deg, #967256 0%, #664933 52%, #3f2b1c 100%);
+      border: 3.5px solid #26170d;
       box-shadow:
-        inset 0 2px 1px rgba(255, 255, 255, 0.15),
-        0 6px 0 #21140b,
-        0 14px 22px rgba(0, 0, 0, 0.35);
+        inset 0 2px 1px rgba(255, 255, 255, 0.18),
+        0 6px 0 #1f1209,
+        0 15px 24px rgba(0, 0, 0, 0.38);
       transition: transform 0.2s ease;
     }
     .wood-plank-locked:hover {
@@ -154,7 +174,6 @@
         </div>
       </div>
       <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-2">
-        <!-- PEMILIH WALLPAPER / TEMA (8 PILIHAN PEMANDANGAN .JPEG) -->
         <div class="flex items-center justify-between sm:justify-start flex-1 sm:flex-initial gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200 overflow-x-auto" title="Pilih gaya wallpaper latar">
           <span class="text-[10px] font-extrabold text-slate-500 px-1.5 hidden lg:inline">🎨 Latar:</span>
           <button type="button" onclick="setPortalWallpaper('petualangan')" data-wp="petualangan" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-black bg-teal-600 text-white shadow-xs transition cursor-pointer shrink-0" title="1. Taman Impian Unicorn (wallpaper1.jpeg)">🦄</button>
@@ -177,164 +196,183 @@
   </header>
 
   <!-- CONTAINER UTAMA -->
-  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 lg:p-8 flex flex-col justify-center">
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
     
-    <!-- SCREEN 0: PILIH MATA PELAJARAN (GERBANG PETUALANGAN) -->
-    <div id="viewSubjects" class="max-w-4xl mx-auto w-full text-center py-2 sm:py-4">
-      <!-- LOGO & BADGE TAHUN AJARAN -->
-      <div class="flex flex-col items-center mb-3 sm:mb-4">
-        <img src="logo_demak.png" alt="Logo Kabupaten Demak" onerror="this.style.display='none'" class="w-12 h-14 sm:w-16 sm:h-20 object-contain drop-shadow-md mb-1.5">
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-black bg-white/90 text-teal-900 border border-teal-200 shadow-sm backdrop-blur-xs">
-          🎓 TKA SD/MI KABUPATEN DEMAK • Tahun Ajaran 2026/2027
-        </span>
-      </div>
-
-      <!-- PAPAN KAYU GANTUNG BERTALI: PILIH MATA PELAJARAN -->
-      <div class="max-w-md mx-auto mb-5 sm:mb-7 relative pt-4">
-        <!-- Tali Tambang Kiri & Kanan -->
-        <div class="absolute top-0 left-10 sm:left-14 w-2 h-6 rounded-full bg-gradient-to-b from-amber-700 via-amber-500 to-amber-800 border border-amber-950 shadow-sm"></div>
-        <div class="absolute top-0 right-10 sm:right-14 w-2 h-6 rounded-full bg-gradient-to-b from-amber-700 via-amber-500 to-amber-800 border border-amber-950 shadow-sm"></div>
-
-        <div class="adventure-banner-wood rounded-2xl px-6 py-3 sm:py-3.5 mx-2">
-          <!-- Paku Logam Kiri & Kanan -->
-          <span class="absolute left-3 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-700 shadow-inner"></span>
-          <span class="absolute right-3 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-700 shadow-inner"></span>
-          <h2 class="text-xl sm:text-3xl font-black tracking-wide uppercase text-amber-200" style="text-shadow: 0 2px 0 #3b1602, 0 4px 8px rgba(0,0,0,0.45);">
+    <!-- SCREEN 0: PILIH MATA PELAJARAN -->
+    <div id="viewSubjects" class="max-w-4xl mx-auto w-full text-center py-4 sm:py-6">
+      <div class="flex flex-col items-center mb-5 sm:mb-7">
+        <div class="w-44 sm:w-56 flex justify-between px-6">
+          <span class="w-2 h-3 bg-gradient-to-b from-amber-200 via-amber-500 to-amber-900 border border-amber-950 rounded-xs"></span>
+          <span class="w-2 h-3 bg-gradient-to-b from-amber-200 via-amber-500 to-amber-900 border border-amber-950 rounded-xs"></span>
+        </div>
+        <div class="adventure-banner-wood px-6 sm:px-10 py-3 sm:py-4 rounded-2xl max-w-xl w-full">
+          <span class="hidden sm:block absolute top-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-amber-200/80 border border-amber-950"></span>
+          <span class="hidden sm:block absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-amber-200/80 border border-amber-950"></span>
+          <span class="hidden sm:block absolute bottom-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-amber-200/80 border border-amber-950"></span>
+          <span class="hidden sm:block absolute bottom-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-amber-200/80 border border-amber-950"></span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10px] sm:text-[11px] font-black bg-amber-100 text-amber-950 mb-1.5 border border-amber-300 shadow-xs">
+            🎓 TKA SD/MI KABUPATEN DEMAK • Tahun Ajaran 2026/2027
+          </span>
+          <h2 class="text-xl sm:text-3xl font-black text-amber-100 tracking-wide uppercase" style="text-shadow: 0 2px 0 #3f1b05, 0 4px 10px rgba(0,0,0,0.45);">
             PILIH MATA PELAJARAN
           </h2>
         </div>
-        <p class="mt-3 inline-block px-3.5 py-1 rounded-full bg-white/85 backdrop-blur-xs text-[11px] sm:text-xs font-extrabold text-slate-800 shadow-xs border border-white">
+        <p class="mt-3 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-xs text-slate-800 text-xs sm:text-sm font-bold shadow-xs border border-white">
           Ketuk gerbang petualangan di bawah untuk memilih paket soal!
         </p>
       </div>
       
-      <!-- 2 GERBANG PETUALANGAN SEJAJAR (TANPA KOTAK LUAR) -->
-      <div class="grid grid-cols-2 gap-3 sm:gap-8 max-w-2xl mx-auto mb-7 px-1">
-        <!-- GERBANG 1: MATEMATIKA -->
-        <div onclick="selectSubject('matematika')" class="adventure-gate-card flex flex-col items-center">
-          <svg viewBox="0 0 260 250" class="w-full max-w-[235px] h-auto select-none">
-            <defs>
-              <linearGradient id="matRibbon" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#10b981"/>
-                <stop offset="100%" stop-color="#047857"/>
-              </linearGradient>
-              <linearGradient id="stoneArch" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#94a3b8"/>
-                <stop offset="50%" stop-color="#64748b"/>
-                <stop offset="100%" stop-color="#475569"/>
-              </linearGradient>
-              <linearGradient id="matDoor" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#059669"/>
-                <stop offset="100%" stop-color="#064e3b"/>
-              </linearGradient>
-              <linearGradient id="matBoard" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0d9488"/>
-                <stop offset="100%" stop-color="#115e59"/>
-              </linearGradient>
-            </defs>
+      <div class="grid grid-cols-2 gap-3 sm:gap-7 max-w-3xl mx-auto mb-8">
+        <!-- GERBANG 1: MATEMATIKA (GERBANG BATU KOMPAS, KRISTAL & PENGGARIS 3D) -->
+        <div onclick="selectSubject('matematika')" class="adventure-gate-card flex flex-col items-center group">
+          <div class="z-20 -mb-3.5 px-4 sm:px-6 py-1.5 adventure-ribbon-mat text-white text-[10px] sm:text-xs font-black tracking-wide">
+            ✓ Kombinasi Angka & Logika
+          </div>
+          <div class="w-full relative flex flex-col items-center">
+            <svg viewBox="0 0 320 260" class="w-full h-auto overflow-visible" aria-hidden="true">
+              <defs>
+                <linearGradient id="stoneArchMat" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a8a29e"/>
+                  <stop offset="50%" stop-color="#78716c"/>
+                  <stop offset="100%" stop-color="#44403c"/>
+                </linearGradient>
+                <linearGradient id="emeraldDoorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981"/>
+                  <stop offset="55%" stop-color="#047857"/>
+                  <stop offset="100%" stop-color="#022c22"/>
+                </linearGradient>
+                <linearGradient id="crystalCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#67e8f9"/>
+                  <stop offset="55%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#1e3a8a"/>
+                </linearGradient>
+                <linearGradient id="crystalPurpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e879f9"/>
+                  <stop offset="60%" stop-color="#9333ea"/>
+                  <stop offset="100%" stop-color="#4c1d95"/>
+                </linearGradient>
+                <linearGradient id="rulerGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fef08a"/>
+              <!-- Lengkungan Batu Gerbang Berblok -->
+              <path d="M 46,220 L 46,118 A 114,104 0 0,1 274,118 L 274,220 Z" fill="url(#stoneArchMat)" stroke="#292524" stroke-width="5"/>
+              <path d="M 160,14 L 160,64 M 92,34 L 116,74 M 228,34 L 204,74 M 56,88 L 96,104 M 264,88 L 224,104 M 46,154 L 84,154 M 274,154 L 236,154" stroke="#292524" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+              <path d="M 64,220 L 64,122 A 96,86 0 0,1 256,122 L 256,220 Z" fill="#1c1917" stroke="#eab308" stroke-width="3.5"/>
 
-            <!-- Lengkungan Gerbang Batu -->
-            <path d="M 42 185 L 42 108 A 88 88 0 0 1 218 108 L 218 185 Z" fill="url(#stoneArch)" stroke="#1e293b" stroke-width="5"/>
-            <path d="M 56 185 L 56 110 A 74 74 0 0 1 204 110 L 204 185 Z" fill="#334155" stroke="#0f172a" stroke-width="4"/>
+              <!-- Daun Pintu Ganda Hijau Berukir Emas & Engsel -->
+              <path d="M 84,220 L 84,126 A 76,68 0 0,1 160,58 L 160,220 Z" fill="url(#emeraldDoorGrad)" stroke="#fbbf24" stroke-width="2.5"/>
+              <path d="M 160,58 A 76,68 0 0,1 236,126 L 236,220 L 160,220 Z" fill="url(#emeraldDoorGrad)" stroke="#fbbf24" stroke-width="2.5"/>
+              <rect x="98" y="128" width="46" height="68" rx="8" fill="none" stroke="#facc15" stroke-width="2.4" opacity="0.9"/>
+              <rect x="176" y="128" width="46" height="68" rx="8" fill="none" stroke="#facc15" stroke-width="2.4" opacity="0.9"/>
+              <rect x="81" y="106" width="12" height="7" rx="2" fill="#facc15" stroke="#713f12" stroke-width="1.5"/>
+              <rect x="81" y="182" width="12" height="7" rx="2" fill="#facc15" stroke="#713f12" stroke-width="1.5"/>
+              <rect x="227" y="106" width="12" height="7" rx="2" fill="#facc15" stroke="#713f12" stroke-width="1.5"/>
+              <rect x="227" y="182" width="12" height="7" rx="2" fill="#facc15" stroke="#713f12" stroke-width="1.5"/>
+              <circle cx="147" cy="162" r="5.5" fill="#fde047" stroke="#78350f" stroke-width="1.8"/>
+              <circle cx="173" cy="162" r="5.5" fill="#fde047" stroke="#78350f" stroke-width="1.8"/>
 
-            <!-- Pita Lengkung Atas -->
-            <path d="M 28 34 Q 130 12 232 34 L 222 56 Q 130 36 38 56 Z" fill="url(#matRibbon)" stroke="#064e3b" stroke-width="3.5"/>
-            <text x="130" y="40" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">Kombinasi Angka &amp; Logika</text>
+              <!-- Kristal Ungu & Biru Kiri -->
+              <polygon points="42,185 58,108 76,124 66,192" fill="url(#crystalPurpleGrad)" stroke="#3b0764" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="24,195 36,134 52,146 44,198" fill="url(#crystalCyanGrad)" stroke="#082f49" stroke-width="2.5" stroke-linejoin="round"/>
 
-            <!-- Daun Pintu Ganda Hijau Zamrud -->
-            <path d="M 68 182 L 68 112 A 62 62 0 0 1 192 112 L 192 182 Z" fill="url(#matDoor)" stroke="#fbbf24" stroke-width="4"/>
-            <line x1="130" y1="50" x2="130" y2="182" stroke="#fbbf24" stroke-width="4"/>
-            <rect x="82" y="108" width="36" height="52" rx="6" fill="none" stroke="#fde68a" stroke-width="2.5"/>
-            <rect x="142" y="108" width="36" height="52" rx="6" fill="none" stroke="#fde68a" stroke-width="2.5"/>
+              <!-- Kompas Emas Kiri Bawah -->
+              <circle cx="84" cy="194" r="28" fill="#d97706" stroke="#451a03" stroke-width="4"/>
+              <circle cx="84" cy="194" r="21" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+              <polygon points="84,176 89,194 84,191 79,194" fill="#ef4444"/>
+              <polygon points="84,212 79,194 84,197 89,194" fill="#1e293b"/>
+              <circle cx="84" cy="194" r="3.5" fill="#f59e0b"/>
 
-            <!-- Kristal Ungu & Biru -->
-            <polygon points="34,152 46,112 60,152 46,166" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
-            <polygon points="48,156 64,104 78,156 64,170" fill="#c084fc" stroke="#6b21a8" stroke-width="2.5"/>
+              <!-- Penggaris Miring Kanan -->
+              <g transform="translate(212, 118) rotate(26)">
+                <rect x="0" y="0" width="24" height="96" rx="4" fill="url(#rulerGoldGrad)" stroke="#451a03" stroke-width="3"/>
+                <line x1="0" y1="16" x2="10" y2="16" stroke="#451a03" stroke-width="2"/>
+                <line x1="0" y1="32" x2="7" y2="32" stroke="#451a03" stroke-width="2"/>
+                <line x1="0" y1="48" x2="10" y2="48" stroke="#451a03" stroke-width="2"/>
+                <line x1="0" y1="64" x2="7" y2="64" stroke="#451a03" stroke-width="2"/>
+                <line x1="0" y1="80" x2="10" y2="80" stroke="#451a03" stroke-width="2"/>
+              </g>
 
-            <!-- Kompas Emas -->
-            <circle cx="58" cy="166" r="24" fill="#fbbf24" stroke="#78350f" stroke-width="3.5"/>
-            <circle cx="58" cy="166" r="18" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
-            <polygon points="58,151 62,166 58,181 54,166" fill="#ef4444"/>
-            <circle cx="58" cy="166" r="3" fill="#1e293b"/>
-
-            <!-- Penggaris Kuning & Angka 33 -->
-            <g transform="rotate(28 175 140)">
-              <rect x="164" y="96" width="22" height="82" rx="4" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
-              <line x1="164" y1="112" x2="173" y2="112" stroke="#854d0e" stroke-width="2.5"/>
-              <line x1="164" y1="126" x2="176" y2="126" stroke="#854d0e" stroke-width="2.5"/>
-              <line x1="164" y1="140" x2="173" y2="140" stroke="#854d0e" stroke-width="2.5"/>
-              <line x1="164" y1="154" x2="176" y2="154" stroke="#854d0e" stroke-width="2.5"/>
-            </g>
-            <text x="182" y="176" fill="#22c55e" stroke="#14532d" stroke-width="2" font-size="30" font-weight="900">3</text>
-            <text x="202" y="176" fill="#a855f7" stroke="#3b0764" stroke-width="2" font-size="30" font-weight="900">3</text>
-
-            <!-- Papan Nama Bawah -->
-            <rect x="18" y="180" width="224" height="58" rx="14" fill="url(#matBoard)" stroke="#fbbf24" stroke-width="4"/>
-            <text x="130" y="211" text-anchor="middle" fill="#fef08a" font-size="21" font-weight="900" letter-spacing="0.5">MATEMATIKA</text>
-            <text x="130" y="228" text-anchor="middle" fill="#ccfbf1" font-size="10.5" font-weight="800">Ujicoba &amp; Paket 1–5 • Masuk ➔</text>
-          </svg>
+              <!-- Angka Hias 3 & 3 -->
+              <text x="206" y="216" font-size="44" font-weight="900" fill="#22c55e" stroke="#052e16" stroke-width="4" paint-order="stroke">3</text>
+              <text x="236" y="216" font-size="44" font-weight="900" fill="#a855f7" stroke="#2e1065" stroke-width="4" paint-order="stroke">3</text>
+            </svg>
+          </div>
+          <div class="w-full -mt-4 z-10 rounded-2xl py-2.5 sm:py-3.5 px-2 sm:px-4 bg-gradient-to-b from-emerald-500 via-emerald-700 to-emerald-950 border-4 border-emerald-950 shadow-xl relative">
+            <span class="hidden sm:block absolute top-2 left-2 w-2 h-2 rounded-full bg-amber-300 border border-amber-950"></span>
+            <span class="hidden sm:block absolute top-2 right-2 w-2 h-2 rounded-full bg-amber-300 border border-amber-950"></span>
+            <h3 class="text-white text-sm sm:text-xl font-black tracking-wide uppercase" style="text-shadow: 0 2px 0 #022c22;">MATEMATIKA</h3>
+            <span class="block text-[9px] sm:text-[11px] font-extrabold text-emerald-200 mt-0.5">Ujicoba & Paket 1 – 5 • Masuk Gerbang ➔</span>
+          </div>
         </div>
 
-        <!-- GERBANG 2: BAHASA INDONESIA -->
-        <div onclick="selectSubject('indonesia')" class="adventure-gate-card flex flex-col items-center">
-          <svg viewBox="0 0 260 250" class="w-full max-w-[235px] h-auto select-none">
-            <defs>
-              <linearGradient id="indRibbon" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#c026d3"/>
-                <stop offset="100%" stop-color="#7e22ce"/>
-              </linearGradient>
-              <linearGradient id="woodArch" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#b45309"/>
-                <stop offset="55%" stop-color="#78350f"/>
-                <stop offset="100%" stop-color="#451a03"/>
-              </linearGradient>
-              <linearGradient id="indBoard" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#9333ea"/>
-                <stop offset="100%" stop-color="#581c87"/>
-              </linearGradient>
-            </defs>
+        <!-- GERBANG 2: BAHASA INDONESIA (RAK BUKU, GULUNGAN NASKAH, BUKU & PENA BULU 3D) -->
+        <div onclick="selectSubject('indonesia')" class="adventure-gate-card flex flex-col items-center group">
+          <div class="z-20 -mb-3.5 px-4 sm:px-6 py-1.5 adventure-ribbon-indo text-white text-[10px] sm:text-xs font-black tracking-wide">
+            ✓ Petualangan Kata & Sastra
+          </div>
+          <div class="w-full relative flex flex-col items-center">
+            <svg viewBox="0 0 320 260" class="w-full h-auto overflow-visible" aria-hidden="true">
+              <defs>
+                <linearGradient id="woodArchIndo" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#d97706"/>
+                  <stop offset="55%" stop-color="#92400e"/>
+                  <stop offset="100%" stop-color="#451a03"/>
+                </linearGradient>
+                <linearGradient id="shelfBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#6d28d9"/>
+                  <stop offset="100%" stop-color="#311081"/>
+                </linearGradient>
+                <linearGradient id="scrollParchment" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#fde68a"/>
+                  <stop offset="50%" stop-color="#fef3c7"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
 
-            <!-- Lengkungan Gerbang Kayu Klasik -->
-            <path d="M 42 185 L 42 108 A 88 88 0 0 1 218 108 L 218 185 Z" fill="url(#woodArch)" stroke="#290f02" stroke-width="5"/>
-            <path d="M 56 185 L 56 110 A 74 74 0 0 1 204 110 L 204 185 Z" fill="#4c1d95" stroke="#fbbf24" stroke-width="3.5"/>
+              <!-- Mahkota 3 Bintang di Puncak Gerbang -->
+              <polygon points="160,18 166,30 179,32 169,41 172,54 160,47 148,54 151,41 141,32 154,30" fill="#facc15" stroke="#713f12" stroke-width="2.5"/>
+              <polygon points="124,32 128,40 137,41 130,47 132,56 124,51 116,56 118,47 111,41 120,40" fill="#fde047" stroke="#713f12" stroke-width="2"/>
+              <polygon points="196,32 200,40 209,41 202,47 204,56 196,51 188,56 190,47 183,41 192,40" fill="#fde047" stroke="#713f12" stroke-width="2"/>
 
-            <!-- Pita Lengkung Atas -->
-            <path d="M 28 34 Q 130 12 232 34 L 222 56 Q 130 36 38 56 Z" fill="url(#indRibbon)" stroke="#4a044e" stroke-width="3.5"/>
-            <text x="130" y="40" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">Petualangan Kata &amp; Sastra</text>
+              <!-- Lengkungan Kayu & Rak Buku dengan Cahaya Tengah -->
+              <path d="M 48,220 L 48,122 A 112,72 0 0,1 272,122 L 272,220 Z" fill="url(#woodArchIndo)" stroke="#2e1065" stroke-width="5"/>
+              <rect x="64" y="88" width="14" height="14" rx="3" fill="#facc15" stroke="#713f12" stroke-width="1.8"/>
+              <rect x="242" y="88" width="14" height="14" rx="3" fill="#facc15" stroke="#713f12" stroke-width="1.8"/>
+              <path d="M 68,220 L 68,126 A 92,56 0 0,1 252,126 L 252,220 Z" fill="url(#shelfBgGrad)" stroke="#fbbf24" stroke-width="2.5"/>
+              <rect x="148" y="86" width="24" height="134" fill="#f5d0fe" opacity="0.35"/>
 
-            <!-- Bintang & Rak Buku Bercahaya -->
-            <polygon points="130,58 135,69 147,70 138,78 141,90 130,83 119,90 122,78 113,70 125,69" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
-            <line x1="68" y1="122" x2="192" y2="122" stroke="#92400e" stroke-width="5"/>
-            <line x1="68" y1="154" x2="192" y2="154" stroke="#92400e" stroke-width="5"/>
-            <!-- Deretan Buku -->
-            <rect x="78" y="96" width="11" height="24" rx="2" fill="#f87171"/>
-            <rect x="91" y="99" width="10" height="21" rx="2" fill="#38bdf8"/>
-            <rect x="103" y="94" width="12" height="26" rx="2" fill="#facc15"/>
-            <rect x="148" y="96" width="11" height="24" rx="2" fill="#34d399"/>
-            <rect x="161" y="98" width="12" height="22" rx="2" fill="#fb923c"/>
-            <rect x="82" y="130" width="12" height="22" rx="2" fill="#c084fc"/>
-            <rect x="96" y="132" width="10" height="20" rx="2" fill="#fde047"/>
-            <rect x="152" y="129" width="11" height="23" rx="2" fill="#60a5fa"/>
-            <rect x="165" y="131" width="11" height="21" rx="2" fill="#f472b6"/>
+              <!-- Baris Rak Buku -->
+              <rect x="86" y="122" width="148" height="6" rx="2" fill="#b45309"/>
+              <rect x="86" y="154" width="148" height="6" rx="2" fill="#b45309"/>
+              <rect x="96" y="96" width="14" height="26" rx="2" fill="#f43f5e"/>
+              <rect x="114" y="98" width="14" height="24" rx="2" fill="#38bdf8"/>
+              <rect x="132" y="95" width="14" height="27" rx="2" fill="#facc15"/>
+              <rect x="174" y="96" width="14" height="26" rx="2" fill="#34d399"/>
+              <rect x="192" y="99" width="14" height="23" rx="2" fill="#fb923c"/>
+              <rect x="98" y="128" width="14" height="26" rx="2" fill="#c084fc"/>
+              <rect x="116" y="130" width="14" height="24" rx="2" fill="#fde047"/>
+              <rect x="190" y="128" width="14" height="26" rx="2" fill="#60a5fa"/>
+              <rect x="208" y="130" width="14" height="24" rx="2" fill="#fb7185"/>
 
-            <!-- Gulungan Naskah Kiri -->
-            <rect x="34" y="130" width="42" height="48" rx="6" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
-            <ellipse cx="55" cy="130" rx="21" ry="6" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
-            <line x1="43" y1="145" x2="67" y2="145" stroke="#b45309" stroke-width="2.5"/>
-            <line x1="43" y1="154" x2="65" y2="154" stroke="#b45309" stroke-width="2.5"/>
-            <line x1="43" y1="163" x2="60" y2="163" stroke="#b45309" stroke-width="2.5"/>
+              <!-- Gulungan Naskah Kiri -->
+              <path d="M 46,144 L 114,158 L 106,206 L 38,192 Z" fill="url(#scrollParchment)" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="56" y1="162" x2="96" y2="170" stroke="#92400e" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="53" y1="174" x2="93" y2="182" stroke="#92400e" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="50" y1="186" x2="84" y2="193" stroke="#92400e" stroke-width="2.2" stroke-linecap="round"/>
 
-            <!-- Buku Terbuka & Pena Bulu -->
-            <path d="M 140 162 Q 162 152 182 162 Q 202 152 224 162 L 224 182 Q 202 172 182 182 Q 162 172 140 182 Z" fill="#fffbeb" stroke="#78350f" stroke-width="3"/>
-            <line x1="182" y1="162" x2="182" y2="182" stroke="#78350f" stroke-width="2.5"/>
-            <path d="M 184 160 Q 198 124 224 114 Q 214 144 184 160 Z" fill="#ec4899" stroke="#831843" stroke-width="2.5"/>
-
-            <!-- Papan Nama Bawah -->
-            <rect x="18" y="180" width="224" height="58" rx="14" fill="url(#indBoard)" stroke="#fbbf24" stroke-width="4"/>
-            <text x="130" y="203" text-anchor="middle" fill="#fef08a" font-size="16" font-weight="900" letter-spacing="0.4">BAHASA</text>
-            <text x="130" y="219" text-anchor="middle" fill="#fef08a" font-size="16" font-weight="900" letter-spacing="0.4">INDONESIA</text>
-            <text x="130" y="232" text-anchor="middle" fill="#f3e8ff" font-size="10" font-weight="800">Try Out 1–5 • Masuk ➔</text>
-          </svg>
+              <!-- Buku Terbuka & Pena Bulu Merah Kanan -->
+              <path d="M 148,186 Q 182,178 214,186 L 214,216 Q 182,208 148,216 Z" fill="#fef9c3" stroke="#78350f" stroke-width="2.8"/>
+              <path d="M 214,186 Q 246,178 278,186 L 278,216 Q 246,208 214,216 Z" fill="#ffffff" stroke="#78350f" stroke-width="2.8"/>
+              <line x1="214" y1="186" x2="214" y2="216" stroke="#78350f" stroke-width="2.5"/>
+              <path d="M 222,196 C 242,158 268,136 292,126 C 282,152 262,178 228,198 Z" fill="#e11d48" stroke="#4c0519" stroke-width="2.5" stroke-linejoin="round"/>
+              <line x1="220" y1="199" x2="278" y2="142" stroke="#ffe4e6" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="w-full -mt-4 z-10 rounded-2xl py-2.5 sm:py-3.5 px-2 sm:px-4 bg-gradient-to-b from-purple-500 via-purple-700 to-indigo-950 border-4 border-purple-950 shadow-xl relative">
+            <span class="hidden sm:block absolute top-2 left-2 w-2 h-2 rounded-full bg-amber-300 border border-amber-950"></span>
+            <span class="hidden sm:block absolute top-2 right-2 w-2 h-2 rounded-full bg-amber-300 border border-amber-950"></span>
+            <h3 class="text-white text-sm sm:text-xl font-black tracking-wide leading-tight uppercase" style="text-shadow: 0 2px 0 #2e1065;">BAHASA INDONESIA</h3>
+            <span class="block text-[9px] sm:text-[11px] font-extrabold text-purple-200 mt-0.5">Try Out 1 – 5 • Masuk Gerbang ➔</span>
+          </div>
         </div>
       </div>
 
@@ -364,30 +402,25 @@
         </div>
       </div>
 
-      <div class="pt-3 text-xs font-bold text-slate-700 bg-white/75 backdrop-blur-xs rounded-full py-1.5 px-4 inline-block text-center no-print">
+      <div class="pt-4 text-xs font-bold text-slate-500 text-center no-print">
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
 
-    <!-- SCREEN 0.5: PILIH PAKET SOAL (PAPAN KAYU PETUALANGAN) -->
+    <!-- SCREEN 0.5: PILIH PAKET SOAL (TEMA PAPAN KAYU PETUALANGAN) -->
     <div id="viewPackages" class="hidden max-w-4xl mx-auto w-full text-center py-4 sm:py-6">
-      <button onclick="showScreen('viewSubjects')" class="inline-flex items-center px-4 py-2 rounded-full bg-white/90 hover:bg-white text-xs font-black text-teal-800 shadow-sm border border-teal-100 mb-5 cursor-pointer transition">
-        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
-        Kembali ke Pilihan Mapel
+      <button onclick="showScreen('viewSubjects')" class="inline-flex items-center px-3.5 py-1.5 rounded-xl bg-white/90 text-xs font-extrabold text-teal-800 hover:bg-white mb-5 cursor-pointer shadow-xs border border-teal-100">
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Kembali ke Gerbang Mapel
       </button>
-
-      <div class="max-w-md mx-auto mb-6">
-        <div class="adventure-banner-wood rounded-2xl px-6 py-3 mx-2">
-          <h2 class="text-xl sm:text-2xl font-black tracking-wide uppercase text-amber-200" id="packageSelectionTitle" style="text-shadow: 0 2px 0 #3b1602;">PILIH PAKET SOAL</h2>
-        </div>
-        <p class="mt-3 inline-block px-4 py-1.5 rounded-full bg-white/90 text-slate-700 text-xs font-bold shadow-xs">
-          Papan <span class="text-amber-700 font-black">Kayu Terbuka</span> siap dikerjakan • Papan <span class="text-stone-700 font-black">Berantai Gembok</span> dikunci admin.
-        </p>
+      <div class="adventure-banner-wood px-6 py-3 rounded-2xl max-w-lg mx-auto mb-3">
+        <h2 class="text-xl sm:text-2xl font-black text-amber-100 tracking-wide uppercase" style="text-shadow: 0 2px 0 #3f1b05;" id="packageSelectionTitle">Pilih Paket Soal</h2>
       </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto mb-8 px-1" id="packageGridContainer"></div>
-
-      <div class="pt-3 text-xs font-bold text-slate-700 bg-white/75 backdrop-blur-xs rounded-full py-1.5 px-4 inline-block text-center no-print">
+      <p class="text-slate-800 bg-white/85 backdrop-blur-xs inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm max-w-lg mx-auto mt-1 mb-7 font-bold shadow-xs">
+        Papan kayu <span class="text-amber-900 font-black">Terang</span> berarti terbuka, papan kayu <span class="text-rose-700 font-black">Terkunci</span> sedang dikunci Admin.
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5 max-w-3xl mx-auto mb-8" id="packageGridContainer"></div>
+      <div class="pt-4 text-xs font-bold text-slate-500 text-center no-print">
         Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
       </div>
     </div>
@@ -408,9 +441,19 @@
           <input type="text" id="regName" placeholder="Tulis nama lengkap siswa..." class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-teal-500 outline-none text-xs sm:text-sm font-medium bg-slate-50/50 uppercase">
         </div>
         <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Pilih Kecamatan</label>
+          <select id="regDistrict" onchange="onRegistrationDistrictChange()" class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-teal-500 outline-none text-xs sm:text-sm font-semibold bg-white cursor-pointer">
+            <option value="" disabled selected>-- Pilih Kecamatan --</option>
+            <option value="MRANGGEN">Kecamatan Mranggen</option>
+            <option value="SAYUNG">Kecamatan Sayung</option>
+            <option value="DEMPET">Kecamatan Dempet</option>
+            <option value="GAJAH">Kecamatan Gajah</option>
+          </select>
+        </div>
+        <div>
           <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Pilih Asal Sekolah (SD/MI)</label>
           <select id="regSchool" class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:ring-2 focus:ring-teal-500 outline-none text-xs sm:text-sm font-semibold bg-white cursor-pointer custom-scrollbar">
-            <option value="" disabled selected>-- Pilih SD Asal Peserta --</option>
+            <option value="" disabled selected>-- Pilih Kecamatan Terlebih Dahulu --</option>
           </select>
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -2365,14 +2408,40 @@
 
     function populateSchoolDropdown() {
       const regSelect = document.getElementById('regSchool');
-      if (regSelect && regSelect.children.length <= 1) {
-        LIST_SEKOLAH_MRANGGEN.forEach(sch => {
-          const o = document.createElement('option');
-          o.value = sch;
-          o.innerText = sch;
-          regSelect.appendChild(o);
-        });
+      const distSelect = document.getElementById('regDistrict');
+      const selectedDistrict = distSelect ? distSelect.value : '';
+      if (!regSelect) return;
+
+      regSelect.innerHTML = '';
+      if (!selectedDistrict) {
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.disabled = true;
+        placeholder.selected = true;
+        placeholder.innerText = '-- Pilih Kecamatan Terlebih Dahulu --';
+        regSelect.appendChild(placeholder);
+        return;
       }
+
+      const firstOpt = document.createElement('option');
+      firstOpt.value = '';
+      firstOpt.disabled = true;
+      firstOpt.selected = true;
+      firstOpt.innerText = '-- Pilih SD Asal Peserta --';
+      regSelect.appendChild(firstOpt);
+
+      const filteredSchools = LIST_SEKOLAH_MRANGGEN.filter(sch => getDistrictFromSchool(sch) === selectedDistrict);
+      filteredSchools.forEach(sch => {
+        const o = document.createElement('option');
+        o.value = sch;
+        o.innerText = sch;
+        regSelect.appendChild(o);
+      });
+    }
+
+    function onRegistrationDistrictChange() {
+      populateSchoolDropdown();
+      playSoundEffect('click');
     }
 
     function showScreen(screenId) {
@@ -2446,27 +2515,50 @@
         if (isBuka) {
           wrapper.innerHTML = `
             <div class="w-full wood-plank-open rounded-2xl p-4 sm:p-5 relative text-center">
-              <span class="absolute top-2.5 left-2.5 w-2 h-2 rounded-full bg-amber-200/80 border border-amber-950"></span>
-              <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-amber-200/80 border border-amber-950"></span>
+              <span class="absolute top-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-amber-200 border border-amber-950 shadow-xs"></span>
+              <span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-amber-200 border border-amber-950 shadow-xs"></span>
+              <span class="absolute bottom-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-amber-200 border border-amber-950 shadow-xs"></span>
+              <span class="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-amber-200 border border-amber-950 shadow-xs"></span>
               ${starsHtml}
-              <h3 class="text-base sm:text-lg font-black uppercase text-white tracking-wide" style="text-shadow: 0 2px 0 #3f1b05;">${pkg}</h3>
-              <span class="mt-2 inline-block px-3 py-1 rounded-full bg-emerald-600 text-white font-black text-[10px] sm:text-xs border border-emerald-300 shadow-xs">
-                ${bestScore !== null ? `SKOR TERBAIK: ${bestScore}` : '🟢 SIAP DIKERJAKAN'}
+              <div class="flex items-center justify-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-700 border-2 border-amber-200 text-amber-200 font-black text-xs flex items-center justify-center shadow-sm">★</span>
+                <h3 class="text-base sm:text-lg font-black uppercase text-white tracking-wide" style="text-shadow: 0 2px 0 #3f1b05;">${pkg}</h3>
+              </div>
+              <span class="mt-2 inline-block px-3 py-1 rounded-full bg-emerald-600 text-white font-black text-[10px] sm:text-xs border border-emerald-200 shadow-xs">
+                ${bestScore !== null ? `SKOR: ${bestScore}` : 'SIAP MAIN'}
               </span>
             </div>
-            <div class="w-4 h-4 bg-gradient-to-r from-amber-950 via-amber-800 to-amber-950 border-x-2 border-amber-950"></div>
+            <div class="w-4 h-3.5 bg-gradient-to-r from-amber-950 via-amber-800 to-amber-950 border-x-2 border-amber-950"></div>
+            <svg viewBox="0 0 140 24" class="w-28 sm:w-32 h-5 -mt-1.5 pointer-events-none" aria-hidden="true">
+              <ellipse cx="70" cy="7" rx="54" ry="8" fill="none" stroke="#3f1b05" stroke-width="5.5"/>
+              <ellipse cx="70" cy="7" rx="54" ry="8" fill="none" stroke="#facc15" stroke-width="2.2" stroke-dasharray="5 4"/>
+            </svg>
           `;
         } else {
           wrapper.innerHTML = `
             <div class="w-full wood-plank-locked rounded-2xl p-4 sm:p-5 relative text-center overflow-hidden">
-              <span class="absolute top-2.5 left-2.5 w-2 h-2 rounded-full bg-stone-400 border border-stone-900"></span>
-              <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-stone-400 border border-stone-900"></span>
+              <span class="absolute top-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-stone-400 border border-stone-900"></span>
+              <span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-stone-400 border border-stone-900"></span>
               <h3 class="text-base sm:text-lg font-black uppercase text-stone-200 tracking-wide" style="text-shadow: 0 2px 0 #1c110a;">${pkg}</h3>
-              <span class="mt-2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-700 text-white font-black text-[10px] sm:text-xs border border-rose-400 shadow-xs">
+              <!-- Rantai Silang & Gembok 3D -->
+              <svg viewBox="0 0 240 54" class="w-full h-10 my-1 pointer-events-none" aria-hidden="true">
+                <line x1="12" y1="8" x2="228" y2="44" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+                <line x1="12" y1="8" x2="228" y2="44" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+                <line x1="228" y1="8" x2="12" y2="44" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+                <line x1="228" y1="8" x2="12" y2="44" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+                <rect x="104" y="18" width="32" height="24" rx="5" fill="#f59e0b" stroke="#451a03" stroke-width="3"/>
+                <path d="M 111,18 L 111,11 A 9,9 0 0,1 129,11 L 129,18" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="120" cy="30" r="3.5" fill="#451a03"/>
+              </svg>
+              <span class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-rose-700 text-white font-black text-[10px] sm:text-xs border border-rose-300 shadow-xs">
                 🔒 TERKUNCI
               </span>
             </div>
-            <div class="w-4 h-4 bg-gradient-to-r from-stone-950 via-stone-800 to-stone-950 border-x-2 border-stone-950"></div>
+            <div class="w-4 h-3.5 bg-gradient-to-r from-stone-950 via-stone-800 to-stone-950 border-x-2 border-stone-950"></div>
+            <svg viewBox="0 0 140 24" class="w-28 sm:w-32 h-5 -mt-1.5 pointer-events-none" aria-hidden="true">
+              <ellipse cx="70" cy="7" rx="54" ry="8" fill="none" stroke="#1c1917" stroke-width="5.5"/>
+              <ellipse cx="70" cy="7" rx="54" ry="8" fill="none" stroke="#a8a29e" stroke-width="2" stroke-dasharray="4 4"/>
+            </svg>
           `;
         }
         container.appendChild(wrapper);
@@ -2494,12 +2586,13 @@
       await fetchCloudSettingsForStudent();
 
       const name = document.getElementById('regName').value.trim().toUpperCase();
+      const district = document.getElementById('regDistrict') ? document.getElementById('regDistrict').value : '';
       const school = document.getElementById('regSchool').value;
       const absen = document.getElementById('regAbsen').value.trim();
       const inputToken = document.getElementById('regToken').value.trim().toUpperCase();
 
-      if (!name || !school || !absen || !inputToken) {
-        showCustomToast("Mohon lengkapi seluruh data peserta dan token ujian!");
+      if (!name || !district || !school || !absen || !inputToken) {
+        showCustomToast("Mohon lengkapi kecamatan, data peserta, dan token ujian!");
         return;
       }
       const validToken = getAdminPackageToken(selectedSubject, currentPackageKey).toUpperCase();
