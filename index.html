@@ -2249,10 +2249,20 @@
       if (!subSel || !pkgSel) return;
       const isMat = subSel.value === 'Matematika';
       const pkgs = isMat
-        ? ['ALL', 'Ujicoba', 'Paket 1', 'Paket 2', 'Paket 3', 'Paket 4', 'Paket 5']
+        ? ['ALL', 'Paket 1', 'Paket 2', 'Paket 3', 'Paket 4', 'Paket 5']
         : ['ALL', 'Try Out 1', 'Try Out 2', 'Try Out 3', 'Try Out 4', 'Try Out 5'];
       pkgSel.innerHTML = pkgs.map(p => `<option value="${p}">${p === 'ALL' ? 'Semua Paket' : p}</option>`).join('');
       renderLeaderboard();
+    }
+
+    function getCleanLeaderboardScore(s) {
+      let score = Number(s.finalScore);
+      const raw = Number(s.rawScore) || 0;
+      const max = Number(s.maxRawScore) || 30;
+      if (isNaN(score) || score === 0 || score > 100) {
+        score = raw > 0 ? Math.min(100, Math.round((raw / max) * 100)) : 0;
+      }
+      return Math.min(100, score);
     }
 
     async function loadLeaderboardData(forceRefresh = false) {
@@ -2288,15 +2298,16 @@
       const pkgFilter = document.getElementById('lbPackageFilter')?.value || 'ALL';
 
       let filtered = cachedLeaderboardSubmissions.filter(s =>
-        (s.subject || '').toLowerCase() === subFilter.toLowerCase()
+        (s.subject || '').toLowerCase() === subFilter.toLowerCase() &&
+        (s.package || '').trim().toLowerCase() !== 'ujicoba'
       );
       if (pkgFilter !== 'ALL') {
         filtered = filtered.filter(s => (s.package || '').toLowerCase() === pkgFilter.toLowerCase());
       }
 
       filtered.sort((a, b) => {
-        const scoreB = Number(b.finalScore) || 0;
-        const scoreA = Number(a.finalScore) || 0;
+        const scoreB = getCleanLeaderboardScore(b);
+        const scoreA = getCleanLeaderboardScore(a);
         if (scoreB !== scoreA) return scoreB - scoreA;
         return (Number(a.durationMinutes) || 999) - (Number(b.durationMinutes) || 999);
       });
@@ -2314,7 +2325,7 @@
         else if (rank === 2) badge = `<span class="w-6 h-6 rounded-lg bg-slate-300 text-slate-900 font-black text-xs flex items-center justify-center shrink-0">🥈</span>`;
         else if (rank === 3) badge = `<span class="w-6 h-6 rounded-lg bg-orange-300 text-orange-950 font-black text-xs flex items-center justify-center shrink-0">🥉</span>`;
 
-        const scoreVal = Number(s.finalScore) || 0;
+        const scoreVal = getCleanLeaderboardScore(s);
         return `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl border border-slate-100 hover:bg-teal-50/50 transition">
             <div class="flex items-center gap-2.5 min-w-0">
