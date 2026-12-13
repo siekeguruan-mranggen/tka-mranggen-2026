@@ -2361,6 +2361,17 @@
           if (data.status) safeStorageSet('tka_pkg_status_multi', JSON.stringify(data.status));
           if (data.tokens) safeStorageSet('tka_pkg_tokens_multi', JSON.stringify(data.tokens));
           if (data.schedules) safeStorageSet('tka_pkg_schedules_multi', JSON.stringify(data.schedules));
+          if (data.shuffle) safeStorageSet('tka_pkg_shuffle_multi', JSON.stringify(data.shuffle));
+          const annBar = document.getElementById('liveAnnouncementBar');
+          const annText = document.getElementById('liveAnnouncementText');
+          if (annBar && annText) {
+            if (data.announcement && String(data.announcement).trim().length > 0) {
+              annText.innerText = String(data.announcement).trim();
+              annBar.classList.remove('hidden');
+            } else {
+              annBar.classList.add('hidden');
+            }
+          }
         }
       } catch (e) {}
     }
