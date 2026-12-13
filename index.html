@@ -8,7 +8,74 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cinzel:wght@600;700;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; padding: 0; background-color: #f0fdfa; color: #1e293b; }
+    body { 
+      font-family: 'Plus Jakarta Sans', sans-serif; 
+      margin: 0; 
+      padding: 0; 
+      background-color: #f0fdfa; 
+      color: #1e293b; 
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.4s ease;
+    }
+
+    /* TEMA 1: PETUALANGAN CERIA (Toska - Kuning - Pelangi & Doodles Edukasi) */
+    body.theme-petualangan {
+      background: linear-gradient(135deg, #ccfbf1 0%, #fef9c3 50%, #e0f2fe 100%);
+    }
+
+    /* TEMA 2: ANGKASA CERDAS (Langit Biru Lembut - Sains & Roket) */
+    body.theme-angkasa {
+      background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 52%, #cffafe 100%);
+    }
+
+    /* TEMA 3: TAMAN LITERASI DEMAK (Zamrud Lembut - Alam & Kearifan Lokal) */
+    body.theme-demak {
+      background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 48%, #fef3c7 100%);
+    }
+
+    /* TEMA 4: MENTARI PAGI (Krem Hangat - Nyaman di Mata & Geometri) */
+    body.theme-mentari {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffedd5 50%, #f0fdfa 100%);
+    }
+
+    /* TEMA 5: PERPUSTAKAAN PASTEL (Lavender & Pink Lembut - Sastra & Membaca) */
+    body.theme-perpustakaan {
+      background: linear-gradient(135deg, #f3e8ff 0%, #fce7f3 50%, #e0e7ff 100%);
+    }
+
+    /* TEMA 6: PESISIR & MANGROVE (Biru Laut & Ombak Pesisir Demak) */
+    body.theme-pesisir {
+      background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 48%, #ccfbf1 100%);
+    }
+
+    /* TEMA 7: PULAU PENGETAHUAN (Langit Cerah & Balon Udara) */
+    body.theme-pulau {
+      background: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 52%, #fef9c3 100%);
+    }
+
+    /* TEMA 8: BUKU CATATAN KOTAK (Pola Grid Kertas Belajar Bersih & Fokus) */
+    body.theme-catatan {
+      background-color: #f8fafc;
+      background-image: 
+        linear-gradient(to right, rgba(20, 184, 166, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 184, 166, 0.11) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .wallpaper-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    main, header, footer {
+      position: relative;
+      z-index: 10;
+    }
+
     .font-cinzel { font-family: 'Cinzel', serif; }
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #14b8a6; border-radius: 4px; }
@@ -21,6 +88,7 @@
     @media print {
       body { background: white !important; }
       body * { visibility: hidden; }
+      .wallpaper-layer { display: none !important; }
       #certificateModal, #certificateModal * { visibility: visible; }
       #certificateModal { position: absolute; left: 0; top: 0; width: 100%; border: none !important; box-shadow: none !important; padding: 0 !important; }
       .no-print { display: none !important; }
@@ -28,17 +96,20 @@
     }
   </style>
 </head>
-<body class="bg-gradient-to-br from-teal-50 via-emerald-50 to-cyan-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-white no-select">
+<body class="theme-petualangan text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-white no-select">
   
+  <!-- LAPISAN WALLPAPER ILLUSTRASI SVG (8 PILIHAN TEMA) -->
+  <div id="wallpaperContainer" class="wallpaper-layer no-print" aria-hidden="true"></div>
+
   <!-- HEADER -->
   <header class="bg-white/90 backdrop-blur-md border-b border-teal-100 sticky top-0 z-40 shadow-sm no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center space-x-3 cursor-pointer" onclick="showScreen('viewSubjects')">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-teal-500 via-emerald-500 to-cyan-600 flex items-center justify-center text-white font-black text-xl shadow-md shadow-teal-300/40">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-teal-500 via-emerald-500 to-cyan-600 flex items-center justify-center text-white font-black text-xl shadow-md shadow-teal-300/40 shrink-0">
           Σ
         </div>
         <div>
-          <span class="block text-[11px] sm:text-xs font-black text-teal-800 tracking-wider uppercase">
+          <span class="block text-[10px] sm:text-xs font-black text-teal-800 tracking-wider uppercase">
             PEMERINTAH KABUPATEN DEMAK
           </span>
           <h1 class="font-extrabold text-slate-800 leading-tight text-xs sm:text-sm">
@@ -46,8 +117,20 @@
           </h1>
         </div>
       </div>
-      <div>
-        <span class="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-teal-50 text-teal-800 border border-teal-200">
+      <div class="flex items-center gap-2">
+        <!-- PEMILIH WALLPAPER / TEMA (8 PILIHAN) -->
+        <div class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200 overflow-x-auto max-w-[230px] sm:max-w-none" title="Pilih gaya wallpaper latar">
+          <span class="text-[10px] font-extrabold text-slate-500 px-1.5 hidden lg:inline">🎨 Tema:</span>
+          <button type="button" onclick="setPortalWallpaper('petualangan')" data-wp="petualangan" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-black bg-teal-600 text-white shadow-xs transition cursor-pointer shrink-0" title="1. Petualangan Ceria">🌈</button>
+          <button type="button" onclick="setPortalWallpaper('angkasa')" data-wp="angkasa" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="2. Angkasa Cerdas">🚀</button>
+          <button type="button" onclick="setPortalWallpaper('demak')" data-wp="demak" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="3. Taman Literasi Demak">🕌</button>
+          <button type="button" onclick="setPortalWallpaper('mentari')" data-wp="mentari" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="4. Mentari Geometri">☀️</button>
+          <button type="button" onclick="setPortalWallpaper('perpustakaan')" data-wp="perpustakaan" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="5. Perpustakaan Pastel">📚</button>
+          <button type="button" onclick="setPortalWallpaper('pesisir')" data-wp="pesisir" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="6. Pesisir & Mangrove">🌊</button>
+          <button type="button" onclick="setPortalWallpaper('pulau')" data-wp="pulau" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="7. Balon Udara Cerdas">🎈</button>
+          <button type="button" onclick="setPortalWallpaper('catatan')" data-wp="catatan" class="wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0" title="8. Buku Catatan Kotak">📐</button>
+        </div>
+        <span class="hidden sm:inline-block px-3.5 py-1.5 text-xs font-bold rounded-xl bg-teal-50 text-teal-800 border border-teal-200">
           Portal Siswa
         </span>
       </div>
@@ -2028,58 +2111,333 @@
     let examFontScaleStep = 0; // -1 kecil, 0 normal, 1 besar, 2 sangat besar
     let lightboxZoomLevel = 1;
 
+    const WALLPAPER_SVGS = {
+      petualangan: `
+        <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <!-- Pelangi Sudut Kiri Bawah -->
+          <g opacity="0.45">
+            <path d="M -80,920 A 320,320 0 0,1 360,920" fill="none" stroke="#14b8a6" stroke-width="26"/>
+            <path d="M -50,920 A 290,290 0 0,1 330,920" fill="none" stroke="#facc15" stroke-width="24"/>
+            <path d="M -20,920 A 260,260 0 0,1 300,920" fill="none" stroke="#fb923c" stroke-width="22"/>
+            <path d="M 10,920 A 230,230 0 0,1 270,920" fill="none" stroke="#38bdf8" stroke-width="20"/>
+          </g>
+          <!-- Pelangi Sudut Kanan Bawah -->
+          <g opacity="0.45">
+            <path d="M 1080,920 A 320,320 0 0,1 1520,920" fill="none" stroke="#38bdf8" stroke-width="26"/>
+            <path d="M 1110,920 A 290,290 0 0,1 1490,920" fill="none" stroke="#4ade80" stroke-width="24"/>
+            <path d="M 1140,920 A 260,260 0 0,1 1460,920" fill="none" stroke="#facc15" stroke-width="22"/>
+            <path d="M 1170,920 A 230,230 0 0,1 1430,920" fill="none" stroke="#f472b6" stroke-width="20"/>
+          </g>
+          <!-- Doodle Edukasi Kiri -->
+          <g stroke="#0f766e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.22">
+            <!-- Buku Terbuka -->
+            <path d="M 95,430 Q 150,410 190,435 Q 230,410 285,430 L 285,515 Q 230,495 190,520 Q 150,495 95,515 Z"/>
+            <line x1="190" y1="435" x2="190" y2="520"/>
+            <line x1="115" y1="455" x2="170" y2="452"/>
+            <line x1="115" y1="475" x2="170" y2="472"/>
+            <line x1="210" y1="452" x2="265" y2="455"/>
+            <line x1="210" y1="472" x2="265" y2="475"/>
+            <!-- Penggaris -->
+            <g transform="translate(65, 560) rotate(-32)">
+              <rect x="0" y="0" width="170" height="36" rx="6"/>
+              <line x1="25" y1="0" x2="25" y2="14"/><line x1="50" y1="0" x2="50" y2="20"/>
+              <line x1="75" y1="0" x2="75" y2="14"/><line x1="100" y1="0" x2="100" y2="20"/>
+              <line x1="125" y1="0" x2="125" y2="14"/><line x1="150" y1="0" x2="150" y2="20"/>
+            </g>
+            <!-- Angka 1 2 3 -->
+            <text x="115" y="340" font-size="54" font-weight="900" fill="#0f766e" stroke="none">1 2 3</text>
+            <!-- Jangka -->
+            <path d="M 310,230 L 285,330 M 310,230 L 335,330 M 292,295 Q 310,305 328,295"/>
+            <circle cx="310" cy="222" r="8"/>
+            <!-- Pensil Besar -->
+            <g transform="translate(185, 160) rotate(35)">
+              <rect x="0" y="0" width="120" height="22" rx="3"/>
+              <polygon points="120,0 148,11 120,22"/>
+            </g>
+            <!-- Awan Lucu -->
+            <path d="M 210,720 Q 210,695 235,695 Q 245,675 272,678 Q 295,675 305,695 Q 330,695 330,720 Q 330,740 305,740 L 235,740 Q 210,740 210,720 Z" fill="#ffffff" fill-opacity="0.65"/>
+          </g>
+          <!-- Doodle Sains & Matematika Kanan -->
+          <g stroke="#0369a1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.22">
+            <!-- Roket -->
+            <g transform="translate(1110, 210) rotate(38)">
+              <path d="M 30,0 Q 58,35 52,95 L 8,95 Q 2,35 30,0 Z"/>
+              <circle cx="30" cy="45" r="11"/>
+              <path d="M 8,72 L -10,98 L 10,95 M 52,72 L 70,98 L 50,95"/>
+              <path d="M 20,95 Q 30,122 40,95"/>
+            </g>
+            <!-- Planet Saturnus -->
+            <circle cx="1290" cy="220" r="28"/>
+            <ellipse cx="1290" cy="220" rx="58" ry="14" transform="rotate(-18 1290 220)"/>
+            <!-- Simbol Matematika + - x ÷ Σ -->
+            <text x="1150" y="455" font-size="42" font-weight="900" fill="#0369a1" stroke="none">+  −  ×  ÷</text>
+            <text x="1220" y="545" font-size="52" font-weight="900" fill="#0369a1" stroke="none">Σ  π</text>
+            <!-- Bohlam Ide -->
+            <path d="M 1135,685 Q 1110,665 1115,635 Q 1120,605 1150,605 Q 1180,605 1185,635 Q 1190,665 1165,685 Z"/>
+            <line x1="1138" y1="695" x2="1162" y2="695"/>
+            <line x1="1142" y1="704" x2="1158" y2="704"/>
+            <!-- Awan Kanan -->
+            <path d="M 1220,360 Q 1220,338 1242,338 Q 1252,320 1276,322 Q 1296,320 1305,338 Q 1326,338 1326,360 Q 1326,378 1305,378 L 1242,378 Q 1220,378 1220,360 Z" fill="#ffffff" fill-opacity="0.65"/>
+          </g>
+        </svg>
+      `,
+      angkasa: `
+        <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <!-- Gelombang Nebula Lembut -->
+          <path d="M0,740 C360,660 540,820 900,740 C1140,685 1300,720 1440,760 L1440,900 L0,900 Z" fill="#6366f1" fill-opacity="0.09"/>
+          <path d="M0,800 C420,860 780,710 1440,810 L1440,900 L0,900 Z" fill="#0ea5e9" fill-opacity="0.1"/>
+          <!-- Planet & Orbit Kiri -->
+          <g stroke="#3730a3" stroke-width="2.5" fill="none" opacity="0.22">
+            <circle cx="170" cy="240" r="52" fill="#818cf8" fill-opacity="0.25"/>
+            <ellipse cx="170" cy="240" rx="105" ry="26" transform="rotate(-22 170 240)"/>
+            <circle cx="290" cy="390" r="22" fill="#38bdf8" fill-opacity="0.3"/>
+            <!-- Bintang-bintang -->
+            <polygon points="110,480 116,496 134,496 120,506 125,522 110,512 95,522 100,506 86,496 104,496" fill="#facc15" fill-opacity="0.55" stroke="none"/>
+            <polygon points="240,630 245,643 259,643 248,651 252,664 240,656 228,664 232,651 221,643 235,643" fill="#facc15" fill-opacity="0.55" stroke="none"/>
+            <!-- Teleskop -->
+            <g transform="translate(120, 680) rotate(-25)">
+              <rect x="0" y="0" width="95" height="18" rx="4"/>
+              <line x1="45" y1="18" x2="25" y2="68"/><line x1="45" y1="18" x2="65" y2="68"/>
+            </g>
+          </g>
+          <!-- Roket & Konstelasi Kanan -->
+          <g stroke="#1d4ed8" stroke-width="2.5" fill="none" opacity="0.22">
+            <g transform="translate(1210, 220) rotate(32)">
+              <path d="M 38,0 Q 74,45 66,120 L 10,120 Q 2,45 38,0 Z" fill="#ffffff" fill-opacity="0.5"/>
+              <circle cx="38" cy="56" r="14" fill="#38bdf8" fill-opacity="0.35"/>
+              <path d="M 10,92 L -14,125 L 12,120 M 66,92 L 90,125 L 64,120"/>
+            </g>
+            <!-- Konstelasi Bintang -->
+            <circle cx="1140" cy="520" r="5" fill="#1d4ed8"/><circle cx="1210" cy="480" r="5" fill="#1d4ed8"/>
+            <circle cx="1290" cy="530" r="5" fill="#1d4ed8"/><circle cx="1340" cy="465" r="5" fill="#1d4ed8"/>
+            <polyline points="1140,520 1210,480 1290,530 1340,465" stroke-dasharray="6 6"/>
+            <circle cx="1270" cy="680" r="38" fill="#fde047" fill-opacity="0.35"/>
+          </g>
+        </svg>
+      `,
+      demak: `
+        <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <!-- Perbukitan Hijau Zamrud Lembut -->
+          <path d="M0,760 Q320,660 680,750 T1440,720 L1440,900 L0,900 Z" fill="#10b981" fill-opacity="0.11"/>
+          <path d="M0,810 Q460,730 920,815 T1440,790 L1440,900 L0,900 Z" fill="#059669" fill-opacity="0.12"/>
+          <!-- Siluet Atap Limasan & Menara Khas Demak di Sisi Kiri Bawah -->
+          <g stroke="#065f46" stroke-width="2.5" fill="#10b981" fill-opacity="0.12" opacity="0.35">
+            <!-- Atap Tiga Tingkat Khas Masjid Agung Demak -->
+            <polygon points="150,560 220,515 290,560"/>
+            <polygon points="120,605 220,552 320,605"/>
+            <polygon points="90,655 220,595 350,655"/>
+            <rect x="125" y="655" width="190" height="75" rx="4"/>
+            <!-- Ornamen Daun & Buku Literasi -->
+            <path d="M 110,330 Q 150,270 210,310 Q 170,360 110,330 Z"/>
+            <path d="M 225,290 Q 265,240 310,275 Q 275,320 225,290 Z"/>
+          </g>
+          <!-- Ornamen Padi, Daun Mangrove & Buku Kanan -->
+          <g stroke="#047857" stroke-width="2.5" fill="none" opacity="0.26">
+            <path d="M 1150,260 Q 1210,235 1260,265 Q 1310,235 1370,260 L 1370,360 Q 1310,335 1260,365 Q 1210,335 1150,360 Z" fill="#ffffff" fill-opacity="0.45"/>
+            <line x1="1260" y1="265" x2="1260" y2="365"/>
+            <!-- Tangkai Daun & Buah Belimbing Demak -->
+            <path d="M 1260,690 Q 1255,540 1310,450"/>
+            <path d="M 1272,580 Q 1320,555 1345,585 Q 1315,610 1272,580 Z" fill="#10b981" fill-opacity="0.18"/>
+            <path d="M 1265,520 Q 1215,495 1195,525 Q 1225,550 1265,520 Z" fill="#10b981" fill-opacity="0.18"/>
+          </g>
+        </svg>
+      `,
+      mentari: `
+        <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sinar Mentari Lembut di Pojok Kanan Atas -->
+          <circle cx="1360" cy="90" r="180" fill="#fde047" fill-opacity="0.22"/>
+          <circle cx="1360" cy="90" r="110" fill="#facc15" fill-opacity="0.22"/>
+          <!-- Pola Geometri Matematika Halus -->
+          <g stroke="#d97706" stroke-width="2.5" fill="none" opacity="0.2">
+            <!-- Bangun Datar Kiri -->
+            <polygon points="150,240 230,360 70,360" fill="#fbbf24" fill-opacity="0.15"/>
+            <rect x="95" y="440" width="110" height="110" rx="14" transform="rotate(15 150 495)" fill="#34d399" fill-opacity="0.12"/>
+            <polygon points="180,630 235,670 214,735 146,735 125,670" fill="#38bdf8" fill-opacity="0.15"/>
+            <!-- Bangun Ruang & Grid Kanan -->
+            <rect x="1180" y="310" width="95" height="95" rx="8"/>
+            <rect x="1210" y="280" width="95" height="95" rx="8"/>
+            <line x1="1180" y1="310" x2="1210" y2="280"/><line x1="1275" y1="310" x2="1305" y2="280"/>
+            <line x1="1180" y1="405" x2="1210" y2="375"/><line x1="1275" y1="405" x2="1305" y2="375"/>
+            <!-- Lingkaran & Busur -->
+            <circle cx="1230" cy="610" r="65" stroke-dasharray="8 6"/>
+            <path d="M 1165,610 L 1295,610 M 1230,545 L 1230,675"/>
+          </g>
+        </svg>
+      `,
+      perpustakaan: `
+        <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tirai Pastel Melengkung -->
+          <path d="M0,0 L420,0 C340,180 180,220 0,340 Z" fill="#c084fc" fill-opacity="0.12"/>
+          <path d="M1440,900 L980,900 C1080,720 1240,680 1440,560 Z" fill="#f472b6" fill-opacity="0.12"/>
+          <!-- Rak Buku & Tumpukan Buku Kiri -->
+          <g stroke="#6b21a8" stroke-width="2.5" fill="none" opacity="0.22">
+            <rect x="85" y="480" width="160" height="28" rx="6" fill="#d8b4fe" fill-opacity="0.3"/>
+            <rect x="100" y="452" width="140" height="28" rx="6" fill="#fbcfe8" fill-opacity="0.35"/>
+            <rect x="90" y="424" width="150" height="28" rx="6" fill="#c7d2fe" fill-opacity="0.35"/>
+            <!-- Toga Wisuda -->
+            <polygon points="165,240 245,270 165,300 85,270" fill="#a855f7" fill-opacity="0.2"/>
+            <path d="M 120,285 L 120,320 Q 165,340 210,320 L 210,285"/>
+            <line x1="245" y1="270" x2="245" y2="325"/>
+          </g>
+          <!-- Pena Bulu, Huruf A-B-C & Bintang Kanan -->
+          <g stroke="#9d174d" stroke-width="2.5" fill="none" opacity="0.22">
+            <text x="1160" y="290" font-size="48" font-weight="900" fill="#9d174d" stroke="none">A  B  C</text>
+            <!-- Pena Bulu Sastra -->
+            <path d="M 1220,560 Q 1290,430 1350,390 Q 1330,490 1235,575 Z" fill="#f472b6" fill-opacity="0.2"/>
+            <line x1="1210" y1="600" x2="1320" y2="430"/>
+            <!-- Kacamata Baca -->
+            <circle cx="1180" cy="690" r="26"/><circle cx="1255" cy="690" r="26"/>
+            <path d="M 1206,690 Q 1218,680 1229,690"/>
+          </g>
+        </svg>
+      `,
+      pesisir: `
+        <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ombak Laut Pesisir Demak -->
+          <path d="M0,710 Q180,670 360,710 T720,710 T1080,710 T1440,710 L1440,900 L0,900 Z" fill="#0284c7" fill-opacity="0.1"/>
+          <path d="M0,765 Q180,725 360,765 T720,765 T1080,765 T1440,765 L1440,900 L0,900 Z" fill="#0d9488" fill-opacity="0.12"/>
+          <path d="M0,820 Q180,785 360,820 T720,820 T1080,820 T1440,820 L1440,900 L0,900 Z" fill="#0369a1" fill-opacity="0.12"/>
+          <!-- Perahu Layar & Burung Camar Kiri -->
+          <g stroke="#0369a1" stroke-width="2.5" fill="none" opacity="0.25">
+            <path d="M 110,640 L 250,640 L 225,675 L 135,675 Z" fill="#38bdf8" fill-opacity="0.25"/>
+            <polygon points="180,520 180,630 245,630" fill="#ffffff" fill-opacity="0.5"/>
+            <polygon points="172,540 172,630 120,630" fill="#bae6fd" fill-opacity="0.5"/>
+            <!-- Burung Camar -->
+            <path d="M 120,310 Q 140,290 155,310 Q 170,290 190,310"/>
+            <path d="M 210,260 Q 225,245 238,260 Q 250,245 265,260"/>
+          </g>
+          <!-- Mercusuar & Pohon Mangrove Kanan -->
+          <g stroke="#0f766e" stroke-width="2.5" fill="none" opacity="0.25">
+            <polygon points="1260,440 1300,440 1315,660 1245,660" fill="#ffffff" fill-opacity="0.45"/>
+            <rect x="1255" y="410" width="50" height="30" rx="4" fill="#facc15" fill-opacity="0.35"/>
+            <polygon points="1250,410 1280,380 1310,410" fill="#0284c7" fill-opacity="0.3"/>
+            <!-- Sinar Mercusuar -->
+            <polygon points="1255,425 1130,385 1130,455" fill="#fef08a" fill-opacity="0.35" stroke="none"/>
+          </g>
+        </svg>
+      `,
+      pulau: `
+        <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bukit Hijau Pastel & Awan Lembut -->
+          <ellipse cx="260" cy="910" rx="460" ry="150" fill="#4ade80" fill-opacity="0.16"/>
+          <ellipse cx="1180" cy="910" rx="480" ry="160" fill="#2dd4bf" fill-opacity="0.16"/>
+          <!-- Balon Udara Kiri -->
+          <g stroke="#0284c7" stroke-width="2.5" fill="none" opacity="0.26">
+            <path d="M 170,360 C 110,300 115,210 185,210 C 255,210 260,300 200,360 Z" fill="#38bdf8" fill-opacity="0.22"/>
+            <line x1="172" y1="360" x2="175" y2="385"/><line x1="198" y1="360" x2="195" y2="385"/>
+            <rect x="170" y="385" width="30" height="22" rx="4" fill="#fbbf24" fill-opacity="0.35"/>
+            <!-- Pesawat Kertas -->
+            <polygon points="240,540 330,505 275,565" fill="#ffffff" fill-opacity="0.6"/>
+            <polyline points="240,540 265,555 268,575 278,562"/>
+          </g>
+          <!-- Balon Udara Kanan & Bendera Prestasi -->
+          <g stroke="#059669" stroke-width="2.5" fill="none" opacity="0.26">
+            <path d="M 1240,310 C 1190,260 1195,185 1252,185 C 1310,185 1315,260 1265,310 Z" fill="#facc15" fill-opacity="0.25"/>
+            <rect x="1240" y="330" width="25" height="18" rx="3" fill="#fb923c" fill-opacity="0.35"/>
+            <!-- Piala Bintang -->
+            <path d="M 1180,550 L 1240,550 L 1230,605 Q 1210,625 1190,605 Z" fill="#fde047" fill-opacity="0.3"/>
+            <line x1="1210" y1="615" x2="1210" y2="645"/>
+            <rect x="1185" y="645" width="50" height="12" rx="4"/>
+          </g>
+        </svg>
+      `,
+      catatan: `
+        <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <!-- Garis Margin Merah Kertas Buku Tulis -->
+          <line x1="95" y1="0" x2="95" y2="900" stroke="#f43f5e" stroke-width="2" stroke-opacity="0.22"/>
+          <line x1="102" y1="0" x2="102" y2="900" stroke="#f43f5e" stroke-width="1" stroke-opacity="0.18"/>
+          <!-- Lubang Binder Kiri -->
+          <circle cx="48" cy="180" r="14" fill="#cbd5e1" fill-opacity="0.45"/>
+          <circle cx="48" cy="450" r="14" fill="#cbd5e1" fill-opacity="0.45"/>
+          <circle cx="48" cy="720" r="14" fill="#cbd5e1" fill-opacity="0.45"/>
+          <!-- Sketsa Rumus & Penggaris Segitiga di Sisi Kanan -->
+          <g stroke="#0f766e" stroke-width="2.2" fill="none" opacity="0.2">
+            <polygon points="1220,220 1340,340 1220,340"/>
+            <polygon points="1242,272 1292,322 1242,322"/>
+            <text x="1195" y="450" font-size="28" font-weight="800" fill="#0f766e" stroke="none">L = p × l</text>
+            <text x="1195" y="495" font-size="28" font-weight="800" fill="#0f766e" stroke="none">V = s³</text>
+            <circle cx="1275" cy="630" r="52"/>
+            <line x1="1275" y1="630" x2="1327" y2="630"/>
+            <text x="1290" y="622" font-size="20" font-weight="800" fill="#0f766e" stroke="none">r</text>
+          </g>
+        </svg>
+      `
+    };
+
+    function setPortalWallpaper(themeKey) {
+      const validThemes = ['petualangan', 'angkasa', 'demak', 'mentari', 'perpustakaan', 'pesisir', 'pulau', 'catatan'];
+      const chosen = validThemes.includes(themeKey) ? themeKey : 'petualangan';
+      validThemes.forEach(t => document.body.classList.remove(`theme-${t}`));
+      document.body.classList.add(`theme-${chosen}`);
+
+      const container = document.getElementById('wallpaperContainer');
+      if (container) container.innerHTML = WALLPAPER_SVGS[chosen] || WALLPAPER_SVGS.petualangan;
+
+      document.querySelectorAll('.wp-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-wp') === chosen;
+        btn.className = isSelected
+          ? "wp-btn px-2 py-1 rounded-lg text-[11px] font-black bg-teal-600 text-white shadow-xs transition cursor-pointer shrink-0"
+          : "wp-btn px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-white transition cursor-pointer shrink-0";
+      });
+
+      safeStorageSet('tka_portal_wallpaper_theme', chosen);
+    }
+
     function changeExamFontSize(delta) {
       examFontScaleStep = Math.max(-1, Math.min(3, examFontScaleStep + delta));
       applyExamFontScale();
     }
+
     function resetExamFontSize() {
       examFontScaleStep = 0;
       applyExamFontScale();
     }
+
     function applyExamFontScale() {
-      const sizes = {
-        '-1': '0.82rem',
-        '0': '0.95rem',
-        '1': '1.12rem',
-        '2': '1.28rem',
-        '3': '1.45rem'
-      };
-      const pxSize = sizes[String(examFontScaleStep)] || '0.95rem';
+      const scales = { '-1': '0.82rem', '0': '0.95rem', '1': '1.12rem', '2': '1.28rem', '3': '1.45rem' };
+      const chosenSize = scales[String(examFontScaleStep)] || '0.95rem';
       const qEl = document.getElementById('questionContent');
       const optEl = document.getElementById('optionsContainer');
-      if (qEl) qEl.style.fontSize = pxSize;
-      if (optEl) {
-        optEl.querySelectorAll('span, td, th').forEach(el => {
-          el.style.fontSize = pxSize;
-        });
-      }
+      if (qEl) qEl.style.fontSize = chosenSize;
+      if (optEl) optEl.style.fontSize = chosenSize;
     }
 
     function openImageZoomModal(src) {
       if (!src) return;
-      lightboxZoomLevel = 1;
-      const img = document.getElementById('imageZoomTarget');
+      const modal = document.getElementById('imageZoomModal');
+      const target = document.getElementById('imageZoomTarget');
       const label = document.getElementById('lightboxZoomLabel');
-      if (img) {
-        img.src = src;
-        img.style.transform = 'scale(1)';
+      lightboxZoomLevel = 1;
+      if (target) {
+        target.src = src;
+        target.style.transform = 'scale(1)';
       }
       if (label) label.innerText = '100%';
-      const modal = document.getElementById('imageZoomModal');
       if (modal) modal.classList.remove('hidden');
     }
 
     function adjustLightboxZoom(delta) {
-      lightboxZoomLevel = Math.max(0.75, Math.min(2.75, Number((lightboxZoomLevel + delta).toFixed(2))));
-      const img = document.getElementById('imageZoomTarget');
+      lightboxZoomLevel = Math.max(0.75, Math.min(2.75, lightboxZoomLevel + delta));
+      const target = document.getElementById('imageZoomTarget');
       const label = document.getElementById('lightboxZoomLabel');
-      if (img) img.style.transform = `scale(${lightboxZoomLevel})`;
+      if (target) target.style.transform = `scale(${lightboxZoomLevel})`;
       if (label) label.innerText = `${Math.round(lightboxZoomLevel * 100)}%`;
     }
 
     function closeImageZoomModal() {
       const modal = document.getElementById('imageZoomModal');
       if (modal) modal.classList.add('hidden');
+    }
+
+    function attachZoomListenersToExamImages() {
+      document.querySelectorAll('#questionContent img, #optionsContainer img').forEach(img => {
+        img.title = 'Klik untuk memperbesar gambar';
+        img.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openImageZoomModal(img.src);
+        };
+      });
     }
 
     // Helper penyimpanan aman agar tidak memicu SecurityError pada iframe sandbox
@@ -2510,7 +2868,7 @@
           const isSelected = userAnswers[q.id] === optIdx;
           const div = document.createElement('label');
           div.className = `flex items-center p-3.5 rounded-2xl border cursor-pointer transition ${isSelected ? 'border-teal-600 bg-teal-50/70 font-bold' : 'border-slate-200 hover:bg-slate-50'}`;
-          div.innerHTML = `<input type="radio" name="opt_pg" ${isSelected ? 'checked' : ''} onchange="saveAnswerPG(${q.id}, ${optIdx})" class="w-4 h-4 text-teal-600 cursor-pointer"><span class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center font-bold text-xs text-slate-700 ml-3 mr-2.5">${labels[optIdx]}</span><span class="text-xs sm:text-sm text-slate-800">${opt}</span>`;
+          div.innerHTML = `<input type="radio" name="opt_pg" ${isSelected ? 'checked' : ''} onchange="saveAnswerPG(${q.id}, ${optIdx})" class="w-4 h-4 text-teal-600 cursor-pointer"><span class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center font-bold text-xs text-slate-700 ml-3 mr-2.5">${labels[optIdx]}</span><span class="text-slate-800">${opt}</span>`;
           container.appendChild(div);
         });
       } else if (q.type === 'MCMA') {
@@ -2519,7 +2877,7 @@
           const isChecked = currentAns.includes(optIdx);
           const div = document.createElement('label');
           div.className = `flex items-center p-3.5 rounded-2xl border cursor-pointer transition ${isChecked ? 'border-teal-600 bg-teal-50/70 font-bold' : 'border-slate-200 hover:bg-slate-50'}`;
-          div.innerHTML = `<input type="checkbox" ${isChecked ? 'checked' : ''} onchange="saveAnswerMCMA(${q.id}, ${optIdx})" class="w-4 h-4 text-teal-600 rounded cursor-pointer"><span class="text-xs sm:text-sm text-slate-800 ml-3">${opt}</span>`;
+          div.innerHTML = `<input type="checkbox" ${isChecked ? 'checked' : ''} onchange="saveAnswerMCMA(${q.id}, ${optIdx})" class="w-4 h-4 text-teal-600 rounded cursor-pointer"><span class="text-slate-800 ml-3">${opt}</span>`;
           container.appendChild(div);
         });
       } else if (q.type === 'Kategori') {
@@ -2529,7 +2887,7 @@
         const isSesuaiType = Array.isArray(q.correct) && q.correct.some(c => String(c).toLowerCase().includes('sesuai'));
         const col1Label = isSesuaiType ? 'Sesuai' : 'Benar';
         const col2Label = isSesuaiType ? 'Tidak Sesuai' : 'Salah';
-        let rowsHtml = `<table class="w-full text-left text-xs sm:text-sm"><thead class="bg-slate-100 text-slate-700 font-bold"><tr><th class="p-3">Pernyataan</th><th class="p-3 text-center w-24">${col1Label}</th><th class="p-3 text-center w-28">${col2Label}</th></tr></thead><tbody class="divide-y divide-slate-100">`;
+        let rowsHtml = `<table class="w-full text-left"><thead class="bg-slate-100 text-slate-700 font-bold"><tr><th class="p-3">Pernyataan</th><th class="p-3 text-center w-24">${col1Label}</th><th class="p-3 text-center w-28">${col2Label}</th></tr></thead><tbody class="divide-y divide-slate-100">`;
         q.statements.forEach((stmt, sIdx) => {
           const userVal = currentMap[sIdx];
           rowsHtml += `<tr class="hover:bg-slate-50"><td class="p-3 text-slate-800">${stmt}</td><td class="p-3 text-center"><input type="radio" name="kat_${q.id}_${sIdx}" ${userVal === col1Label ? 'checked' : ''} onchange="saveAnswerKategori(${q.id}, ${sIdx}, '${col1Label}')" class="w-4 h-4 text-emerald-600 cursor-pointer"></td><td class="p-3 text-center"><input type="radio" name="kat_${q.id}_${sIdx}" ${userVal === col2Label ? 'checked' : ''} onchange="saveAnswerKategori(${q.id}, ${sIdx}, '${col2Label}')" class="w-4 h-4 text-rose-600 cursor-pointer"></td></tr>`;
@@ -2542,18 +2900,8 @@
       document.getElementById('checkRagu').checked = !!raguStatus[q.id];
       document.getElementById('btnPrev').disabled = idx === 0;
       document.getElementById('btnNext').innerText = idx === currentQuestions.length - 1 ? 'Selesai' : 'Selanjutnya';
-
-      // Pasang klik zoom pada setiap gambar di soal & opsi jawaban
-      document.querySelectorAll('#questionContent img, #optionsContainer img').forEach(imgEl => {
-        imgEl.title = 'Klik untuk memperbesar gambar';
-        imgEl.addEventListener('click', (ev) => {
-          ev.preventDefault();
-          ev.stopPropagation();
-          openImageZoomModal(imgEl.getAttribute('src'));
-        });
-      });
-
       applyExamFontScale();
+      attachZoomListenersToExamImages();
       renderPalette();
       persistCurrentExamState();
     }
@@ -2639,111 +2987,146 @@
       isExamLocked = false;
       const lockModal = document.getElementById('examLockModal');
       if (lockModal) lockModal.classList.add('hidden');
+      closeImageZoomModal();
       exitExamFullscreenSafe();
 
       let totalRawScore = 0;
-      let detailAnswersRecord = {};
+      const maxRawScore = currentQuestions.length;
+      const detailAnswers = {};
 
-      currentQuestions.forEach((q) => {
+      currentQuestions.forEach((q, idx) => {
+        const qNum = idx + 1;
+        const ans = userAnswers[q.id];
         let earned = 0;
-        let isFullyCorrect = false;
+
         if (q.type === 'PG') {
-          if (userAnswers[q.id] === q.correct) { earned = 1; isFullyCorrect = true; }
+          if (ans === q.correct) earned = 1;
         } else if (q.type === 'MCMA') {
-          const userArr = userAnswers[q.id] || [];
-          const correctArr = q.correct;
-          if (userArr.length === correctArr.length && userArr.every(val => correctArr.includes(val))) { earned = 1; isFullyCorrect = true; }
+          if (Array.isArray(ans) && Array.isArray(q.correct)) {
+            const sortedUser = [...ans].sort((a, b) => a - b);
+            const sortedKey = [...q.correct].sort((a, b) => a - b);
+            if (sortedUser.length === sortedKey.length && sortedUser.every((v, i) => v === sortedKey[i])) {
+              earned = 1;
+            }
+          }
         } else if (q.type === 'Kategori') {
-          const userMap = userAnswers[q.id] || {};
-          let allMatch = true;
-          q.statements.forEach((_, sIdx) => { if (userMap[sIdx] !== q.correct[sIdx]) allMatch = false; });
-          if (allMatch && Object.keys(userMap).length === q.statements.length) { earned = 1; isFullyCorrect = true; }
+          if (ans && typeof ans === 'object' && Array.isArray(q.correct)) {
+            let allMatch = true;
+            for (let i = 0; i < q.correct.length; i++) {
+              if ((ans[i] || '').toLowerCase() !== String(q.correct[i]).toLowerCase()) {
+                allMatch = false;
+                break;
+              }
+            }
+            if (allMatch) earned = 1;
+          }
         }
+
         totalRawScore += earned;
-        detailAnswersRecord[q.id] = { earned: earned, isCorrect: isFullyCorrect, topic: q.topic || 'Indikator Soal ' + q.id };
+        detailAnswers[qNum] = {
+          qId: q.id,
+          topic: q.topic || `Indikator No. ${qNum}`,
+          earned: earned,
+          isCorrect: earned > 0
+        };
       });
-      lastExamDetailAnswers = detailAnswersRecord;
 
-      const maxScoreActual = currentQuestions.length;
-      const final100 = Math.min(100, Math.round((totalRawScore / maxScoreActual) * 100));
-      latestExamScore = final100;
-      const isPass = final100 >= 70;
-      const durationSeconds = Math.max(0, (75 * 60) - timeRemaining);
-      const durMin = Math.floor(durationSeconds / 60);
+      lastExamDetailAnswers = detailAnswers;
+      const scale100 = Math.min(100, Math.round((totalRawScore / maxRawScore) * 100));
+      latestExamScore = scale100;
+      const isPass = scale100 >= 70;
+      const elapsedSeconds = Math.max(60, (75 * 60) - timeRemaining);
+      const durationMinutes = Math.max(1, Math.round(elapsedSeconds / 60));
 
-      const record = {
-        id: 'TKA-' + Date.now(),
-        date: new Date().toLocaleDateString('id-ID') + ' ' + new Date().toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'}),
-        subject: selectedSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia',
-        package: currentPackageKey,
-        name: currentUser.name, school: currentUser.school, className: currentUser.className, absen: currentUser.absen,
-        rawScore: totalRawScore, maxRawScore: maxScoreActual, finalScore: final100,
-        status: isPass ? 'Lulus' : 'Remedial', durationMinutes: durMin, detailAnswers: detailAnswersRecord, cheatCount: cheatLogs.length, cheatLogs: cheatLogs
-      };
-
-      latestSubmissionData = record;
-      saveSubmission(record);
-
-      document.getElementById('resTotalScore').innerText = `${totalRawScore}`;
-      document.getElementById('resMaxScoreLabel').innerText = `dari maks ${maxScoreActual}`;
-      document.getElementById('resScale100').innerText = `${final100}`;
+      document.getElementById('resTotalScore').innerText = totalRawScore;
+      document.getElementById('resMaxScoreLabel').innerText = `dari maks ${maxRawScore}`;
+      document.getElementById('resScale100').innerText = scale100;
       document.getElementById('resStatus').innerText = isPass ? 'Lulus' : 'Remedial';
-      document.getElementById('resStatus').className = `text-base font-black mt-1 block ${isPass ? 'text-emerald-600' : 'text-rose-600'}`;
-      document.getElementById('resDuration').innerText = `${durMin} Menit`;
-
-      const certBox = document.getElementById('certificateClaimBox');
-      if (isPass) certBox.classList.remove('hidden'); else certBox.classList.add('hidden');
+      document.getElementById('resDuration').innerText = `${durationMinutes} Menit`;
 
       const motBox = document.getElementById('motivationBox');
-      let motText = "", motClass = "";
-      if (final100 >= 90) {
-        motClass = "bg-emerald-50 border-emerald-300 text-emerald-950";
-        motText = "🌟 <b>Luar Biasa! Prestasi Gemilang!</b><br>Kamu memiliki pemahaman materi yang sangat matang.";
-      } else if (final100 >= 75) {
-        motClass = "bg-teal-50 border-teal-300 text-teal-950";
-        motText = "👏 <b>Hebat dan Membanggakan!</b><br>Kamu sudah melewati KKM dengan sangat baik.";
-      } else if (final100 >= 70) {
-        motClass = "bg-slate-50 border-slate-300 text-slate-950";
-        motText = "👍 <b>Bagus, Kamu Lulus!</b><br>Usahamu memenuhi standar kelulusan.";
+      if (scale100 >= 90) {
+        motBox.className = "my-4 p-4 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold shadow-sm";
+        motBox.innerText = "🌟 Luar Biasa! Pertahankan prestasimu dan teruslah berlatih menuju TKA yang sesungguhnya!";
+      } else if (scale100 >= 70) {
+        motBox.className = "my-4 p-4 rounded-2xl border bg-teal-50 border-teal-200 text-teal-900 text-xs sm:text-sm font-bold shadow-sm";
+        motBox.innerText = "👏 Bagus! Kamu sudah melampaui batas ketuntasan. Pelajari pembahasan soal untuk hasil lebih sempurna.";
       } else {
-        motClass = "bg-rose-50 border-rose-300 text-rose-950";
-        motText = "💪 <b>Jangan Menyerah, Ayo Coba Lagi!</b><br>Jadikan ini motivasi untuk belajar lebih giat.";
+        motBox.className = "my-4 p-4 rounded-2xl border bg-amber-50 border-amber-200 text-amber-900 text-xs sm:text-sm font-bold shadow-sm";
+        motBox.innerText = "💪 Tetap Semangat! Cek kunci & pembahasan soal di bawah ini untuk memperbaiki bagian yang masih keliru.";
       }
-      motBox.className = `my-4 p-4 rounded-2xl border text-xs sm:text-sm shadow-sm ${motClass}`;
-      motBox.innerHTML = motText;
 
-      const btnDisc = document.getElementById('btnDiscussionToggle');
-      let lockedMsg = document.getElementById('lockedDiscussionMsg');
-      if (final100 >= 90) {
-        renderDiscussions();
-        if (btnDisc) btnDisc.style.display = 'inline-flex';
-        if (lockedMsg) lockedMsg.remove();
-      } else {
-        if (btnDisc) btnDisc.style.display = 'none';
-        if (!lockedMsg) {
-          lockedMsg = document.createElement('div');
-          lockedMsg.id = 'lockedDiscussionMsg';
-          lockedMsg.className = 'p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold my-3';
-          btnDisc.parentNode.insertBefore(lockedMsg, btnDisc);
-        }
-        lockedMsg.innerHTML = `🔒 Kunci jawaban & pembahasan eksklusif hanya terbuka bagi peserta yang meraih nilai <b>minimal 90</b>.<br>Nilai kamu saat ini <b>${final100}</b>.`;
-      }
+      const certBox = document.getElementById('certificateClaimBox');
+      if (isPass) certBox.classList.remove('hidden');
+      else certBox.classList.add('hidden');
+
+      document.getElementById('discussionSection').classList.add('hidden');
+      renderDiscussionList();
+
+      const subNameLabel = selectedSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
+      latestSubmissionData = {
+        name: currentUser.name,
+        school: currentUser.school,
+        className: currentUser.className,
+        absen: currentUser.absen,
+        subject: subNameLabel,
+        package: currentPackageKey,
+        rawScore: totalRawScore,
+        maxRawScore: maxRawScore,
+        finalScore: scale100,
+        status: isPass ? 'Lulus' : 'Remedial',
+        durationMinutes: durationMinutes,
+        cheatLogs: cheatLogs,
+        cheatCount: cheatLogs.length,
+        detailAnswers: detailAnswers,
+        timestamp: new Date().toISOString()
+      };
+
+      saveSubmission(latestSubmissionData);
       showScreen('viewResult');
     }
 
-    function openCertificateModal() {
-      if (!latestSubmissionData) return;
-      const sub = latestSubmissionData;
-      const score = Number(sub.finalScore) || 0;
-      let predikat = "BAIK / LULUS";
-      if (score >= 90) predikat = "SANGAT MEMUASKAN / DENGAN PUJIAN";
-      else if (score >= 80) predikat = "SANGAT BAIK";
+    function renderDiscussionList() {
+      const container = document.getElementById('discussionContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      currentQuestions.forEach((q, idx) => {
+        const det = lastExamDetailAnswers[idx + 1] || {};
+        const isCorrect = det.isCorrect;
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-2xl p-5 border shadow-xs space-y-2 ${isCorrect ? 'border-emerald-200' : 'border-rose-200'}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black px-2.5 py-1 rounded-lg ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              Soal No. ${idx + 1} • ${isCorrect ? '✅ Benar' : '❌ Kurang Tepat'}
+            </span>
+            <span class="text-[11px] font-bold text-slate-400">${q.topic || ''}</span>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-800 leading-relaxed pt-1">${q.text}</div>
+          <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-100 text-xs text-teal-950 font-medium">
+            <b>Pembahasan:</b> ${q.explanation || '-'}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
 
-      document.getElementById('certStudentName').innerText = sub.name.toUpperCase();
-      document.getElementById('certStudentSchool').innerText = sub.school.toUpperCase();
-      document.getElementById('certSubjectName').innerText = sub.subject;
-      document.getElementById('certPackageName').innerText = sub.package;
-      document.getElementById('certScore').innerText = score;
+    function toggleDiscussion() {
+      const sec = document.getElementById('discussionSection');
+      if (sec) sec.classList.toggle('hidden');
+    }
+
+    function openCertificateModal() {
+      const subNameLabel = selectedSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
+      let predikat = "BAIK / LULUS";
+      if (latestExamScore >= 90) predikat = "SANGAT MEMUASKAN / DENGAN PUJIAN";
+      else if (latestExamScore >= 80) predikat = "SANGAT BAIK";
+
+      document.getElementById('certStudentName').innerText = currentUser.name;
+      document.getElementById('certStudentSchool').innerText = currentUser.school;
+      document.getElementById('certSubjectName').innerText = subNameLabel;
+      document.getElementById('certPackageName').innerText = currentPackageKey;
+      document.getElementById('certScore').innerText = latestExamScore;
       document.getElementById('certPredicate').innerText = predikat;
       document.getElementById('certNumber').innerText = `No: 400.3.11.1/TKA-MRG/2026/${Math.floor(1000 + Math.random() * 9000)}`;
       document.getElementById('certificateModal').classList.remove('hidden');
@@ -2751,31 +3134,6 @@
 
     function closeCertificateModal() {
       document.getElementById('certificateModal').classList.add('hidden');
-    }
-
-    function toggleDiscussion() {
-      document.getElementById('discussionSection').classList.toggle('hidden');
-    }
-
-    function renderDiscussions() {
-      const container = document.getElementById('discussionContainer');
-      document.getElementById('discussionTitle').innerText = `Kunci Jawaban & Pembahasan ${selectedSubject.toUpperCase()} - ${currentPackageKey}`;
-      container.innerHTML = '';
-      currentQuestions.forEach((q, idx) => {
-        const item = document.createElement('div');
-        item.className = "bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2 text-xs sm:text-sm text-left";
-        item.innerHTML = `
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-            <span class="font-bold text-teal-700">Nomor ${idx + 1} (${q.type})</span>
-            <span class="text-[11px] text-slate-400 font-semibold">${q.topic || 'Ujian TKA'}</span>
-          </div>
-          <div class="text-slate-800">${q.text}</div>
-          <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-950 font-medium">
-            <span class="font-black text-emerald-800">Pembahasan:</span><br>${q.explanation || 'Resmi.'}
-          </div>
-        `;
-        container.appendChild(item);
-      });
     }
 
     document.addEventListener('visibilitychange', () => {
@@ -2801,6 +3159,8 @@
     document.addEventListener('msfullscreenchange', handleFullscreenChange);
 
     window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = safeStorageGet('tka_portal_wallpaper_theme') || 'petualangan';
+      setPortalWallpaper(savedTheme);
       populateSchoolDropdown();
       checkActiveExamSession();
       fetchCloudSettingsForStudent();
