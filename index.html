@@ -804,6 +804,39 @@
     </div>
   </div>
 
+  <!-- MODAL BUKU RAPOR PERKEMBANGAN SISWA (TREN NILAI TRY OUT 1 - 5) -->
+  <div id="progressReportModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white max-w-2xl w-full rounded-3xl p-5 sm:p-7 shadow-2xl border-2 border-indigo-200 space-y-4 text-left">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900">📈 Buku Rapor Perkembangan Siswa</h3>
+          <p class="text-[11px] font-semibold text-slate-500">Lihat grafik capaian nilai kamu dari seri ke seri</p>
+        </div>
+        <button type="button" onclick="closeProgressReportModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-black text-slate-700 cursor-pointer">✕ Tutup</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+        <div class="sm:col-span-5">
+          <label class="block text-[10px] font-black uppercase text-slate-600 mb-1">Nama Lengkap Siswa</label>
+          <input type="text" id="raporSearchName" placeholder="Ketik nama kamu..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold uppercase bg-white outline-none">
+        </div>
+        <div class="sm:col-span-5">
+          <label class="block text-[10px] font-black uppercase text-slate-600 mb-1">Asal Sekolah (SD/MI)</label>
+          <select id="raporSearchSchool" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white outline-none cursor-pointer">
+            <option value="">-- Pilih Sekolah --</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2 flex items-end">
+          <button type="button" onclick="renderStudentProgressReport()" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-xs cursor-pointer">Lihat</button>
+        </div>
+      </div>
+
+      <div id="raporResultContent" class="space-y-4 max-h-96 overflow-y-auto pr-1 custom-scrollbar">
+        <div class="text-center py-8 text-xs font-semibold text-slate-400">Masukkan nama lengkap dan sekolah kamu lalu klik <b>Lihat</b>.</div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const FIREBASE_DB_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json";
     const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json";
@@ -2603,7 +2636,6 @@
               <span class="absolute top-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-stone-400 border border-stone-900"></span>
               <span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-stone-400 border border-stone-900"></span>
               <h3 class="text-base sm:text-lg font-black uppercase text-stone-200 tracking-wide" style="text-shadow: 0 2px 0 #1c110a;">${pkg}</h3>
-              <!-- Rantai Silang & Gembok 3D -->
               <svg viewBox="0 0 240 54" class="w-full h-10 my-1 pointer-events-none" aria-hidden="true">
                 <line x1="12" y1="8" x2="228" y2="44" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
                 <line x1="12" y1="8" x2="228" y2="44" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
@@ -2644,6 +2676,126 @@
       showScreen('viewRegistration');
     }
 
+    function getAdminPackageShuffle(sub, pkg) {
+      try {
+        const stored = safeStorageGet('tka_pkg_shuffle_multi');
+        if (stored) {
+          const shuffles = JSON.parse(stored);
+          const normalizedPkg = pkg.toUpperCase();
+          if (shuffles[sub]) {
+            for (let k in shuffles[sub]) {
+              if (k.toUpperCase() === normalizedPkg) return !!shuffles[sub][k];
+            }
+          }
+        }
+      } catch (e) {}
+      return true;
+    }
+
+    function shuffleArrayCopy(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function shuffleQuestionOptions(q) {
+      const cloned = JSON.parse(JSON.stringify(q));
+      if ((cloned.type === 'PG' || cloned.type === 'MCMA') && Array.isArray(cloned.options) && cloned.options.length > 1) {
+        const indexed = cloned.options.map((opt, idx) => ({ opt, idx }));
+        const shuffled = shuffleArrayCopy(indexed);
+        cloned.options = shuffled.map(x => x.opt);
+        if (cloned.type === 'PG') {
+          cloned.correct = shuffled.findIndex(x => x.idx === q.correct);
+        } else if (cloned.type === 'MCMA' && Array.isArray(q.correct)) {
+          cloned.correct = q.correct
+            .map(origIdx => shuffled.findIndex(x => x.idx === origIdx))
+            .filter(v => v >= 0)
+            .sort((a, b) => a - b);
+        }
+      }
+      return cloned;
+    }
+
+    function extractPassageSnippetFromBindo(q) {
+      const txt = q.text || '';
+      const imgMatch = txt.match(/<img[^>]+src=['"](wacana_[^'"]+)['"][^>]*>/i);
+      if (imgMatch) {
+        return { key: 'IMG:' + imgMatch[1].toLowerCase(), html: imgMatch[0] };
+      }
+      const boldMatch = txt.match(/<b>([^<]{8,})<\/b>/i);
+      if (boldMatch) {
+        const title = boldMatch[1].trim();
+        const firstBr = txt.indexOf('<br>');
+        const lastDoubleBr = txt.lastIndexOf('<br><br>');
+        if (firstBr > -1 && lastDoubleBr > firstBr) {
+          return {
+            key: 'TXT:' + title.toLowerCase(),
+            html: txt.slice(firstBr + 4, lastDoubleBr)
+          };
+        }
+      }
+      return null;
+    }
+
+    function stripLeadingNumberPrefix(htmlText) {
+      return String(htmlText || '').replace(/^(\s*(?:<[^>]+>\s*)*)\d+\.\s*/, '$1');
+    }
+
+    function buildPreparedExamQuestions(subKey, pkgKey, rawQuestions) {
+      const shouldShuffle = getAdminPackageShuffle(subKey, pkgKey);
+      if (!shouldShuffle) {
+        return rawQuestions.map(q => JSON.parse(JSON.stringify(q)));
+      }
+
+      if (subKey === 'matematika') {
+        return shuffleArrayCopy(rawQuestions).map(q => {
+          const item = shuffleQuestionOptions(q);
+          item.text = stripLeadingNumberPrefix(item.text);
+          return item;
+        });
+      }
+
+      const blocks = [];
+      let currentBlock = [];
+      let activePassageHtml = null;
+
+      rawQuestions.forEach((q) => {
+        const passage = extractPassageSnippetFromBindo(q);
+        const refMatch = (q.text || '').match(/berdasarkan\s+(?:teks|cerita|drama|puisi|fabel|pengumuman|dongeng|bacaan)\s+(?:<b>)?["“]([^"”<]+)["”]/i);
+
+        if (passage) {
+          if (currentBlock.length > 0) blocks.push(currentBlock);
+          activePassageHtml = passage.html;
+          currentBlock = [{ raw: q, passageHtml: activePassageHtml }];
+        } else if (refMatch || (activePassageHtml && /pada\s+(?:teks|cerita|puisi|bacaan)\s+(?:tersebut|di\s+atas|sebelumnya)/i.test(q.text || ''))) {
+          currentBlock.push({ raw: q, passageHtml: activePassageHtml });
+        } else {
+          if (currentBlock.length > 0) blocks.push(currentBlock);
+          activePassageHtml = null;
+          currentBlock = [{ raw: q, passageHtml: null }];
+        }
+      });
+      if (currentBlock.length > 0) blocks.push(currentBlock);
+
+      const shuffledBlocks = shuffleArrayCopy(blocks);
+      const finalQuestions = [];
+      shuffledBlocks.forEach(blk => {
+        blk.forEach((entry, idxInBlock) => {
+          const item = shuffleQuestionOptions(entry.raw);
+          let cleanBody = stripLeadingNumberPrefix(item.text);
+          if (idxInBlock > 0 && entry.passageHtml && !cleanBody.includes(entry.passageHtml)) {
+            cleanBody = `<div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200/80 mb-3 text-xs sm:text-sm">${entry.passageHtml}</div>` + cleanBody;
+          }
+          item.text = cleanBody;
+          finalQuestions.push(item);
+        });
+      });
+      return finalQuestions;
+    }
+
     async function startExam(e) {
       if (e) e.preventDefault();
       await fetchCloudSettingsForStudent();
@@ -2682,7 +2834,11 @@
       fiveMinWarningPlayed = false;
       currentQuestionIdx = 0;
       timeRemaining = 75 * 60;
-      currentQuestions = [...DATABASE_SOAL[selectedSubject][currentPackageKey].questions];
+      currentQuestions = buildPreparedExamQuestions(
+        selectedSubject,
+        currentPackageKey,
+        DATABASE_SOAL[selectedSubject][currentPackageKey].questions
+      );
 
       playSoundEffect('click');
       await requestExamFullscreen();
@@ -2913,7 +3069,7 @@
       const detailAnswers = {};
 
       currentQuestions.forEach((q, idx) => {
-        const qNum = idx + 1;
+        const origNum = Number(q.id) || (idx + 1);
         const ans = userAnswers[q.id];
         let earned = 0;
 
@@ -2941,9 +3097,10 @@
         }
 
         totalRawScore += earned;
-        detailAnswers[qNum] = {
+        detailAnswers[origNum] = {
           qId: q.id,
-          topic: q.topic || `Indikator No. ${qNum}`,
+          displayPos: idx + 1,
+          topic: q.topic || `Indikator No. ${origNum}`,
           earned: earned,
           isCorrect: earned > 0
         };
@@ -3074,7 +3231,8 @@
       if (!container) return;
       container.innerHTML = '';
       currentQuestions.forEach((q, idx) => {
-        const det = lastExamDetailAnswers[idx + 1] || {};
+        const origNum = Number(q.id) || (idx + 1);
+        const det = lastExamDetailAnswers[origNum] || {};
         const isCorrect = det.isCorrect;
         const card = document.createElement('div');
         card.className = `bg-white rounded-2xl p-5 border shadow-xs space-y-2 ${isCorrect ? 'border-emerald-200' : 'border-rose-200'}`;
@@ -3117,6 +3275,95 @@
 
     function closeCertificateModal() {
       document.getElementById('certificateModal').classList.add('hidden');
+    }
+
+    function openProgressReportModal() {
+      const schSel = document.getElementById('raporSearchSchool');
+      if (schSel && schSel.children.length <= 1) {
+        LIST_SEKOLAH_MRANGGEN.forEach(sch => {
+          const o = document.createElement('option');
+          o.value = sch;
+          o.innerText = sch;
+          schSel.appendChild(o);
+        });
+      }
+      if (currentUser.name) {
+        const nmIn = document.getElementById('raporSearchName');
+        if (nmIn && !nmIn.value) nmIn.value = currentUser.name;
+      }
+      if (currentUser.school && schSel && !schSel.value) {
+        schSel.value = currentUser.school;
+      }
+      document.getElementById('progressReportModal').classList.remove('hidden');
+      if (document.getElementById('raporSearchName')?.value && schSel?.value) {
+        renderStudentProgressReport();
+      }
+    }
+
+    function closeProgressReportModal() {
+      document.getElementById('progressReportModal').classList.add('hidden');
+    }
+
+    function renderStudentProgressReport() {
+      const nameQuery = (document.getElementById('raporSearchName')?.value || '').trim().replace(/\s+/g, ' ').toUpperCase();
+      const schoolQuery = (document.getElementById('raporSearchSchool')?.value || '').trim().toUpperCase();
+      const container = document.getElementById('raporResultContent');
+      if (!container) return;
+
+      if (!nameQuery || !schoolQuery) {
+        showCustomToast("Masukkan nama lengkap dan pilih sekolah terlebih dahulu!");
+        return;
+      }
+
+      const records = cachedLeaderboardSubmissions.filter(s =>
+        (s.name || '').trim().replace(/\s+/g, ' ').toUpperCase() === nameQuery &&
+        (s.school || '').trim().toUpperCase() === schoolQuery
+      );
+
+      if (records.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs font-bold text-slate-500">Belum ditemukan riwayat nilai atas nama <b>${nameQuery}</b> di <b>${schoolQuery}</b>.</div>`;
+        return;
+      }
+
+      const renderSubjectCard = (subLabel, pkgOrder, colorHex) => {
+        const subItems = pkgOrder.map(pkg => {
+          const found = records.find(r =>
+            (r.subject || '').toLowerCase() === subLabel.toLowerCase() &&
+            (r.package || '').toLowerCase() === pkg.toLowerCase()
+          );
+          return { pkg, score: found ? getCleanLeaderboardScore(found) : null };
+        });
+        const completed = subItems.filter(x => x.score !== null);
+        const avg = completed.length > 0
+          ? (completed.reduce((a, b) => a + b.score, 0) / completed.length).toFixed(1)
+          : '-';
+
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-black text-slate-900">${subLabel}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-black text-teal-800">Rata-rata: ${avg}</span>
+            </div>
+            <div class="space-y-2">
+              ${subItems.map(it => `
+                <div class="flex items-center gap-2.5 text-xs">
+                  <span class="w-24 font-bold text-slate-700 shrink-0">${it.pkg}</span>
+                  <div class="flex-1 bg-slate-200/80 rounded-full h-3 overflow-hidden">
+                    <div class="${colorHex} h-3 rounded-full transition-all duration-500" style="width: ${it.score !== null ? Math.min(100, it.score) : 0}%"></div>
+                  </div>
+                  <span class="w-12 text-right font-black ${it.score !== null ? (it.score >= 70 ? 'text-emerald-700' : 'text-rose-600') : 'text-slate-400'}">
+                    ${it.score !== null ? it.score : '-'}
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      container.innerHTML =
+        renderSubjectCard('Matematika', ['Ujicoba', 'Paket 1', 'Paket 2', 'Paket 3', 'Paket 4', 'Paket 5'], 'bg-emerald-500') +
+        renderSubjectCard('Bahasa Indonesia', ['Try Out 1', 'Try Out 2', 'Try Out 3', 'Try Out 4', 'Try Out 5'], 'bg-purple-500');
     }
 
     document.addEventListener('visibilitychange', () => {
