@@ -22,6 +22,16 @@
       }
       body.mode-cert #adminCertificateModal > div { max-width: 100% !important; width: 100% !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
       body.mode-cert @page { size: landscape; margin: 8mm; }
+      body.mode-batch-cert #adminPortal, body.mode-batch-cert #adminCertificateModal { display: none !important; }
+      body.mode-batch-cert #batchCertificateContainer {
+        display: block !important; position: static !important; width: 100% !important;
+        background: white !important; padding: 0 !important; margin: 0 !important;
+      }
+      body.mode-batch-cert .batch-cert-page {
+        page-break-after: always; break-after: page; height: 100vh; display: flex; align-items: center; justify-content: center;
+      }
+      body.mode-batch-cert .batch-cert-page:last-child { page-break-after: auto; break-after: auto; }
+      body.mode-batch-cert @page { size: landscape; margin: 8mm; }
       body.mode-table #adminCertificateModal { display: none !important; }
       body.mode-table #adminPortal { display: block !important; width: 100% !important; max-width: 100% !important; }
       body.mode-table @page { size: landscape; margin: 10mm; }
@@ -77,9 +87,15 @@
 
     <!-- KONTROL KUNCI & TOKEN -->
     <div class="bg-white/95 p-6 rounded-3xl border border-teal-200/80 shadow-sm no-print">
-      <h3 class="text-sm font-extrabold text-slate-900 mb-4" id="lockSectionTitle">Kontrol Token & Akses Paket</h3>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3" id="adminLockControls"></div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <h3 class="text-sm font-extrabold text-slate-900" id="lockSectionTitle">Kontrol Token, Jadwal & Akses Paket</h3>
+        <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-xl border border-teal-100">⏰ Jadwal otomatis opsional (kosongkan jika manual)</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="adminLockControls"></div>
     </div>
+
+    <!-- KARTU STATISTIK RINGKAS (KPI) -->
+    <div id="adminKpiCards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 no-print"></div>
 
     <!-- PANEL PEMBERSIHAN DATA TESTING -->
     <div class="bg-rose-50/80 p-5 rounded-3xl border border-rose-200 shadow-sm no-print flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -139,6 +155,7 @@
             <button onclick="triggerPrintMode('RANKING')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">🖨️ Cetak Peringkat</button>
             <button onclick="triggerPrintMode('SCHOOL_ORDER')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition cursor-pointer">🖨️ Cetak Urutan SD</button>
             <button onclick="triggerPrintMode('SELECTED_SCHOOL')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-cyan-600 hover:bg-cyan-700 text-white shadow-sm transition cursor-pointer">🖨️ Cetak SD Terpilih</button>
+            <button onclick="printBatchCertificatesForSchool()" class="px-3.5 py-2 rounded-xl text-xs font-black bg-amber-500 hover:bg-amber-600 text-amber-950 shadow-sm transition cursor-pointer" title="Cetak semua piagam siswa lulus untuk sekolah yang dipilih">🏆 Cetak Piagam Kolektif</button>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -526,6 +543,9 @@
     </div>
   </div>
 
+  <!-- CONTAINER CETAK PIAGAM KOLEKTIF (BATCH PRINT) -->
+  <div id="batchCertificateContainer" class="hidden"></div>
+
   <script>
     const FIREBASE_DB_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json";
     const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json";
@@ -744,7 +764,7 @@
       matematika: { "Ujicoba": "123", "Paket 1": "MAT1", "Paket 2": "MAT2", "Paket 3": "MAT3", "Paket 4": "MAT4", "Paket 5": "MAT5" },
       indonesia: { "Try Out 1": "BINDO1", "Try Out 2": "BINDO2", "Try Out 3": "BINDO3", "Try Out 4": "BINDO4", "Try Out 5": "BINDO5" }
     };
-    let cachedCloudData = { status: DEFAULT_STATUS, tokens: DEFAULT_TOKENS };
+    let cachedCloudData = { status: DEFAULT_STATUS, tokens: DEFAULT_TOKENS, schedules: {} };
 
     function getNormalizedStatus(statusMap, sub, pkg) {
       if (!statusMap || !statusMap[sub]) return false;
@@ -808,21 +828,52 @@
       keys.forEach(pkg => {
         const isOpen = getNormalizedStatus(statusMap, currentAdminSubject, pkg);
         const tokenVal = getNormalizedToken(tokenMap, currentAdminSubject, pkg);
+        const sched = (cachedCloudData.schedules && cachedCloudData.schedules[currentAdminSubject] && cachedCloudData.schedules[currentAdminSubject][pkg]) || { start: '', end: '' };
         const box = document.createElement('div');
-        box.className = `p-3.5 rounded-2xl border text-center transition ${isOpen ? 'bg-blue-50 border-blue-200' : 'bg-amber-50 border-amber-200'}`;
+        box.className = `p-3.5 rounded-2xl border text-center transition ${isOpen ? 'bg-blue-50/80 border-blue-200' : 'bg-amber-50/80 border-amber-200'}`;
         box.innerHTML = `
-          <div class="flex items-center justify-between mb-1">
+          <div class="flex items-center justify-between mb-1.5">
             <span class="font-black text-xs ${isOpen ? 'text-blue-900' : 'text-amber-950'}">${pkg}</span>
-            <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded ${isOpen ? 'bg-blue-200 text-blue-950' : 'bg-amber-200 text-amber-950'}">${isOpen ? 'Buka' : 'Kunci'}</span>
+            <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${isOpen ? 'bg-blue-200 text-blue-950' : 'bg-amber-200 text-amber-950'}">${isOpen ? '🟢 Terbuka' : '🔒 Terkunci'}</span>
           </div>
-          <div class="mb-2 text-left">
-            <label class="block text-[9px] font-extrabold uppercase text-slate-500 mb-0.5">Token Akses:</label>
-            <input type="text" value="${tokenVal}" class="w-full px-2 py-1 text-xs font-mono font-black uppercase rounded-lg border border-slate-300 outline-none text-center bg-white" onchange="updateToken('${pkg}', this.value)">
+          <div class="grid grid-cols-2 gap-1.5 mb-2 text-left">
+            <div>
+              <label class="block text-[9px] font-extrabold uppercase text-slate-500 mb-0.5">Token Akses:</label>
+              <input type="text" value="${tokenVal}" class="w-full px-2 py-1 text-xs font-mono font-black uppercase rounded-lg border border-slate-300 outline-none text-center bg-white" onchange="updateToken('${pkg}', this.value)">
+            </div>
+            <div>
+              <label class="block text-[9px] font-extrabold uppercase text-slate-500 mb-0.5">Aksi Manual:</label>
+              <button onclick="toggleLock('${pkg}')" class="w-full py-1 px-2 rounded-lg text-xs font-black transition cursor-pointer ${isOpen ? 'bg-amber-500 hover:bg-amber-600 text-amber-950' : 'bg-blue-600 hover:bg-blue-700 text-white'}">${isOpen ? 'Kunci Sekarang' : 'Buka Sekarang'}</button>
+            </div>
           </div>
-          <button onclick="toggleLock('${pkg}')" class="w-full py-1.5 px-2 rounded-xl text-xs font-black transition cursor-pointer ${isOpen ? 'bg-amber-500 text-amber-950' : 'bg-blue-600 text-white'}">${isOpen ? 'Kunci' : 'Buka'}</button>
+          <div class="grid grid-cols-2 gap-1.5 text-left pt-1.5 border-t border-slate-200/70">
+            <div>
+              <label class="block text-[8px] font-bold uppercase text-slate-500">Jam Buka Otomatis:</label>
+              <input type="time" value="${sched.start || ''}" onchange="updateSchedule('${pkg}', 'start', this.value)" class="w-full px-1.5 py-0.5 text-[11px] font-bold rounded border border-slate-300 bg-white">
+            </div>
+            <div>
+              <label class="block text-[8px] font-bold uppercase text-slate-500">Jam Tutup Otomatis:</label>
+              <input type="time" value="${sched.end || ''}" onchange="updateSchedule('${pkg}', 'end', this.value)" class="w-full px-1.5 py-0.5 text-[11px] font-bold rounded border border-slate-300 bg-white">
+            </div>
+          </div>
         `;
         container.appendChild(box);
       });
+    }
+    async function updateSchedule(pkg, field, val) {
+      try {
+        if (!cachedCloudData.schedules) cachedCloudData.schedules = {};
+        if (!cachedCloudData.schedules[currentAdminSubject]) cachedCloudData.schedules[currentAdminSubject] = {};
+        if (!cachedCloudData.schedules[currentAdminSubject][pkg]) cachedCloudData.schedules[currentAdminSubject][pkg] = { start: '', end: '' };
+        cachedCloudData.schedules[currentAdminSubject][pkg][field] = val;
+        await fetch(FIREBASE_SETTINGS_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(cachedCloudData)
+        });
+      } catch (e) {
+        alert("Gagal menyimpan jadwal otomatis ke cloud.");
+      }
     }
     async function toggleLock(pkg) {
       try {
@@ -1024,11 +1075,49 @@
       }
     }
     function renderAdminDashboard() {
+      updateAdminKpiCards();
       if (currentViewMode === 'students') renderAdminTable();
       else if (currentViewMode === 'schools') renderSchoolRankingTable();
       else if (currentViewMode === 'districts') renderDistrictComparison();
       else if (currentViewMode === 'analysis') renderItemAnalysisTable();
       else if (currentViewMode === 'cheats') renderCheatTable();
+    }
+    function updateAdminKpiCards() {
+      const container = document.getElementById('adminKpiCards');
+      if (!container) return;
+      const targetSub = currentAdminSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
+      let data = globalSubmissions.filter(s => s.subject && s.subject.toLowerCase() === targetSub.toLowerCase());
+      if (selectedPackageFilter !== 'ALL') {
+        data = data.filter(s => (s.package || '').toLowerCase() === selectedPackageFilter.toLowerCase());
+      }
+      const total = data.length;
+      const passed = data.filter(s => getNormalizedScore(s) >= 70).length;
+      const passRate = total > 0 ? ((passed / total) * 100).toFixed(1) : '0.0';
+      const avgScore = total > 0 ? (data.reduce((acc, s) => acc + getNormalizedScore(s), 0) / total).toFixed(1) : '0.0';
+      const maxScore = total > 0 ? Math.max(...data.map(s => getNormalizedScore(s))) : 0;
+
+      container.innerHTML = `
+        <div class="bg-white/95 p-4 rounded-2xl border border-teal-200/80 shadow-xs">
+          <span class="block text-[10px] font-black uppercase text-teal-700">Total Peserta (${targetSub})</span>
+          <span class="text-2xl font-black text-slate-900 mt-0.5 block">${total} <span class="text-xs font-bold text-slate-500">Siswa</span></span>
+          <span class="text-[10px] font-semibold text-slate-500">${selectedPackageFilter === 'ALL' ? 'Semua Paket' : selectedPackageFilter}</span>
+        </div>
+        <div class="bg-white/95 p-4 rounded-2xl border border-emerald-200/80 shadow-xs">
+          <span class="block text-[10px] font-black uppercase text-emerald-700">Tingkat Kelulusan (≥70)</span>
+          <span class="text-2xl font-black text-emerald-700 mt-0.5 block">${passRate}%</span>
+          <span class="text-[10px] font-semibold text-slate-500">${passed} Lulus • ${total - passed} Remedial</span>
+        </div>
+        <div class="bg-white/95 p-4 rounded-2xl border border-sky-200/80 shadow-xs">
+          <span class="block text-[10px] font-black uppercase text-sky-700">Nilai Rata-Rata</span>
+          <span class="text-2xl font-black text-sky-800 mt-0.5 block">${avgScore}</span>
+          <span class="text-[10px] font-semibold text-slate-500">Skala Maksimal 100</span>
+        </div>
+        <div class="bg-white/95 p-4 rounded-2xl border border-amber-200/80 shadow-xs">
+          <span class="block text-[10px] font-black uppercase text-amber-700">Nilai Tertinggi</span>
+          <span class="text-2xl font-black text-amber-700 mt-0.5 block">${maxScore}</span>
+          <span class="text-[10px] font-semibold text-slate-500">Capaian Puncak Peserta</span>
+        </div>
+      `;
     }
     function getNormalizedScore(s) {
       let score = Number(s.finalScore);
@@ -1067,6 +1156,7 @@
 
       const tbody = document.getElementById('adminTableBody');
       tbody.innerHTML = '';
+      updateAdminKpiCards();
       if (data.length === 0) {
         tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400 font-medium">Belum ada data nilai. Silakan klik "🔄 Ambil Data Cloud" di atas.</td></tr>`;
         return;
@@ -1792,6 +1882,95 @@
     function closeAdminCertificateModal() {
       document.body.classList.remove('mode-cert');
       document.getElementById('adminCertificateModal').classList.add('hidden');
+    }
+    function printBatchCertificatesForSchool() {
+      const schFilter = document.getElementById('adminFilterSchool').value;
+      if (!schFilter) {
+        alert('Silakan pilih satu nama sekolah terlebih dahulu pada dropdown "Semua Sekolah" di bawah tombol cetak sebelum mencetak Piagam Kolektif!');
+        document.getElementById('adminFilterSchool').focus();
+        return;
+      }
+      const targetSub = currentAdminSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
+      let eligible = globalSubmissions.filter(s =>
+        s.subject && s.subject.toLowerCase() === targetSub.toLowerCase() &&
+        s.school === schFilter &&
+        getNormalizedScore(s) >= 70
+      );
+      if (selectedPackageFilter !== 'ALL') {
+        eligible = eligible.filter(s => (s.package || '').toLowerCase() === selectedPackageFilter.toLowerCase());
+      }
+      if (eligible.length === 0) {
+        alert(`Tidak ada siswa yang lulus (Nilai ≥ 70) di ${schFilter} untuk filter mapel & paket ini.`);
+        return;
+      }
+      eligible.sort((a, b) => getNormalizedScore(b) - getNormalizedScore(a));
+
+      const batchContainer = document.getElementById('batchCertificateContainer');
+      batchContainer.innerHTML = eligible.map((s, idx) => {
+        const score = getNormalizedScore(s);
+        let predikat = "BAIK / LULUS";
+        if (score >= 90) predikat = "SANGAT MEMUASKAN / DENGAN PUJIAN";
+        else if (score >= 80) predikat = "SANGAT BAIK";
+        const certNo = `No: 400.3.11.1/TKA-MRG/2026/${1001 + idx}`;
+        return `
+          <div class="batch-cert-page">
+            <div class="w-full max-w-4xl mx-auto p-8 border-8 border-double border-amber-500 bg-gradient-to-b from-amber-50/40 via-white to-amber-50/40 rounded-xl text-center text-slate-900">
+              <div class="text-center space-y-1 mb-4">
+                <p class="text-xs font-extrabold uppercase tracking-widest text-teal-800">KORWIL BIDDIKBUD KECAMATAN MRANGGEN</p>
+                <h2 class="font-cinzel text-3xl font-extrabold text-amber-700 tracking-wider">PIAGAM PENGHARGAAN</h2>
+                <p class="text-xs font-mono text-slate-500">${certNo}</p>
+              </div>
+              <p class="text-xs text-slate-600 mb-2 font-medium">Diberikan dengan penuh apresiasi kepada:</p>
+              <h3 class="text-2xl font-black text-slate-900 tracking-tight underline decoration-amber-500 decoration-2 underline-offset-8 mb-3">${(s.name || '').toUpperCase()}</h3>
+              <p class="text-sm font-bold text-slate-700 mb-4">${(s.school || '').toUpperCase()}</p>
+              <p class="text-xs max-w-2xl mx-auto text-slate-700 leading-relaxed mb-6 font-medium">
+                Atas keberhasilan menyelesaikan Simulasi Ujian Tes Kemampuan Akademik (TKA) Kelas VI pada mata pelajaran <b>${s.subject || targetSub}</b> (<span>${s.package || 'Paket 1'}</span>) dengan capaian nilai:
+              </p>
+              <div class="inline-flex items-center gap-4 px-6 py-2 bg-amber-100/80 border-2 border-amber-400 rounded-2xl mb-8">
+                <div>
+                  <span class="block text-[10px] font-black uppercase text-amber-800">NILAI AKHIR</span>
+                  <span class="text-3xl font-black text-amber-900">${score}</span>
+                </div>
+                <div class="w-px h-8 bg-amber-300"></div>
+                <div>
+                  <span class="block text-[10px] font-black uppercase text-amber-800">PREDIKAT</span>
+                  <span class="text-xs font-black text-emerald-800">${predikat}</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-8 px-6 text-left text-slate-900 pt-2">
+                <div class="space-y-0.5">
+                  <p class="text-xs text-slate-800">Mengetahui</p>
+                  <p class="text-xs text-slate-800">Korwil Biddikbud Kec. Mranggen</p>
+                  <div class="h-16 flex items-center py-1 font-bold text-blue-700 italic text-sm">[TTD]</div>
+                  <div>
+                    <p class="font-black text-xs text-slate-900">Sunarto, S.Pd., M.Pd.</p>
+                    <p class="font-bold text-slate-800 text-[11px]">NIP 196709151991031010</p>
+                  </div>
+                </div>
+                <div class="space-y-0.5">
+                  <p class="text-xs text-slate-800">Ketua</p>
+                  <p class="text-xs text-slate-800">Sie Keguruan,</p>
+                  <div class="h-16 flex items-center py-1 font-bold text-slate-900 italic text-sm">[TTD & Stempel]</div>
+                  <div>
+                    <p class="font-black text-xs text-slate-900">Karyono, S.Pd., M.Pd.</p>
+                    <p class="font-bold text-slate-800 text-[11px]">NIP 19721112 1998031011</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 pt-2 border-t border-amber-200 text-[10px] text-slate-400 text-center">
+                Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.body.classList.remove('mode-table', 'mode-cert');
+      document.body.classList.add('mode-batch-cert');
+      setTimeout(() => {
+        window.print();
+        document.body.classList.remove('mode-batch-cert');
+      }, 300);
     }
     function triggerPrintMode(type) {
       document.body.classList.remove('mode-cert');
