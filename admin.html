@@ -6,6 +6,7 @@
   <meta name="google" content="notranslate">
   <title>Admin & Rekapitulasi TKA - Demak</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -82,6 +83,7 @@
         <button onclick="openQrTokenModal()" class="px-3.5 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl transition flex items-center gap-1.5 shadow-sm cursor-pointer">📱 QR Code & Kartu Token</button>
         <button onclick="syncOnlineData()" id="btnSync" class="px-3.5 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs rounded-xl transition flex items-center gap-1.5 shadow-sm cursor-pointer">🔄 Ambil Data Cloud</button>
         <button onclick="cleanCloudDuplicates()" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-amber-950 font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer" title="Hapus permanen data nama ganda lama di Firebase">🧹 Bersihkan Duplikat</button>
+        <button onclick="exportToExcel()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer" title="Unduh file Excel (.xlsx) rapi dengan sheet terpisah per kecamatan">📥 Export Excel (.xlsx)</button>
         <button onclick="exportToCSV()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">📊 Export CSV</button>
         <button onclick="logoutAdmin()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs rounded-xl transition cursor-pointer">Keluar</button>
       </div>
@@ -2473,88 +2475,89 @@
         return `
           <div class="batch-cert-page">
             <div class="w-full max-w-4xl mx-auto p-8 border-8 border-double border-amber-500 bg-gradient-to-b from-amber-50/40 via-white to-amber-50/40 rounded-xl text-center text-slate-900">
-              <div class="text-center space-y-1 mb-4">
-                <p class="text-xs font-extrabold uppercase tracking-widest text-teal-800">KORWIL BIDDIKBUD KECAMATAN MRANGGEN</p>
-                <h2 class="font-cinzel text-3xl font-extrabold text-amber-700 tracking-wider">PIAGAM PENGHARGAAN</h2>
-                <p class="text-xs font-mono text-slate-500">${certNo}</p>
-              </div>
-              <p class="text-xs text-slate-600 mb-2 font-medium">Diberikan dengan penuh apresiasi kepada:</p>
-              <h3 class="text-2xl font-black text-slate-900 tracking-tight underline decoration-amber-500 decoration-2 underline-offset-8 mb-3">${(s.name || '').toUpperCase()}</h3>
-              <p class="text-sm font-bold text-slate-700 mb-4">${(s.school || '').toUpperCase()}</p>
-              <p class="text-xs max-w-2xl mx-auto text-slate-700 leading-relaxed mb-6 font-medium">
-                Atas keberhasilan menyelesaikan Simulasi Ujian Tes Kemampuan Akademik (TKA) Kelas VI pada mata pelajaran <b>${s.subject || targetSub}</b> (<span>${s.package || 'Paket 1'}</span>) dengan capaian nilai:
-              </p>
-              <div class="inline-flex items-center gap-4 px-6 py-2 bg-amber-100/80 border-2 border-amber-400 rounded-2xl mb-8">
-                <div>
-                  <span class="block text-[10px] font-black uppercase text-amber-800">NILAI AKHIR</span>
-                  <span class="text-3xl font-black text-amber-900">${score}</span>
-                </div>
-                <div class="w-px h-8 bg-amber-300"></div>
-                <div>
-                  <span class="block text-[10px] font-black uppercase text-amber-800">PREDIKAT</span>
-                  <span class="text-xs font-black text-emerald-800">${predikat}</span>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-8 px-6 text-left text-slate-900 pt-2">
-                <div class="space-y-0.5">
-                  <p class="text-xs text-slate-800">Mengetahui</p>
-                  <p class="text-xs text-slate-800">Korwil Biddikbud Kec. Mranggen</p>
-                  <div class="h-16 flex items-center py-1 font-bold text-blue-700 italic text-sm">[TTD]</div>
-                  <div>
-                    <p class="font-black text-xs text-slate-900">Sunarto, S.Pd., M.Pd.</p>
-                    <p class="font-bold text-slate-800 text-[11px]">NIP 196709151991031010</p>
-                  </div>
-                </div>
-                <div class="space-y-0.5">
-                  <p class="text-xs text-slate-800">Ketua</p>
-                  <p class="text-xs text-slate-800">Sie Keguruan,</p>
-                  <div class="h-16 flex items-center py-1 font-bold text-slate-900 italic text-sm">[TTD & Stempel]</div>
-                  <div>
-                    <p class="font-black text-xs text-slate-900">Karyono, S.Pd., M.Pd.</p>
-                    <p class="font-bold text-slate-800 text-[11px]">NIP 19721112 1998031011</p>
-                  </div>
-                </div>
-              </div>
-              <div class="mt-6 pt-2 border-t border-amber-200 text-[10px] text-slate-400 text-center">
-                Created by Muhammad Imam Suwiji. © 2026 Sie Keguruan Korwil Mranggen. All rights reserved.
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      document.body.classList.remove('mode-table', 'mode-cert');
-      document.body.classList.add('mode-batch-cert');
-      setTimeout(() => {
-        window.print();
-        document.body.classList.remove('mode-batch-cert');
-      }, 300);
-    }
-    function triggerPrintMode(type) {
-      document.body.classList.remove('mode-cert');
-      document.body.classList.add('mode-table');
-      currentPrintSortMode = type;
-      if (type === 'RANKING') {
-        document.getElementById('adminFilterSchool').value = '';
-        renderAdminTable();
-      } else if (type === 'SCHOOL_ORDER') {
-        document.getElementById('adminFilterSchool').value = '';
-        renderAdminTable();
-      } else if (type === 'SELECTED_SCHOOL') {
-        renderAdminTable();
+    function exportToExcel() {
+      if (globalSubmissions.length === 0) {
+        alert('Data kosong! Silakan klik "🔄 Ambil Data Cloud" terlebih dahulu.');
+        return;
       }
-      
-      const targetSubName = currentAdminSubject === 'matematika' ? 'MATEMATIKA' : 'BAHASA INDONESIA';
-      const pkgText = selectedPackageFilter === 'ALL' ? 'SEMUA PAKET' : selectedPackageFilter.toUpperCase();
-      const schoolVal = document.getElementById('adminFilterSchool').value || 'SEMUA SEKOLAH (MRANGGEN, SAYUNG, DEMPET & GAJAH)';
-      
-      const options = { day: 'numeric', month: 'long', year: 'numeric' };
-      const todayFormatted = new Date().toLocaleDateString('id-ID', options);
-      document.getElementById('printDatePlace').innerText = `Demak, ${todayFormatted}`;
-      document.getElementById('printReportTitle').innerText = `REKAPITULASI HASIL TRYOUT TKA ${targetSubName} - ${schoolVal}`;
-      document.getElementById('printReportSubtitle').innerText = `Paket: ${pkgText} • Tahun Pelajaran 2026`;
-      setTimeout(() => window.print(), 250);
+      if (typeof XLSX === 'undefined') {
+        alert('Pustaka Excel sedang dimuat, silakan coba beberapa detik lagi atau gunakan Export CSV.');
+        return;
+      }
+
+      const targetSub = currentAdminSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
+      let filtered = globalSubmissions.filter(s => s.subject && s.subject.toLowerCase() === targetSub.toLowerCase());
+      if (selectedPackageFilter !== 'ALL') {
+        filtered = filtered.filter(s => (s.package || '').toLowerCase() === selectedPackageFilter.toLowerCase());
+      }
+      if (filtered.length === 0) {
+        alert(`Belum ada data peserta untuk ${targetSub} (${selectedPackageFilter === 'ALL' ? 'Semua Paket' : selectedPackageFilter}).`);
+        return;
+      }
+
+      const wb = XLSX.utils.book_new();
+
+      const buildStudentSheetRows = (list) => {
+        const sorted = [...list].sort((a, b) => {
+          const cmpSch = (a.school || '').localeCompare(b.school || '');
+          if (cmpSch !== 0) return cmpSch;
+          return getNormalizedScore(b) - getNormalizedScore(a);
+        });
+        return sorted.map((s, idx) => {
+          const score = getNormalizedScore(s);
+          return {
+            'No': idx + 1,
+            'Nama Lengkap Siswa': s.name || '-',
+            'Asal Sekolah (SD/MI)': s.school || '-',
+            'Kecamatan': getSchoolDistrict(s.school),
+            'Kelas': s.className || 'VI',
+            'No. Absen': s.absen || '-',
+            'Mata Pelajaran': s.subject || targetSub,
+            'Paket Soal': s.package || '-',
+            'Skor Benar': Number(s.rawScore) || 0,
+            'Nilai Akhir (100)': score,
+            'Status': s.status || (score >= 70 ? 'Lulus' : 'Remedial'),
+            'Durasi (Menit)': Number(s.durationMinutes) || '-'
+          };
+        });
+      };
+
+      // Sheet 1: Rekap Peringkat Sekolah
+      const schoolMap = {};
+      filtered.forEach(s => {
+        const sch = s.school || 'Tanpa Sekolah';
+        if (!schoolMap[sch]) schoolMap[sch] = { district: getSchoolDistrict(sch), students: new Set(), total: 0, count: 0 };
+        schoolMap[sch].students.add((s.name || '').trim().toUpperCase());
+        schoolMap[sch].total += getNormalizedScore(s);
+        schoolMap[sch].count += 1;
+      });
+      const schoolRows = Object.entries(schoolMap)
+        .map(([sch, st]) => ({
+          'Nama Sekolah (SD/MI)': sch,
+          'Kecamatan': st.district,
+          'Jumlah Peserta': st.students.size,
+          'Rata-rata Nilai': Number((st.total / st.count).toFixed(2))
+        }))
+        .sort((a, b) => b['Rata-rata Nilai'] - a['Rata-rata Nilai'])
+        .map((r, i) => ({ 'Peringkat': i + 1, ...r }));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(schoolRows), 'Peringkat Sekolah');
+
+      // Sheet 2 - 5: Per Kecamatan
+      ['MRANGGEN', 'SAYUNG', 'DEMPET', 'GAJAH'].forEach(dist => {
+        const distList = filtered.filter(s => getSchoolDistrict(s.school) === dist);
+        const rows = distList.length > 0
+          ? buildStudentSheetRows(distList)
+          : [{ 'Keterangan': `Belum ada data peserta dari Kecamatan ${dist}` }];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), `Kec. ${dist}`);
+      });
+
+      // Sheet 6: Semua Data Gabungan
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(buildStudentSheetRows(filtered)), 'Semua Peserta');
+
+      const pkgSlug = selectedPackageFilter === 'ALL' ? 'Semua_Paket' : selectedPackageFilter.replace(/\s+/g, '_');
+      XLSX.writeFile(wb, `Rekap_TKA_${targetSub.replace(/\s+/g, '_')}_${pkgSlug}.xlsx`);
     }
+
     function exportToCSV() {
       if (globalSubmissions.length === 0) { alert('Data kosong!'); return; }
       let csv = 'Peringkat,Mapel,Paket,Nama Siswa,Asal Sekolah,Skor Mentah,Nilai Akhir,Status\n';
