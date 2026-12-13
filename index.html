@@ -143,6 +143,20 @@
     #questionContent img, #optionsContainer img { cursor: zoom-in; transition: transform 0.15s ease; }
     #questionContent img:hover, #optionsContainer img:hover { transform: scale(1.01); }
 
+    @keyframes portalMarqueeScroll {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .portal-marquee-track {
+      display: inline-block;
+      white-space: nowrap;
+      padding-left: 100%;
+      animation: portalMarqueeScroll 22s linear infinite;
+    }
+    .portal-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
     @media print {
       body { background: white !important; background-image: none !important; }
       body::before { display: none !important; }
@@ -202,6 +216,16 @@
   <!-- CONTAINER UTAMA -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
     
+    <!-- PITA PENGUMUMAN LIVE DARI ADMIN (RUNNING TEXT) -->
+    <div id="liveAnnouncementBar" class="max-w-4xl mx-auto w-full mb-4 bg-gradient-to-r from-indigo-600 via-sky-600 to-teal-600 text-white px-3.5 py-2.5 rounded-2xl shadow-lg border border-white/30 flex items-center gap-2.5 overflow-hidden no-print">
+      <span class="px-2.5 py-0.5 rounded-lg bg-amber-400 text-amber-950 font-black text-[10px] uppercase shrink-0 shadow-xs">📢 INFO</span>
+      <div class="flex-1 overflow-hidden relative">
+        <span id="liveAnnouncementText" class="portal-marquee-track text-xs sm:text-sm font-bold tracking-wide">
+          Selamat datang di Portal Simulasi Tryout TKA Kelas VI SD/MI Kabupaten Demak • Pilih mata pelajaran dan masukkan token sesuai arahan pengawas ruang!
+        </span>
+      </div>
+    </div>
+
     <!-- SCREEN 0: PILIH MATA PELAJARAN -->
     <div id="viewSubjects" class="max-w-4xl mx-auto w-full text-center py-4 sm:py-6">
       <div class="flex flex-col items-center mb-5 sm:mb-7">
@@ -385,31 +409,12 @@
         </div>
       </div>
 
-      <!-- PAPAN PERINGKAT TOP 10 SISWA (LEADERBOARD) -->
-      <div class="max-w-3xl mx-auto mb-6 bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 shadow-xl border border-teal-100 text-left">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5 mb-4">
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg shadow-inner">🏆</span>
-            <div>
-              <h3 class="text-sm sm:text-base font-black text-slate-900">Papan Peringkat Top 10 Siswa</h3>
-              <p class="text-[11px] font-semibold text-slate-500">Peraih nilai tertinggi simulasi TKA Kelas VI</p>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="openProgressReportModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs transition cursor-pointer shadow-xs">📈 Rapor Perkembanganku</button>
-            <select id="lbSubjectFilter" onchange="onLeaderboardSubjectChange()" class="px-2.5 py-1.5 rounded-xl border border-teal-200 bg-teal-50/80 text-teal-900 font-bold text-xs outline-none cursor-pointer">
-              <option value="Matematika">📐 Matematika</option>
-              <option value="Bahasa Indonesia">📖 Bahasa Indonesia</option>
-            </select>
-            <select id="lbPackageFilter" onchange="renderLeaderboard()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 font-bold text-xs outline-none cursor-pointer">
-              <option value="ALL">Semua Paket</option>
-            </select>
-            <button type="button" onclick="loadLeaderboardData(true)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer" title="Segarkan Peringkat">🔄</button>
-          </div>
-        </div>
-        <div id="leaderboardContainer" class="space-y-2 max-h-72 overflow-y-auto pr-1 custom-scrollbar">
-          <div class="text-center py-6 text-xs font-semibold text-slate-400">Memuat peringkat siswa...</div>
-        </div>
+      <!-- TOMBOL BUKU RAPOR PERKEMBANGAN SISWA -->
+      <div class="max-w-md mx-auto mb-6">
+        <button type="button" onclick="openProgressReportModal()" class="w-full py-3.5 px-5 rounded-2xl bg-white/95 hover:bg-white text-indigo-950 font-black text-xs sm:text-sm shadow-lg border-2 border-indigo-200 transition flex items-center justify-center gap-2.5 cursor-pointer">
+          <span class="text-lg">📈</span>
+          <span>Lihat Grafik Rapor Perkembanganku</span>
+        </button>
       </div>
 
       <div class="pt-4 text-xs font-bold text-slate-500 text-center no-print">
@@ -2374,15 +2379,12 @@
           if (data.tokens) safeStorageSet('tka_pkg_tokens_multi', JSON.stringify(data.tokens));
           if (data.schedules) safeStorageSet('tka_pkg_schedules_multi', JSON.stringify(data.schedules));
           if (data.shuffle) safeStorageSet('tka_pkg_shuffle_multi', JSON.stringify(data.shuffle));
-          const annBar = document.getElementById('liveAnnouncementBar');
           const annText = document.getElementById('liveAnnouncementText');
-          if (annBar && annText) {
-            if (data.announcement && String(data.announcement).trim().length > 0) {
-              annText.innerText = String(data.announcement).trim();
-              annBar.classList.remove('hidden');
-            } else {
-              annBar.classList.add('hidden');
-            }
+          if (annText) {
+            const customMsg = data.announcement ? String(data.announcement).trim() : '';
+            annText.innerText = customMsg.length > 0
+              ? customMsg
+              : 'Selamat datang di Portal Simulasi Tryout TKA Kelas VI SD/MI Kabupaten Demak • Pilih mata pelajaran dan masukkan token sesuai arahan pengawas ruang!';
           }
         }
       } catch (e) {}
@@ -3155,11 +3157,11 @@
         }, { once: true });
       }
       populateSchoolDropdown();
-      onLeaderboardSubjectChange();
       flushPendingUploads(false);
       loadLeaderboardData(false);
       checkActiveExamSession();
       fetchCloudSettingsForStudent();
+      setInterval(fetchCloudSettingsForStudent, 30000);
     });
   </script>
 </body>
