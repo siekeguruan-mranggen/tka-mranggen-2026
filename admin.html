@@ -94,11 +94,26 @@
       <button onclick="switchAdminSubject('indonesia')" id="btnSubIndo" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Bahasa Indonesia</button>
     </div>
 
+    <!-- PANEL PENGUMUMAN LIVE KE PORTAL SISWA -->
+    <div class="bg-gradient-to-r from-indigo-50 via-sky-50 to-teal-50 p-5 rounded-3xl border border-indigo-200/80 shadow-sm no-print space-y-2.5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="text-xs font-black uppercase tracking-wider text-indigo-950">📢 Pengumuman Live ke Portal Siswa</h3>
+          <p class="text-[11px] text-slate-600">Teks ini akan langsung muncul di bagian atas halaman Portal Siswa secara real-time (kosongkan untuk menyembunyikan).</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="saveLiveAnnouncement()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl shadow-xs transition cursor-pointer">💾 Tayangkan Pengumuman</button>
+          <button type="button" onclick="clearLiveAnnouncement()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl border border-slate-300 transition cursor-pointer">Hapus</button>
+        </div>
+      </div>
+      <input type="text" id="adminAnnouncementInput" placeholder="Contoh: Sesi 1 dimulai pukul 08.00 WIB. Gunakan token sesuai instruksi pengawas ruang..." class="w-full px-4 py-2.5 rounded-xl border border-indigo-200 bg-white text-xs font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500">
+    </div>
+
     <!-- KONTROL KUNCI & TOKEN (TEMA PAPAN KAYU PETUALANGAN) -->
     <div class="bg-white/95 p-6 rounded-3xl border border-teal-200/80 shadow-sm no-print">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <h3 class="text-sm font-extrabold text-slate-900" id="lockSectionTitle">Kontrol Token, Jadwal & Akses Paket</h3>
-        <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-xl border border-teal-100">⏰ Jadwal otomatis opsional (kosongkan jika manual)</span>
+        <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-xl border border-teal-100">🔀 Mode Acak: Bahasa Indonesia otomatis mengacak per blok wacana</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="adminLockControls"></div>
     </div>
@@ -913,13 +928,27 @@
       matematika: { "Ujicoba": "123", "Paket 1": "MAT1", "Paket 2": "MAT2", "Paket 3": "MAT3", "Paket 4": "MAT4", "Paket 5": "MAT5" },
       indonesia: { "Try Out 1": "BINDO1", "Try Out 2": "BINDO2", "Try Out 3": "BINDO3", "Try Out 4": "BINDO4", "Try Out 5": "BINDO5" }
     };
-    let cachedCloudData = { status: DEFAULT_STATUS, tokens: DEFAULT_TOKENS, schedules: {} };
+    const DEFAULT_SHUFFLE = {
+      matematika: { "Ujicoba": false, "Paket 1": true, "Paket 2": true, "Paket 3": true, "Paket 4": true, "Paket 5": true },
+      indonesia: { "Try Out 1": true, "Try Out 2": true, "Try Out 3": true, "Try Out 4": true, "Try Out 5": true }
+    };
+    let cachedCloudData = { status: DEFAULT_STATUS, tokens: DEFAULT_TOKENS, schedules: {}, shuffle: DEFAULT_SHUFFLE, announcement: "" };
 
     function getNormalizedStatus(statusMap, sub, pkg) {
       if (!statusMap || !statusMap[sub]) return false;
       const target = pkg.toUpperCase();
       for (const k in statusMap[sub]) {
         if (k.toUpperCase() === target) return !!statusMap[sub][k];
+      }
+      return false;
+    }
+
+    function getNormalizedShuffle(shuffleMap, sub, pkg) {
+      const map = shuffleMap || DEFAULT_SHUFFLE;
+      if (!map[sub]) return false;
+      const target = pkg.toUpperCase();
+      for (const k in map[sub]) {
+        if (k.toUpperCase() === target) return !!map[sub][k];
       }
       return false;
     }
@@ -963,9 +992,101 @@
         const res = await fetch(FIREBASE_SETTINGS_URL + "?t=" + new Date().getTime());
         const data = await res.json();
         if (data) cachedCloudData = data;
+        const annInput = document.getElementById('adminAnnouncementInput');
+        if (annInput) annInput.value = cachedCloudData.announcement || '';
         renderAdminLockControls(cachedCloudData.status, cachedCloudData.tokens);
       } catch (e) {
         renderAdminLockControls(DEFAULT_STATUS, DEFAULT_TOKENS);
+      }
+    }
+
+    async function saveLiveAnnouncement() {
+      const val = (document.getElementById('adminAnnouncementInput')?.value || '').trim();
+      try {
+        cachedCloudData.announcement = val;
+        await fetch(FIREBASE_SETTINGS_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(cachedCloudData)
+        });
+        alert(val ? '✅ Pengumuman berhasil ditayangkan di Portal Siswa!' : '✅ Pengumuman berhasil dikosongkan.');
+      } catch (e) {
+        alert('Gagal menyimpan pengumuman ke cloud.');
+      }
+    }
+
+    async function clearLiveAnnouncement() {
+      const annInput = document.getElementById('adminAnnouncementInput');
+      if (annInput) annInput.value = '';
+      await saveLiveAnnouncement();
+    }
+
+    function renderAdminLockControls(statusMap, tokenMap) {
+      statusMap = statusMap || DEFAULT_STATUS;
+      tokenMap = tokenMap || DEFAULT_TOKENS;
+      const container = document.getElementById('adminLockControls');
+      container.innerHTML = '';
+      const keys = currentAdminSubject === 'matematika'
+        ? ["Ujicoba", "Paket 1", "Paket 2", "Paket 3", "Paket 4", "Paket 5"]
+        : ["Try Out 1", "Try Out 2", "Try Out 3", "Try Out 4", "Try Out 5"];
+      
+      keys.forEach(pkg => {
+        const isOpen = getNormalizedStatus(statusMap, currentAdminSubject, pkg);
+        const isShuffled = getNormalizedShuffle(cachedCloudData.shuffle, currentAdminSubject, pkg);
+        const tokenVal = getNormalizedToken(tokenMap, currentAdminSubject, pkg);
+        const sched = (cachedCloudData.schedules && cachedCloudData.schedules[currentAdminSubject] && cachedCloudData.schedules[currentAdminSubject][pkg]) || { start: '', end: '' };
+        const box = document.createElement('div');
+        box.className = `p-3.5 rounded-2xl border-2 text-center transition ${isOpen ? 'bg-gradient-to-b from-amber-50 to-orange-50/70 border-amber-400' : 'bg-stone-100 border-stone-300'}`;
+        box.innerHTML = `
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-black text-xs ${isOpen ? 'text-amber-950' : 'text-stone-700'}">${isOpen ? '🪵' : '⛓️'} ${pkg}</span>
+            <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${isOpen ? 'bg-emerald-600 text-white' : 'bg-rose-700 text-white'}">${isOpen ? '🟢 Terbuka' : '🔒 Terkunci'}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 mb-2 text-left">
+            <div>
+              <label class="block text-[9px] font-extrabold uppercase text-slate-500 mb-0.5">Token Akses:</label>
+              <input type="text" value="${tokenVal}" class="w-full px-2 py-1 text-xs font-mono font-black uppercase rounded-lg border border-amber-300 outline-none text-center bg-white" onchange="updateToken('${pkg}', this.value)">
+            </div>
+            <div>
+              <label class="block text-[9px] font-extrabold uppercase text-slate-500 mb-0.5">Aksi Manual:</label>
+              <button onclick="toggleLock('${pkg}')" class="w-full py-1 px-2 rounded-lg text-xs font-black transition cursor-pointer ${isOpen ? 'bg-amber-500 hover:bg-amber-600 text-amber-950' : 'bg-emerald-600 hover:bg-emerald-700 text-white'}">${isOpen ? 'Kunci Sekarang' : 'Buka Sekarang'}</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between px-2 py-1.5 mb-2 rounded-lg bg-white/90 border border-slate-200/80 text-left">
+            <span class="text-[10px] font-extrabold text-slate-700">🔀 Acak Soal & Opsi:</span>
+            <button type="button" onclick="toggleShuffleSetting('${pkg}')" class="px-2.5 py-0.5 rounded-md text-[10px] font-black transition cursor-pointer ${isShuffled ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-700'}">
+              ${isShuffled ? 'AKTIF' : 'NONAKTIF'}
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-left pt-1.5 border-t border-slate-200/70">
+            <div>
+              <label class="block text-[8px] font-bold uppercase text-slate-500">Jam Buka Otomatis:</label>
+              <input type="time" value="${sched.start || ''}" onchange="updateSchedule('${pkg}', 'start', this.value)" class="w-full px-1.5 py-0.5 text-[11px] font-bold rounded border border-slate-300 bg-white">
+            </div>
+            <div>
+              <label class="block text-[8px] font-bold uppercase text-slate-500">Jam Tutup Otomatis:</label>
+              <input type="time" value="${sched.end || ''}" onchange="updateSchedule('${pkg}', 'end', this.value)" class="w-full px-1.5 py-0.5 text-[11px] font-bold rounded border border-slate-300 bg-white">
+            </div>
+          </div>
+        `;
+        container.appendChild(box);
+      });
+    }
+
+    async function toggleShuffleSetting(pkg) {
+      try {
+        if (!cachedCloudData.shuffle) cachedCloudData.shuffle = JSON.parse(JSON.stringify(DEFAULT_SHUFFLE));
+        if (!cachedCloudData.shuffle[currentAdminSubject]) cachedCloudData.shuffle[currentAdminSubject] = {};
+        const cur = getNormalizedShuffle(cachedCloudData.shuffle, currentAdminSubject, pkg);
+        cachedCloudData.shuffle[currentAdminSubject][pkg] = !cur;
+        renderAdminLockControls(cachedCloudData.status, cachedCloudData.tokens);
+        await fetch(FIREBASE_SETTINGS_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(cachedCloudData)
+        });
+      } catch (e) {
+        alert("Gagal memperbarui pengaturan acak soal ke cloud.");
       }
     }
     function renderAdminLockControls(statusMap, tokenMap) {
