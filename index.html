@@ -3246,6 +3246,8 @@
       const formattedDateTime = `${pad2(nowObj.getDate())}/${pad2(nowObj.getMonth() + 1)}/${nowObj.getFullYear()} ${pad2(nowObj.getHours())}.${pad2(nowObj.getMinutes())}`;
       latestSubmissionData = {
         id: `TKA-${nowObj.getTime()}`,
+        time: formattedDateTime,
+        jam: formattedDateTime,
         dateTime: formattedDateTime,
         date: formattedDateTime,
         waktu: formattedDateTime,
