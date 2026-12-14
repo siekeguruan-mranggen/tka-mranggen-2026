@@ -410,10 +410,18 @@
       </div>
 
       <!-- TOMBOL BUKU RAPOR PERKEMBANGAN SISWA -->
-      <div class="max-w-md mx-auto mb-6">
-        <button type="button" onclick="openProgressReportModal()" class="w-full py-3.5 px-5 rounded-2xl bg-white/95 hover:bg-white text-indigo-950 font-black text-xs sm:text-sm shadow-lg border-2 border-indigo-200 transition flex items-center justify-center gap-2.5 cursor-pointer">
-          <span class="text-lg">📈</span>
-          <span>Lihat Grafik Rapor Perkembanganku</span>
+      <div class="max-w-3xl mx-auto mb-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button type="button" onclick="openProgressReportModal()" class="py-3.5 px-4 rounded-2xl bg-white/95 hover:bg-white text-indigo-950 font-black text-xs shadow-lg border-2 border-indigo-200 transition flex items-center justify-center gap-2 cursor-pointer">
+          <span class="text-base">📈</span>
+          <span>Grafik Rapor Siswa</span>
+        </button>
+        <button type="button" onclick="openCheckStatusModal()" class="py-3.5 px-4 rounded-2xl bg-white/95 hover:bg-white text-emerald-950 font-black text-xs shadow-lg border-2 border-emerald-200 transition flex items-center justify-center gap-2 cursor-pointer">
+          <span class="text-base">✅</span>
+          <span>Cek Nilai Masuk</span>
+        </button>
+        <button type="button" onclick="openTeacherPortalModal()" class="py-3.5 px-4 rounded-2xl bg-white/95 hover:bg-white text-amber-950 font-black text-xs shadow-lg border-2 border-amber-300 transition flex items-center justify-center gap-2 cursor-pointer">
+          <span class="text-base">👨‍🏫</span>
+          <span>Rekap Sekolahku (Guru)</span>
         </button>
       </div>
 
@@ -834,6 +842,121 @@
       <div class="grid grid-cols-2 gap-3 pt-1">
         <button type="button" onclick="handleResumeSessionChoice(false)" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer transition">Cancel</button>
         <button type="button" onclick="handleResumeSessionChoice(true)" class="py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-xs shadow-md cursor-pointer transition">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CEK STATUS NILAI MASUK KE SERVER (SISWA / WALI MURID) -->
+  <div id="checkStatusModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white max-w-xl w-full rounded-3xl p-5 sm:p-7 shadow-2xl border-2 border-emerald-200 space-y-4 text-left">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900">✅ Bukti Status Pengiriman Nilai</h3>
+          <p class="text-[11px] font-semibold text-slate-500">Pastikan nilai ujianmu sudah tercatat resmi di server Cloud Kabupaten Demak</p>
+        </div>
+        <button type="button" onclick="closeCheckStatusModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-black text-slate-700 cursor-pointer">✕ Tutup</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200">
+        <div class="sm:col-span-5">
+          <label class="block text-[10px] font-black uppercase text-emerald-900 mb-1">Nama Lengkap Siswa</label>
+          <input type="text" id="checkStatusName" placeholder="Ketik nama siswa..." class="w-full px-3 py-2 rounded-xl border border-emerald-300 text-xs font-bold uppercase bg-white outline-none">
+        </div>
+        <div class="sm:col-span-5">
+          <label class="block text-[10px] font-black uppercase text-emerald-900 mb-1">Asal Sekolah (SD/MI)</label>
+          <select id="checkStatusSchool" class="w-full px-3 py-2 rounded-xl border border-emerald-300 text-xs font-semibold bg-white outline-none cursor-pointer">
+            <option value="">-- Pilih Sekolah --</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2 flex items-end">
+          <button type="button" onclick="runCheckStudentStatus()" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-xs cursor-pointer">Cek</button>
+        </div>
+      </div>
+
+      <div id="checkStatusResultContent" class="space-y-3 max-h-80 overflow-y-auto pr-1 custom-scrollbar">
+        <div class="text-center py-6 text-xs font-semibold text-slate-400">Isi nama lengkap & sekolahmu lalu tekan <b>Cek</b>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: PORTAL KHUSUS GURU KELAS / KEPALA SEKOLAH (REKAP SEKOLAHKU) -->
+  <div id="teacherPortalModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white max-w-4xl w-full rounded-3xl p-5 sm:p-7 shadow-2xl border-2 border-amber-300 space-y-4 text-left">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900">👨‍🏫 Portal Rekapitulasi Sekolah (Guru Kelas / Kepala Sekolah)</h3>
+          <p class="text-[11px] font-semibold text-slate-500">Pantau langsung nilai siswa sekolah Anda secara real-time</p>
+        </div>
+        <button type="button" onclick="closeTeacherPortalModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-black text-slate-700 cursor-pointer">✕ Tutup</button>
+      </div>
+
+      <!-- FORM VERIFIKASI GURU -->
+      <div id="teacherLoginSection" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-amber-50/80 p-4 rounded-2xl border border-amber-200">
+        <div class="sm:col-span-6">
+          <label class="block text-[10px] font-black uppercase text-amber-950 mb-1">Pilih Nama Sekolah (SD/MI)</label>
+          <select id="teacherSchoolSelect" class="w-full px-3 py-2.5 rounded-xl border border-amber-300 text-xs font-bold bg-white outline-none cursor-pointer">
+            <option value="">-- Pilih SD/MI Anda --</option>
+          </select>
+        </div>
+        <div class="sm:col-span-3">
+          <label class="block text-[10px] font-black uppercase text-amber-950 mb-1">PIN Akses Guru</label>
+          <input type="password" id="teacherPinInput" onkeydown="if(event.key==='Enter') verifyTeacherPortalAccess()" placeholder="Masukkan PIN..." class="w-full px-3 py-2.5 rounded-xl border border-amber-300 text-xs font-mono font-black uppercase tracking-widest text-center bg-white outline-none">
+        </div>
+        <div class="sm:col-span-3 flex items-end">
+          <button type="button" onclick="verifyTeacherPortalAccess()" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-amber-950 font-black text-xs shadow-sm cursor-pointer">🔓 Buka Rekap SD</button>
+        </div>
+        <div id="teacherLoginError" class="hidden sm:col-span-12 text-rose-600 text-xs font-bold">⚠️ Pilih nama sekolah dan masukkan PIN Guru yang benar!</div>
+      </div>
+
+      <!-- HASIL REKAP SEKOLAH TERPILIH -->
+      <div id="teacherDashboardContent" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-teal-50 p-3.5 rounded-2xl border border-teal-200">
+          <div>
+            <span class="block text-[10px] font-black uppercase text-teal-700">Rekap Nilai Resmi Sekolah:</span>
+            <h4 class="text-sm font-black text-teal-950" id="teacherActiveSchoolTitle">-</h4>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="teacherFilterSubject" onchange="renderTeacherSchoolTable()" class="px-2.5 py-1.5 rounded-xl border border-teal-300 bg-white text-xs font-bold text-teal-950 cursor-pointer">
+              <option value="ALL">Semua Mapel</option>
+              <option value="Matematika">Matematika</option>
+              <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+            </select>
+            <select id="teacherFilterPackage" onchange="renderTeacherSchoolTable()" class="px-2.5 py-1.5 rounded-xl border border-teal-300 bg-white text-xs font-bold text-teal-950 cursor-pointer">
+              <option value="ALL">Semua Paket</option>
+              <option value="Ujicoba">Ujicoba</option>
+              <option value="Paket 1">Paket 1</option>
+              <option value="Paket 2">Paket 2</option>
+              <option value="Paket 3">Paket 3</option>
+              <option value="Paket 4">Paket 4</option>
+              <option value="Paket 5">Paket 5</option>
+              <option value="Try Out 1">Try Out 1</option>
+              <option value="Try Out 2">Try Out 2</option>
+              <option value="Try Out 3">Try Out 3</option>
+              <option value="Try Out 4">Try Out 4</option>
+              <option value="Try Out 5">Try Out 5</option>
+            </select>
+            <button type="button" onclick="exportTeacherSchoolCSV()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-xs cursor-pointer">📥 Unduh CSV SD</button>
+          </div>
+        </div>
+
+        <div id="teacherSchoolKpi" class="grid grid-cols-3 gap-2.5 text-center"></div>
+
+        <div class="overflow-x-auto max-h-80 overflow-y-auto border border-slate-200 rounded-2xl custom-scrollbar">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-100 text-[10px] font-black uppercase text-slate-700 sticky top-0">
+              <tr>
+                <th class="py-2.5 px-3 text-center w-10">No</th>
+                <th class="py-2.5 px-3">Nama Siswa</th>
+                <th class="py-2.5 px-3 text-center">Mapel</th>
+                <th class="py-2.5 px-3 text-center">Paket</th>
+                <th class="py-2.5 px-3 text-center">Benar</th>
+                <th class="py-2.5 px-3 text-center">Nilai</th>
+                <th class="py-2.5 px-3 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="teacherSchoolTableBody" class="text-xs divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -1844,6 +1967,8 @@
     let lastExamDetailAnswers = {};
     let isDiscussionUnlocked = false;
     let adminDiscussionCode = "BAHAS26";
+    let adminTeacherPin = "GURU26";
+    let activeTeacherSchool = "";
     let examFontScaleStep = 0;
     let lightboxZoomLevel = 1;
     let isPortalSoundOn = true;
@@ -2302,6 +2427,10 @@
             adminDiscussionCode = String(data.discussionCode).trim().toUpperCase();
             safeStorageSet('tka_discussion_code_v1', adminDiscussionCode);
           }
+          if (data.teacherPin && String(data.teacherPin).trim().length > 0) {
+            adminTeacherPin = String(data.teacherPin).trim().toUpperCase();
+            safeStorageSet('tka_teacher_pin_v1', adminTeacherPin);
+          }
           const annText = document.getElementById('liveAnnouncementText');
           if (annText) {
             const customMsg = data.announcement ? String(data.announcement).trim() : '';
@@ -2313,6 +2442,8 @@
       } catch (e) {
         const cachedCode = safeStorageGet('tka_discussion_code_v1');
         if (cachedCode) adminDiscussionCode = cachedCode;
+        const cachedPin = safeStorageGet('tka_teacher_pin_v1');
+        if (cachedPin) adminTeacherPin = cachedPin;
       }
     }
 
@@ -3317,6 +3448,211 @@
       container.innerHTML =
         renderSubjectCard('Matematika', ['Ujicoba', 'Paket 1', 'Paket 2', 'Paket 3', 'Paket 4', 'Paket 5'], 'bg-emerald-500') +
         renderSubjectCard('Bahasa Indonesia', ['Try Out 1', 'Try Out 2', 'Try Out 3', 'Try Out 4', 'Try Out 5'], 'bg-purple-500');
+    }
+
+    // =========================================================================
+    // FITUR 2: CEK STATUS NILAI MASUK KE SERVER (SISWA / WALI MURID)
+    // =========================================================================
+    function populateSchoolDropdownToSelect(selectId) {
+      const sel = document.getElementById(selectId);
+      if (sel && sel.children.length <= 1) {
+        LIST_SEKOLAH_MRANGGEN.forEach(sch => {
+          const o = document.createElement('option');
+          o.value = sch;
+          o.innerText = sch;
+          sel.appendChild(o);
+        });
+      }
+    }
+
+    async function openCheckStatusModal() {
+      populateSchoolDropdownToSelect('checkStatusSchool');
+      if (currentUser.name) {
+        const nm = document.getElementById('checkStatusName');
+        if (nm && !nm.value) nm.value = currentUser.name;
+      }
+      if (currentUser.school) {
+        const sc = document.getElementById('checkStatusSchool');
+        if (sc && !sc.value) sc.value = currentUser.school;
+      }
+      document.getElementById('checkStatusModal').classList.remove('hidden');
+      await loadLeaderboardData(false);
+    }
+
+    function closeCheckStatusModal() {
+      document.getElementById('checkStatusModal').classList.add('hidden');
+    }
+
+    async function runCheckStudentStatus() {
+      const nameQuery = (document.getElementById('checkStatusName')?.value || '').trim().replace(/\s+/g, ' ').toUpperCase();
+      const schoolQuery = (document.getElementById('checkStatusSchool')?.value || '').trim().toUpperCase();
+      const container = document.getElementById('checkStatusResultContent');
+      if (!container) return;
+
+      if (!nameQuery || !schoolQuery) {
+        showCustomToast("Ketik nama lengkap dan pilih sekolah terlebih dahulu!");
+        return;
+      }
+
+      container.innerHTML = `<div class="text-center py-6 text-xs font-bold text-emerald-700">🔄 Memeriksa data di server Cloud...</div>`;
+      await loadLeaderboardData(false);
+
+      const matched = cachedLeaderboardSubmissions.filter(s =>
+        (s.name || '').trim().replace(/\s+/g, ' ').toUpperCase() === nameQuery &&
+        (s.school || '').trim().toUpperCase() === schoolQuery
+      );
+
+      if (matched.length === 0) {
+        container.innerHTML = `
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs space-y-1">
+            <p class="font-black">⚠️ Data Belum Ditemukan di Server</p>
+            <p>Belum ada kiriman nilai atas nama <b>${nameQuery}</b> dari <b>${schoolQuery}</b>. Pastikan penulisan nama lengkap sama persis saat mendaftar ujian.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="p-3 rounded-2xl bg-emerald-100/80 border border-emerald-300 text-emerald-950 text-xs font-black">
+          ✅ TERVERIFIKASI MASUK SERVER (${matched.length} Riwayat Ujian Ditemukan)
+        </div>
+        ${matched.map(m => {
+          const score = getCleanLeaderboardScore(m);
+          const timeInfo = m.dateTime || (m.timestamp ? new Date(m.timestamp).toLocaleString('id-ID') : 'Tercatat di Cloud');
+          return `
+            <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex items-center justify-between gap-3 shadow-xs">
+              <div>
+                <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 font-black text-[10px]">${m.subject} • ${m.package}</span>
+                <p class="text-xs font-black text-slate-900 mt-1">${m.name}</p>
+                <p class="text-[10px] font-semibold text-slate-500">Waktu Masuk: <b>${timeInfo}</b> • Benar: ${m.rawScore}/${m.maxRawScore || 30}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="block text-[9px] font-bold uppercase text-slate-400">Nilai</span>
+                <span class="text-xl font-black ${score >= 70 ? 'text-emerald-600' : 'text-amber-600'}">${score}</span>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    // =========================================================================
+    // FITUR 1: PORTAL REKAP SEKOLAHKU (GURU KELAS / KEPALA SEKOLAH)
+    // =========================================================================
+    async function openTeacherPortalModal() {
+      populateSchoolDropdownToSelect('teacherSchoolSelect');
+      document.getElementById('teacherLoginError').classList.add('hidden');
+      document.getElementById('teacherPortalModal').classList.remove('hidden');
+      await fetchCloudSettingsForStudent();
+    }
+
+    function closeTeacherPortalModal() {
+      document.getElementById('teacherPortalModal').classList.add('hidden');
+    }
+
+    async function verifyTeacherPortalAccess() {
+      const sch = document.getElementById('teacherSchoolSelect')?.value || '';
+      const pin = (document.getElementById('teacherPinInput')?.value || '').trim().toUpperCase();
+      const errEl = document.getElementById('teacherLoginError');
+
+      if (!sch || !pin || pin !== adminTeacherPin) {
+        if (errEl) errEl.classList.remove('hidden');
+        playSoundEffect('warning');
+        return;
+      }
+
+      if (errEl) errEl.classList.add('hidden');
+      activeTeacherSchool = sch;
+      playSoundEffect('success');
+      document.getElementById('teacherActiveSchoolTitle').innerText = sch;
+      document.getElementById('teacherDashboardContent').classList.remove('hidden');
+      await loadLeaderboardData(false);
+      renderTeacherSchoolTable();
+    }
+
+    function getFilteredTeacherSchoolRows() {
+      const subFilter = document.getElementById('teacherFilterSubject')?.value || 'ALL';
+      const pkgFilter = document.getElementById('teacherFilterPackage')?.value || 'ALL';
+      let rows = cachedLeaderboardSubmissions.filter(s =>
+        (s.school || '').trim().toUpperCase() === activeTeacherSchool.trim().toUpperCase()
+      );
+      if (subFilter !== 'ALL') {
+        rows = rows.filter(s => (s.subject || '').toLowerCase() === subFilter.toLowerCase());
+      }
+      if (pkgFilter !== 'ALL') {
+        rows = rows.filter(s => (s.package || '').toLowerCase() === pkgFilter.toLowerCase());
+      }
+      rows.sort((a, b) => getCleanLeaderboardScore(b) - getCleanLeaderboardScore(a));
+      return rows;
+    }
+
+    function renderTeacherSchoolTable() {
+      const rows = getFilteredTeacherSchoolRows();
+      const kpiEl = document.getElementById('teacherSchoolKpi');
+      const tbody = document.getElementById('teacherSchoolTableBody');
+      if (!tbody) return;
+
+      const total = rows.length;
+      const avg = total > 0 ? (rows.reduce((a, b) => a + getCleanLeaderboardScore(b), 0) / total).toFixed(1) : '0.0';
+      const lulus = rows.filter(r => getCleanLeaderboardScore(r) >= 70).length;
+
+      if (kpiEl) {
+        kpiEl.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="block text-[10px] font-bold uppercase text-slate-500">Data Peserta</span>
+            <span class="text-base font-black text-slate-900">${total}</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-teal-50 border border-teal-200">
+            <span class="block text-[10px] font-bold uppercase text-teal-700">Rata-Rata SD</span>
+            <span class="text-base font-black text-teal-900">${avg}</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="block text-[10px] font-bold uppercase text-emerald-700">Tuntas (≥70)</span>
+            <span class="text-base font-black text-emerald-800">${lulus}</span>
+          </div>
+        `;
+      }
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">Belum ada data nilai siswa untuk filter ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((s, idx) => {
+        const sc = getCleanLeaderboardScore(s);
+        const pass = sc >= 70;
+        return `
+          <tr class="hover:bg-teal-50/40">
+            <td class="py-2 px-3 text-center font-bold">${idx + 1}</td>
+            <td class="py-2 px-3 font-black text-slate-900">${s.name || '-'}</td>
+            <td class="py-2 px-3 text-center font-semibold text-teal-800">${s.subject || '-'}</td>
+            <td class="py-2 px-3 text-center font-semibold">${s.package || '-'}</td>
+            <td class="py-2 px-3 text-center font-bold">${s.rawScore || 0}</td>
+            <td class="py-2 px-3 text-center font-black text-slate-900">${sc}</td>
+            <td class="py-2 px-3 text-center">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${pass ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${pass ? 'Lulus' : 'Remedial'}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportTeacherSchoolCSV() {
+      const rows = getFilteredTeacherSchoolRows();
+      if (rows.length === 0) {
+        showCustomToast("Tidak ada data untuk diunduh.");
+        return;
+      }
+      let csv = 'No,Nama Siswa,Asal Sekolah,Mapel,Paket,Skor Benar,Nilai Akhir,Status\n';
+      rows.forEach((s, idx) => {
+        const sc = getCleanLeaderboardScore(s);
+        csv += `${idx + 1},"${s.name}","${s.school}","${s.subject}","${s.package}",${s.rawScore || 0},${sc},"${sc >= 70 ? 'Lulus' : 'Remedial'}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Rekap_Nilai_${activeTeacherSchool.replace(/\s+/g, '_')}.csv`;
+      link.click();
     }
 
     window.addEventListener('online', () => {
