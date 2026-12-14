@@ -821,6 +821,23 @@
     </div>
   </div>
 
+  <!-- MODAL KONFIRMASI LANJUT SESI AUTOSAVE -->
+  <div id="resumeSessionModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white max-w-sm w-full rounded-3xl p-6 shadow-2xl border-2 border-teal-200 text-center space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center mx-auto text-3xl shadow-inner">💾</div>
+      <div>
+        <h3 class="text-lg font-black text-slate-900" id="resumeSessionTitle">Lanjutkan Sesi Ujian?</h3>
+        <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1.5 leading-relaxed" id="resumeSessionMessage">
+          Hai Siswa, kamu terdeteksi mengerjakan di sesi sebelumnya. Mau lanjut?
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button type="button" onclick="handleResumeSessionChoice(false)" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer transition">Cancel</button>
+        <button type="button" onclick="handleResumeSessionChoice(true)" class="py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-xs shadow-md cursor-pointer transition">OK</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const FIREBASE_DB_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json";
     const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json";
@@ -1834,6 +1851,7 @@
     let fiveMinWarningPlayed = false;
     let cachedLeaderboardSubmissions = [];
     let liveHeartbeatInterval = null;
+    let pendingSavedSessionState = null;
 
     function toggleBackgroundMusic() {
       const audioEl = document.getElementById('customBgMusic');
@@ -2342,28 +2360,53 @@
       safeStorageSet('tka_active_exam_session_v16', JSON.stringify(state));
     }
 
+    function restoreExamFromState(state) {
+      selectedSubject = state.selectedSubject;
+      currentPackageKey = state.currentPackageKey;
+      currentUser = state.currentUser;
+      currentQuestions = state.currentQuestions;
+      currentQuestionIdx = state.currentQuestionIdx || 0;
+      userAnswers = state.userAnswers || {};
+      raguStatus = state.raguStatus || {};
+      timeRemaining = state.timeRemaining;
+      fiveMinWarningPlayed = timeRemaining <= 300;
+      document.getElementById('userInitial').innerText = currentUser.name.charAt(0).toUpperCase();
+      document.getElementById('examStudentName').innerText = currentUser.name;
+      document.getElementById('examStudentSchool').innerText = `${currentUser.school} • Kelas ${currentUser.className}`;
+      showScreen('viewExam');
+      renderPalette();
+      loadQuestion(currentQuestionIdx);
+      startCountdownTimer();
+      startLiveHeartbeat();
+    }
+
+    function handleResumeSessionChoice(shouldResume) {
+      const modal = document.getElementById('resumeSessionModal');
+      if (modal) modal.classList.add('hidden');
+      if (shouldResume && pendingSavedSessionState) {
+        playSoundEffect('click');
+        restoreExamFromState(pendingSavedSessionState);
+        pendingSavedSessionState = null;
+      } else {
+        safeStorageRemove('tka_active_exam_session_v16');
+        pendingSavedSessionState = null;
+      }
+    }
+
     function checkActiveExamSession() {
       const saved = safeStorageGet('tka_active_exam_session_v16');
       if (saved) {
         try {
           const state = JSON.parse(saved);
-          if (state && state.isActive && state.timeRemaining > 10) {
-            selectedSubject = state.selectedSubject;
-            currentPackageKey = state.currentPackageKey;
-            currentUser = state.currentUser;
-            currentQuestions = state.currentQuestions;
-            currentQuestionIdx = state.currentQuestionIdx || 0;
-            userAnswers = state.userAnswers || {};
-            raguStatus = state.raguStatus || {};
-            timeRemaining = state.timeRemaining;
-            document.getElementById('userInitial').innerText = currentUser.name.charAt(0).toUpperCase();
-            document.getElementById('examStudentName').innerText = currentUser.name;
-            document.getElementById('examStudentSchool').innerText = `${currentUser.school} • Kelas ${currentUser.className}`;
-            showScreen('viewExam');
-            renderPalette();
-            loadQuestion(currentQuestionIdx);
-            startCountdownTimer();
-            startLiveHeartbeat();
+          if (state && state.isActive && state.timeRemaining > 10 && state.currentUser && state.currentUser.name) {
+            pendingSavedSessionState = state;
+            const subLabel = state.selectedSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
+            const msgEl = document.getElementById('resumeSessionMessage');
+            if (msgEl) {
+              msgEl.innerHTML = `Hai <b>${state.currentUser.name}</b>, kamu terdeteksi mengerjakan <b>${subLabel} (${state.currentPackageKey})</b> di sesi sebelumnya.<br><br>Mau lanjut?`;
+            }
+            const modal = document.getElementById('resumeSessionModal');
+            if (modal) modal.classList.remove('hidden');
             return true;
           }
         } catch (e) {
@@ -2714,7 +2757,7 @@
       persistCurrentExamState();
       showScreen('viewExam');
       renderPalette();
-      loadQuestion(0);
+      loadQuestion(currentQuestionIdx);
       startCountdownTimer();
       startLiveHeartbeat();
     }
