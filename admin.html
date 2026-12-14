@@ -96,31 +96,35 @@
       <button onclick="switchAdminSubject('indonesia')" id="btnSubIndo" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Bahasa Indonesia</button>
     </div>
 
-    <!-- PANEL PENGUMUMAN LIVE KE PORTAL SISWA -->
-    <div class="bg-gradient-to-r from-indigo-50 via-sky-50 to-teal-50 p-5 rounded-3xl border border-indigo-200/80 shadow-sm no-print space-y-2.5">
+    <!-- PANEL PENGUMUMAN LIVE, KODE PEMBAHASAN & PIN GURU -->
+    <div class="bg-gradient-to-r from-indigo-50 via-sky-50 to-teal-50 p-5 rounded-3xl border border-indigo-200/80 shadow-sm no-print space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h3 class="text-xs font-black uppercase tracking-wider text-indigo-950">📢 Pengumuman Live & Kode Kunci Pembahasan</h3>
-          <p class="text-[11px] text-slate-600">Atur pengumuman berjalan di Portal Siswa serta kode khusus untuk membuka Kunci & Pembahasan setelah ujian selesai.</p>
+          <h3 class="text-xs font-black uppercase tracking-wider text-indigo-950">📢 Pengumuman Live, Kode Pembahasan & PIN Rekap Guru</h3>
+          <p class="text-[11px] text-slate-600">Atur teks berjalan portal siswa, kode buka kunci pembahasan, dan PIN akses rekap nilai untuk Guru/Kepala Sekolah.</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="saveLiveAnnouncement()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl shadow-xs transition cursor-pointer">💾 Simpan Pengaturan</button>
-          <button type="button" onclick="clearLiveAnnouncement()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl border border-slate-300 transition cursor-pointer">Hapus Teks</button>
+          <button type="button" onclick="clearLiveAnnouncement()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl border border-slate-300 transition cursor-pointer">Kosongkan Teks</button>
         </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-        <div class="sm:col-span-8">
+        <div class="sm:col-span-6">
           <label class="block text-[10px] font-black uppercase text-indigo-900 mb-1">Teks Pengumuman Berjalan:</label>
           <input type="text" id="adminAnnouncementInput" placeholder="Contoh: Sesi 1 dimulai pukul 08.00 WIB. Gunakan token sesuai instruksi pengawas ruang..." class="w-full px-4 py-2.5 rounded-xl border border-indigo-200 bg-white text-xs font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500">
         </div>
-        <div class="sm:col-span-4">
-          <label class="block text-[10px] font-black uppercase text-amber-900 mb-1">🔑 Kode Kunci Pembahasan:</label>
-          <input type="text" id="adminDiscussionCodeInput" placeholder="Contoh: BAHAS26" class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50/70 text-xs font-mono font-black uppercase tracking-widest text-amber-950 outline-none focus:ring-2 focus:ring-amber-500">
+        <div class="sm:col-span-3">
+          <label class="block text-[10px] font-black uppercase text-amber-900 mb-1">🔑 Kode Pembahasan:</label>
+          <input type="text" id="adminDiscussionCodeInput" placeholder="BAHAS26" class="w-full px-3 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50/70 text-xs font-mono font-black uppercase tracking-widest text-amber-950 outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+        <div class="sm:col-span-3">
+          <label class="block text-[10px] font-black uppercase text-teal-900 mb-1">👨‍🏫 PIN Rekap Guru:</label>
+          <input type="text" id="adminTeacherPinInput" placeholder="GURU26" class="w-full px-3 py-2.5 rounded-xl border-2 border-teal-300 bg-teal-50/70 text-xs font-mono font-black uppercase tracking-widest text-teal-950 outline-none focus:ring-2 focus:ring-teal-500">
         </div>
       </div>
     </div>
 
-    <!-- KONTROL KUNCI & TOKEN (TEMA PAPAN KAYU PETUALANGAN) -->
+    <!-- KONTROL KUNCI & TOKEN -->
     <div class="bg-white/95 p-6 rounded-3xl border border-teal-200/80 shadow-sm no-print">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <h3 class="text-sm font-extrabold text-slate-900" id="lockSectionTitle">Kontrol Token, Jadwal & Akses Paket</h3>
@@ -174,8 +178,6 @@
 
     <!-- VIEW 1: REKAP NILAI SISWA -->
     <div id="viewStudentsSection" class="bg-white rounded-3xl border border-teal-200/80 shadow-md p-6 space-y-4">
-      
-      <!-- KOP CETAK RESMI -->
       <div class="hidden print:block border-b-2 border-slate-900 pb-3 mb-4 text-center">
         <h2 class="text-base font-black uppercase tracking-wider text-slate-900">PEMERINTAH KABUPATEN DEMAK</h2>
         <h3 class="text-sm font-black uppercase text-slate-800" id="printReportTitle">REKAPITULASI HASIL TRYOUT TKA - (NAMA SEKOLAH)</h3>
@@ -224,7 +226,6 @@
           <tbody id="adminTableBody" class="text-xs divide-y divide-slate-100 text-slate-700"></tbody>
         </table>
       </div>
-      <!-- TTD PENGESAHAN CETAK -->
       <div class="hidden print:block pt-8 mt-6" style="page-break-inside: avoid;">
         <div class="flex justify-end pr-12 text-slate-900">
           <div class="text-left space-y-1">
@@ -271,7 +272,7 @@
         </div>
       </div>
 
-      <div id="liveSummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      <div id="liveSummaryCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
@@ -283,7 +284,7 @@
               <th class="py-3 px-3 text-center">Mapel & Paket</th>
               <th class="py-3 px-3 text-center">Posisi Soal</th>
               <th class="py-3 px-3 text-center">Sisa Waktu</th>
-              <th class="py-3 px-4 text-center">Status Layar</th>
+              <th class="py-3 px-4 text-center">Status</th>
             </tr>
           </thead>
           <tbody id="liveSessionsTableBody" class="text-xs divide-y divide-slate-100 text-slate-700">
@@ -293,7 +294,7 @@
       </div>
     </div>
 
-    <!-- VIEW 1C: STATUS PARTISIPASI SEKOLAH (SUDAH KIRIM VS BELUM KIRIM) -->
+    <!-- VIEW 1C: STATUS PARTISIPASI SEKOLAH -->
     <div id="viewParticipationSection" class="hidden bg-white rounded-3xl border border-sky-200 shadow-md p-6 space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-4">
         <div>
@@ -338,8 +339,6 @@
 
     <!-- VIEW 2: REKAP PERINGKAT SEKOLAH -->
     <div id="viewSchoolsSection" class="hidden bg-white rounded-3xl border border-teal-200/80 shadow-md p-6 space-y-4">
-      
-      <!-- KOP CETAK REKAP PERINGKAT SD -->
       <div class="hidden print:block border-b-2 border-slate-900 pb-3 mb-4 text-center">
         <h2 class="text-base font-black uppercase tracking-wider text-slate-900">PEMERINTAH KABUPATEN DEMAK</h2>
         <h3 class="text-sm font-black uppercase text-slate-800" id="printSchoolReportTitle">REKAPITULASI PERINGKAT SEKOLAH (SD/MI)</h3>
@@ -347,7 +346,6 @@
       </div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
         <h3 class="text-base font-black text-slate-900">Rekapitulasi Peringkat SD Berdasarkan Nilai Rata-rata</h3>
-        
         <div class="flex flex-wrap items-center gap-2">
           <select id="schoolRegionFilter" onchange="renderSchoolRankingTable()" class="px-3 py-2 text-xs rounded-xl border border-emerald-300 font-bold bg-emerald-50 text-emerald-950 outline-none cursor-pointer">
             <option value="ALL">🌍 Semua Wilayah</option>
@@ -390,7 +388,6 @@
           <tbody id="schoolRankTableBody" class="text-xs divide-y divide-slate-100 text-slate-700"></tbody>
         </table>
       </div>
-      <!-- TTD PENGESAHAN CETAK REKAP PERINGKAT SD -->
       <div class="hidden print:block pt-8 mt-6" style="page-break-inside: avoid;">
         <div class="flex justify-end pr-12 text-slate-900">
           <div class="text-left space-y-1">
@@ -485,9 +482,8 @@
       </div>
     </div>
 
-    <!-- VIEW 3: ANALISIS BUTIR SOAL (DIPERBARUI LENGKAP NO. 1 - 30) -->
+    <!-- VIEW 3: ANALISIS BUTIR SOAL (NO. 1 - 30) -->
     <div id="viewAnalysisSection" class="hidden bg-white rounded-3xl border border-teal-200/80 shadow-md p-6 space-y-5">
-      <!-- KOP CETAK ANALISIS BUTIR SOAL -->
       <div class="hidden print:block border-b-2 border-slate-900 pb-3 mb-4 text-center">
         <h2 class="text-base font-black uppercase tracking-wider text-slate-900">PEMERINTAH KABUPATEN DEMAK</h2>
         <h3 class="text-sm font-black uppercase text-slate-800" id="printAnalysisReportTitle">ANALISIS BUTIR SOAL TKA (NO. 1 - 30)</h3>
@@ -509,7 +505,6 @@
         </div>
       </div>
 
-      <!-- FILTER PAKET, WILAYAH, DAN SEKOLAH -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50/90 p-3.5 rounded-2xl border border-slate-200/80 no-print">
         <div>
           <label class="block text-[10px] font-black uppercase text-teal-800 mb-1">1. Pilih Paket Soal:</label>
@@ -533,10 +528,8 @@
         </div>
       </div>
 
-      <!-- BANNER RINGKASAN ANALISIS BUTIR -->
       <div id="analysisSummaryBanner" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
-      <!-- TABEL ANALISIS NOMOR 1 - 30 -->
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
@@ -552,7 +545,6 @@
         </table>
       </div>
 
-      <!-- TTD PENGESAHAN CETAK ANALISIS BUTIR SOAL -->
       <div class="hidden print:block pt-8 mt-6" style="page-break-inside: avoid;">
         <div class="flex justify-end pr-12 text-slate-900">
           <div class="text-left space-y-1">
@@ -611,7 +603,7 @@
     </div>
   </div>
 
-  <!-- MODAL PIAGAM PENGHARGAAN -->
+  <!-- MODAL PIAGAM PENGHARGAAN SATUAN -->
   <div id="adminCertificateModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
     <div class="bg-white max-w-4xl w-full rounded-2xl shadow-2xl relative p-6 text-center border-4 border-amber-300">
       <div class="flex items-center justify-between mb-3 no-print">
@@ -644,7 +636,7 @@
             <span class="text-xs font-black text-emerald-800" id="adminCertPredicate">BAIK / LULUS</span>
           </div>
         </div>
-        <!-- 2 TTD & STEMPEL -->
+        <!-- 2 TTD & STEMPEL VEKTOR -->
         <div class="grid grid-cols-2 gap-8 px-6 text-left text-slate-900 pt-2">
           <div class="space-y-0.5">
             <p class="text-xs text-slate-800">Mengetahui</p>
@@ -699,9 +691,9 @@
     const FIREBASE_LIVE_SESSIONS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/live_sessions.json";
     const ADMIN_AUTH = { username: "siekeguruan", password: "#Robocop86" };
     
-    // DAFTAR GABUNGAN SEKOLAH MRANGGEN, SAYUNG, DEMPET & GAJAH
+    // DAFTAR GABUNGAN SEKOLAH MRANGGEN, SAYUNG, DEMPET & GAJAH (150 SD/MI)
     const LIST_SEKOLAH_GABUNGAN = [
-      // KECAMATAN MRANGGEN
+      // KECAMATAN MRANGGEN (53 SD)
       "SD NEGERI BANDUNGREJO 1 MRANGGEN", "SD NEGERI BANDUNGREJO 2 MRANGGEN", "SD NEGERI BANYUMENENG 1",
       "SD NEGERI BANYUMENENG 2", "SD NEGERI BATURSARI 1", "SD NEGERI BATURSARI 2", "SD NEGERI BATURSARI 3",
       "SD NEGERI BATURSARI 4", "SD NEGERI BATURSARI 5", "SD NEGERI BATURSARI 6", "SD NEGERI BATURSARI 7",
@@ -716,7 +708,7 @@
       "SDS INSAN TELADAN", "SDS ISLAM DIPONEGORO", "SDS ISLAM KAFRAWI", "SDS IT AZ-ZAHRO MRANGGEN",
       "SDS IT MIFTAHUL HIDAYAH", "SDS IT PERMATA BUNDA", "SDS KRISTEN DIAN WACANA", "SDS KY AGENG GIRI",
       "SDS MUHAMMADIYAH PUCANG GADING", "SDS TERPADU DARUNNAJAH",
-      // KECAMATAN SAYUNG
+      // KECAMATAN SAYUNG (33 SD)
       "SD NEGERI BANJARSARI 1", "SD NEGERI BANJARSARI 2", "SD NEGERI BEDONO 1", "SD NEGERI BULUSARI",
       "SD NEGERI DALEMAN", "SD NEGERI DOMBO 1", "SD NEGERI JETAKSARI 1", "SD NEGERI KALISARI 1",
       "SD NEGERI KALISARI 3", "SD NEGERI KARANGASEM 1", "SD NEGERI KARANGASEM 2", "SD NEGERI LOIRENG",
@@ -726,7 +718,7 @@
       "SD NEGERI SRIWULAN 3", "SD NEGERI SRIWULAN 4", "SD NEGERI SURODADI 1", "SD NEGERI SURODADI 2",
       "SD NEGERI TAMBAKROTO", "SD NEGERI TIMBULSLOKO 1", "SD NEGERI TIMBULSLOKO 2", "SD NEGERI TUGU 1",
       "SDS ISLAM SITI SULAECHAH 2",
-      // KECAMATAN DEMPET
+      // KECAMATAN DEMPET (33 SD)
       "SD NEGERI KEBONSARI 1", "SD NEGERI BALEREJO 1", "SD NEGERI BALEREJO 2",
       "SD NEGERI BALEREJO 3", "SD NEGERI BALEROMO 1", "SD NEGERI BALEROMO 2",
       "SD NEGERI BOTOSENGON 1", "SD NEGERI BOTOSENGON 2", "SD NEGERI BRAKAS",
@@ -738,7 +730,7 @@
       "SD NEGERI KUNIR 1", "SD NEGERI KUNIR 2", "SD NEGERI KUWU 1",
       "SD NEGERI MERAK 1", "SD NEGERI MERAK 2", "SD NEGERI SIDOMULYO 1",
       "SD NEGERI SIDOMULYO 2", "SD NEGERI SIDOMULYO 3", "SDS I UNGGULAN HUBBUL WATHAN",
-      // WILAYAH KECAMATAN GAJAH (31 SD - ALFABETIS)
+      // KECAMATAN GAJAH (31 SD - ALFABETIS)
       "SD NEGERI BANJARSARI 1 GAJAH", "SD NEGERI BANJARSARI 2 GAJAH", "SD NEGERI BOYOLALI",
       "SD NEGERI GAJAH 1", "SD NEGERI GAJAH 2", "SD NEGERI GEDANGALAS 1",
       "SD NEGERI GEDANGALAS 2", "SD NEGERI GEDANGALAS 3", "SD NEGERI JATISONO 1",
@@ -918,7 +910,15 @@
       matematika: { "Ujicoba": false, "Paket 1": true, "Paket 2": true, "Paket 3": true, "Paket 4": true, "Paket 5": true },
       indonesia: { "Try Out 1": true, "Try Out 2": true, "Try Out 3": true, "Try Out 4": true, "Try Out 5": true }
     };
-    let cachedCloudData = { status: DEFAULT_STATUS, tokens: DEFAULT_TOKENS, schedules: {}, shuffle: DEFAULT_SHUFFLE, announcement: "", discussionCode: "BAHAS26" };
+    let cachedCloudData = {
+      status: DEFAULT_STATUS,
+      tokens: DEFAULT_TOKENS,
+      schedules: {},
+      shuffle: DEFAULT_SHUFFLE,
+      announcement: "",
+      discussionCode: "BAHAS26",
+      teacherPin: "GURU26"
+    };
 
     function getNormalizedStatus(statusMap, sub, pkg) {
       if (!statusMap || !statusMap[sub]) return false;
@@ -969,19 +969,23 @@
         document.getElementById('loginErrorMsg').classList.remove('hidden');
       }
     }
+
     function logoutAdmin() {
       sessionStorage.removeItem('tka_admin_auth');
       location.reload();
     }
+
     async function fetchCloudSettings() {
       try {
         const res = await fetch(FIREBASE_SETTINGS_URL + "?t=" + new Date().getTime());
         const data = await res.json();
-        if (data) cachedCloudData = data;
+        if (data) cachedCloudData = { ...cachedCloudData, ...data };
         const annInput = document.getElementById('adminAnnouncementInput');
         if (annInput) annInput.value = cachedCloudData.announcement || '';
         const discInput = document.getElementById('adminDiscussionCodeInput');
         if (discInput) discInput.value = cachedCloudData.discussionCode || 'BAHAS26';
+        const teacherPinInput = document.getElementById('adminTeacherPinInput');
+        if (teacherPinInput) teacherPinInput.value = cachedCloudData.teacherPin || 'GURU26';
         renderAdminLockControls(cachedCloudData.status, cachedCloudData.tokens);
       } catch (e) {
         renderAdminLockControls(DEFAULT_STATUS, DEFAULT_TOKENS);
@@ -991,17 +995,21 @@
     async function saveLiveAnnouncement() {
       const val = (document.getElementById('adminAnnouncementInput')?.value || '').trim();
       const discCode = (document.getElementById('adminDiscussionCodeInput')?.value || '').trim().toUpperCase() || 'BAHAS26';
+      const teacherPin = (document.getElementById('adminTeacherPinInput')?.value || '').trim().toUpperCase() || 'GURU26';
       try {
         cachedCloudData.announcement = val;
         cachedCloudData.discussionCode = discCode;
+        cachedCloudData.teacherPin = teacherPin;
         const discInput = document.getElementById('adminDiscussionCodeInput');
         if (discInput) discInput.value = discCode;
+        const teacherPinInput = document.getElementById('adminTeacherPinInput');
+        if (teacherPinInput) teacherPinInput.value = teacherPin;
         await fetch(FIREBASE_SETTINGS_URL, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(cachedCloudData)
         });
-        alert(`✅ Pengaturan berhasil disimpan ke Cloud!\n🔑 Kode Kunci Pembahasan aktif: ${discCode}`);
+        alert(`✅ Pengaturan berhasil disimpan ke Cloud!\n🔑 Kode Pembahasan: ${discCode}\n👨‍🏫 PIN Rekap Guru: ${teacherPin}`);
       } catch (e) {
         alert('Gagal menyimpan pengaturan ke cloud.');
       }
@@ -1097,6 +1105,7 @@
         alert("Gagal menyimpan jadwal otomatis ke cloud.");
       }
     }
+
     async function toggleLock(pkg) {
       try {
         if (!cachedCloudData.status) cachedCloudData.status = JSON.parse(JSON.stringify(DEFAULT_STATUS));
@@ -1120,6 +1129,7 @@
         fetchCloudSettings();
       }
     }
+
     async function updateToken(pkg, val) {
       try {
         if (!cachedCloudData.tokens) cachedCloudData.tokens = JSON.parse(JSON.stringify(DEFAULT_TOKENS));
@@ -1137,6 +1147,7 @@
         });
       } catch(e) { alert("Gagal memperbarui token ke cloud."); }
     }
+
     async function promptDeleteSpecificPackageData() {
       const targetSub = document.getElementById('resetSubjectTarget').value;
       const targetPkg = document.getElementById('resetPackageTarget').value;
@@ -1166,6 +1177,7 @@
         alert("Terjadi kesalahan koneksi: " + e.message);
       }
     }
+
     async function cleanCloudDuplicates() {
       await syncOnlineData();
       if (!confirm(`Sistem akan merapikan database Cloud Firebase sehingga setiap siswa hanya memiliki 1 data terbaru per mapel & paket (Total data unik saat ini: ${globalSubmissions.length}). Lanjutkan?`)) return;
@@ -1190,6 +1202,7 @@
         alert('Error: ' + e.message);
       }
     }
+
     async function syncOnlineData() {
       const btn = document.getElementById('btnSync');
       if (btn) btn.innerText = "⏳ Memuat Ribuan Data...";
@@ -1213,6 +1226,7 @@
       if (btn) btn.innerText = "🔄 Ambil Data Cloud";
       renderAdminDashboard();
     }
+
     function switchAdminSubject(sub) {
       currentAdminSubject = sub;
       selectedPackageFilter = 'ALL';
@@ -1226,6 +1240,7 @@
       renderAdminLockControls(cachedCloudData.status, cachedCloudData.tokens);
       renderAdminDashboard();
     }
+
     function renderFilterTabs() {
       const container = document.getElementById('packageFilterTabs');
       container.innerHTML = '';
@@ -1240,6 +1255,7 @@
         container.appendChild(btn);
       });
     }
+
     function populateAnalysisPackageOptions() {
       const sel = document.getElementById('analysisPackageFilter');
       if (!sel) return;
@@ -1248,6 +1264,7 @@
         : ["Try Out 1", "Try Out 2", "Try Out 3", "Try Out 4", "Try Out 5", "ALL"];
       sel.innerHTML = keys.map(k => `<option value="${k}">${k === 'ALL' ? '📦 Gabungan Semua Paket' : '📦 ' + k}</option>`).join('');
     }
+
     function populateAnalysisSchoolOptions() {
       const regionVal = document.getElementById('analysisRegionFilter')?.value || 'ALL';
       const schSel = document.getElementById('analysisSchoolFilter');
@@ -1261,10 +1278,12 @@
         filteredSchools.map(sch => `<option value="${sch}">${sch}</option>`).join('');
       if (filteredSchools.includes(prevVal)) schSel.value = prevVal;
     }
+
     function onAnalysisRegionChange() {
       populateAnalysisSchoolOptions();
       renderItemAnalysisTable();
     }
+
     function switchViewMode(mode) {
       currentViewMode = mode;
       ['viewStudentsSection', 'viewLiveSection', 'viewParticipationSection', 'viewSchoolsSection', 'viewDistrictsSection', 'viewAnalysisSection'].forEach(id => {
@@ -1273,7 +1292,7 @@
       });
       ['tabBtnStudents', 'tabBtnLive', 'tabBtnParticipation', 'tabBtnSchools', 'tabBtnDistricts', 'tabBtnAnalysis'].forEach(id => {
         const el = document.getElementById(id);
-        if(el) el.className = "px-4 py-2 font-bold text-xs rounded-xl bg-slate-100 text-slate-700 cursor-pointer inline-flex items-center gap-1.5";
+        if (el) el.className = "px-4 py-2 font-bold text-xs rounded-xl bg-slate-100 text-slate-700 cursor-pointer inline-flex items-center gap-1.5";
       });
       if (mode === 'students') {
         document.getElementById('viewStudentsSection').classList.remove('hidden');
@@ -1301,6 +1320,7 @@
         renderItemAnalysisTable();
       }
     }
+
     function renderAdminDashboard() {
       updateAdminKpiCards();
       if (currentViewMode === 'students') renderAdminTable();
@@ -1312,7 +1332,7 @@
     }
 
     // =========================================================================
-    // FITUR 1: LIVE MONITORING SISWA SEDANG UJIAN (HEARTBEAT REAL-TIME)
+    // LIVE MONITORING SISWA SEDANG UJIAN
     // =========================================================================
     function startLivePolling() {
       if (livePollingTimer) clearInterval(livePollingTimer);
@@ -1331,7 +1351,6 @@
           Object.entries(data).forEach(([key, val]) => {
             if (val && typeof val === 'object') {
               const lastPing = Number(val.lastPing) || 0;
-              // Anggap aktif jika sinyal heartbeat masuk dalam 3 menit terakhir
               if (now - lastPing <= 180000) {
                 liveSessionsList.push({ _key: key, ...val });
               }
@@ -1384,8 +1403,6 @@
       }
       filtered.sort((a, b) => (Number(b.lastPing) || 0) - (Number(a.lastPing) || 0));
 
-      const lockedCount = filtered.filter(s => s.isLocked).length;
-      const activeCount = filtered.length - lockedCount;
       const cardsEl = document.getElementById('liveSummaryCards');
       if (cardsEl) {
         cardsEl.innerHTML = `
@@ -1394,12 +1411,8 @@
             <span class="text-2xl font-black text-emerald-950">${filtered.length} <span class="text-xs font-bold text-emerald-700">Online</span></span>
           </div>
           <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200">
-            <span class="block text-[10px] font-black uppercase text-teal-700">Status Mengerjakan Normal</span>
-            <span class="text-2xl font-black text-teal-900">${activeCount} <span class="text-xs font-bold text-teal-700">Siswa</span></span>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
-            <span class="block text-[10px] font-black uppercase text-sky-700">Mode Pengawasan</span>
-            <span class="text-lg font-black text-sky-900 mt-1 block">Bebas Fullscreen</span>
+            <span class="block text-[10px] font-black uppercase text-teal-700">Status Sesi</span>
+            <span class="text-2xl font-black text-teal-900">Aktif <span class="text-xs font-bold text-teal-700">Heartbeat 25 dtk</span></span>
           </div>
         `;
       }
@@ -1417,9 +1430,6 @@
         const secsLeft = secs % 60;
         const timeStr = `${String(minsLeft).padStart(2, '0')}:${String(secsLeft).padStart(2, '0')}`;
         const dist = s.district || getSchoolDistrict(s.school);
-        const statusBadge = s.isLocked
-          ? `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 font-black text-[10px]">🔒 Terkunci (${s.cheatCount || 1}x)</span>`
-          : `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px]">🟢 Aktif Mengerjakan</span>`;
 
         return `
           <tr class="hover:bg-emerald-50/40 transition">
@@ -1435,14 +1445,14 @@
               <span class="block text-[10px] text-slate-500 font-semibold mt-0.5">Terjawab: ${s.answeredCount || 0}</span>
             </td>
             <td class="py-2.5 px-3 text-center font-mono font-black text-rose-700">${timeStr}</td>
-            <td class="py-2.5 px-4 text-center">${statusBadge}</td>
+            <td class="py-2.5 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px]">🟢 Aktif Mengerjakan</span></td>
           </tr>
         `;
       }).join('');
     }
 
     // =========================================================================
-    // FITUR 3: QR CODE AKSES PORTAL & KARTU TOKEN RUANG
+    // QR CODE AKSES PORTAL & KARTU TOKEN RUANG
     // =========================================================================
     function openQrTokenModal() {
       const portalUrl = new URL('index.html', window.location.href).href;
@@ -1490,7 +1500,7 @@
     }
 
     // =========================================================================
-    // FITUR 4: STATUS PARTISIPASI SEKOLAH (150 SD DI 4 KECAMATAN)
+    // STATUS PARTISIPASI SEKOLAH (150 SD DI 4 KECAMATAN)
     // =========================================================================
     function populateParticipationPackageOptions() {
       const sel = document.getElementById('partPackageFilter');
@@ -1584,6 +1594,7 @@
         </tr>
       `).join('');
     }
+
     function updateAdminKpiCards() {
       const container = document.getElementById('adminKpiCards');
       if (!container) return;
@@ -1621,6 +1632,7 @@
         </div>
       `;
     }
+
     function getNormalizedScore(s) {
       let score = Number(s.finalScore);
       if (isNaN(score) || score === 0) {
@@ -1634,6 +1646,7 @@
       }
       return score;
     }
+
     function renderAdminTable() {
       const targetSub = currentAdminSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
       let data = globalSubmissions.filter(s => s.subject && s.subject.toLowerCase() === targetSub.toLowerCase());
@@ -1685,7 +1698,7 @@
       });
     }
 
-    // FUNGSI RENDER REKAP PERINGKAT SEKOLAH DINAMIS SESUAI PILIHAN URUTAN MAPEL
+    // REKAP PERINGKAT SEKOLAH
     function renderSchoolRankingTable() {
       const pkgVal = document.getElementById('schoolPackageFilter').value;
       const regionVal = document.getElementById('schoolRegionFilter')?.value || 'ALL';
@@ -2095,7 +2108,7 @@
     }
 
     // =========================================================================
-    // VIEW 3: ANALISIS BUTIR SOAL PER MAPEL & PAKET (NO. 1 s.d. 30)
+    // ANALISIS BUTIR SOAL PER MAPEL & PAKET (NO. 1 s.d. 30)
     // =========================================================================
     function renderItemAnalysisTable() {
       const targetSub = currentAdminSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
@@ -2108,7 +2121,6 @@
       tbody.innerHTML = '';
       latestComputedAnalysisRows = [];
 
-      // Filter peserta berdasarkan mapel, paket, wilayah, dan sekolah
       const allSubPkg = globalSubmissions.filter(s => {
         if (!s.subject || s.subject.toLowerCase() !== targetSub.toLowerCase()) return false;
         if (pkgFilter !== 'ALL' && (s.package || '').toLowerCase() !== pkgFilter.toLowerCase()) return false;
@@ -2119,7 +2131,6 @@
 
       const dataWithDetails = allSubPkg.filter(s => s.detailAnswers && typeof s.detailAnswers === 'object' && Object.keys(s.detailAnswers).length > 0);
 
-      // Kasus 1: Tidak ada data sama sekali
       if (allSubPkg.length === 0) {
         if (summaryBanner) {
           summaryBanner.innerHTML = `
@@ -2136,7 +2147,6 @@
         return;
       }
 
-      // Siapkan struktur butir soal nomor 1 sampai 30
       const itemStats = {};
       for (let n = 1; n <= 30; n++) {
         itemStats[n] = {
@@ -2149,7 +2159,6 @@
       }
 
       if (dataWithDetails.length > 0) {
-        // Hitung persis per nomor dari detailAnswers
         dataWithDetails.forEach(s => {
           const details = s.detailAnswers || {};
           for (let n = 1; n <= 30; n++) {
@@ -2166,7 +2175,6 @@
           }
         });
       } else {
-        // Fallback estimasi jika data lama belum memiliki detailAnswers
         const totalPeserta = allSubPkg.length;
         const maxSoal = Number(allSubPkg[0].maxRawScore) || 30;
         const rataBenar = allSubPkg.reduce((acc, s) => acc + (Number(s.rawScore) || 0), 0) / totalPeserta;
@@ -2179,7 +2187,6 @@
         tbody.innerHTML = `<tr><td colspan="5" class="py-2.5 px-4 bg-amber-50 text-amber-900 text-[11px] font-semibold">ℹ️ Data lama pada filter ini belum menyimpan rincian jawaban per nomor (<code>detailAnswers</code>). Angka di bawah menampilkan estimasi dari rata-rata skor mentah <b>${totalPeserta} peserta</b>:</td></tr>`;
       }
 
-      // Susun array hasil 1 - 30 dan hitung statistik tertinggi/terendah
       const rows = [];
       for (let n = 1; n <= 30; n++) {
         const st = itemStats[n];
@@ -2213,7 +2220,6 @@
       }
       latestComputedAnalysisRows = rows;
 
-      // Hitung Soal Termudah, Soal Tersukar, dan Rata-rata Daya Serap
       const activeRows = rows.filter(r => r.responden > 0);
       let easiest = activeRows[0] || rows[0];
       let hardest = activeRows[0] || rows[0];
@@ -2254,7 +2260,6 @@
         `;
       }
 
-      // Render baris tabel No. 1 sampai 30
       rows.forEach(r => {
         const tr = document.createElement('tr');
         tr.className = "hover:bg-teal-50/50 transition";
@@ -2342,15 +2347,18 @@
       document.getElementById('adminCertNumber').innerText = `No: 400.3.11.1/TKA-MRG/2026/${Math.floor(1000 + Math.random() * 9000)}`;
       document.getElementById('adminCertificateModal').classList.remove('hidden');
     }
+
     function printSingleCertificate() {
       document.body.classList.remove('mode-table');
       document.body.classList.add('mode-cert');
       window.print();
     }
+
     function closeAdminCertificateModal() {
       document.body.classList.remove('mode-cert');
       document.getElementById('adminCertificateModal').classList.add('hidden');
     }
+
     function printBatchCertificatesForSchool() {
       const schFilter = document.getElementById('adminFilterSchool').value;
       if (!schFilter) {
@@ -2380,6 +2388,8 @@
         if (score >= 90) predikat = "SANGAT MEMUASKAN / DENGAN PUJIAN";
         else if (score >= 80) predikat = "SANGAT BAIK";
         const certNo = `No: 400.3.11.1/TKA-MRG/2026/${1001 + idx}`;
+        const pTopId = `batchStampTop_${idx}`;
+        const pBotId = `batchStampBot_${idx}`;
         return `
           <div class="batch-cert-page">
             <div class="w-full max-w-4xl mx-auto p-8 border-8 border-double border-amber-500 bg-gradient-to-b from-amber-50/40 via-white to-amber-50/40 rounded-xl text-center text-slate-900">
@@ -2427,10 +2437,10 @@
                         <ellipse cx="120" cy="70" rx="103" ry="53" fill="none" stroke="#4f46e5" stroke-width="1.8" style="stroke-opacity: 0.85;"/>
                         <line x1="22" y1="52" x2="218" y2="52" stroke="#4f46e5" stroke-width="2" style="stroke-opacity: 0.85;"/>
                         <line x1="22" y1="88" x2="218" y2="88" stroke="#4f46e5" stroke-width="2" style="stroke-opacity: 0.85;"/>
-                        <text fill="#4338ca" font-size="11" font-weight="900" font-family="'Plus Jakarta Sans', sans-serif" letter-spacing="3.5"><textPath href="#stampP1Batch_${idx}" startOffset="50%" text-anchor="middle">KORWIL BIDDIKBUD</textPath></text>
-                        <text fill="#4338ca" font-size="10.5" font-weight="900" font-family="'Plus Jakarta Sans', sans-serif" letter-spacing="2.2"><textPath href="#stampP2Batch_${idx}" startOffset="50%" text-anchor="middle">★ KECAMATAN MRANGGEN ★</textPath></text>
+                        <text fill="#4338ca" font-size="11" font-weight="900" font-family="'Plus Jakarta Sans', sans-serif" letter-spacing="3.5"><textPath href="#${pTopId}" startOffset="50%" text-anchor="middle">KORWIL BIDDIKBUD</textPath></text>
+                        <text fill="#4338ca" font-size="10.5" font-weight="900" font-family="'Plus Jakarta Sans', sans-serif" letter-spacing="2.2"><textPath href="#${pBotId}" startOffset="50%" text-anchor="middle">★ KECAMATAN MRANGGEN ★</textPath></text>
                         <text x="120" y="74" text-anchor="middle" fill="#4338ca" font-size="17" font-weight="900" font-family="'Cinzel', serif" letter-spacing="2">SIE KEGURUAN</text>
-                        <defs><path id="stampP1Batch_${idx}" d="M 32,70 A 88,44 0 0,1 208,70" fill="none"/><path id="stampP2Batch_${idx}" d="M 28,70 A 92,48 0 0,0 212,70" fill="none"/></defs>
+                        <defs><path id="${pTopId}" d="M 32,70 A 88,44 0 0,1 208,70" fill="none"/><path id="${pBotId}" d="M 28,70 A 92,48 0 0,0 212,70" fill="none"/></defs>
                       </svg>
                     </div>
                     <div class="relative z-20 w-full h-full flex items-center">
@@ -2458,6 +2468,7 @@
         document.body.classList.remove('mode-batch-cert');
       }, 300);
     }
+
     function triggerPrintMode(type) {
       document.body.classList.remove('mode-cert');
       document.body.classList.add('mode-table');
@@ -2483,6 +2494,7 @@
       document.getElementById('printReportSubtitle').innerText = `Paket: ${pkgText} • Tahun Pelajaran 2026`;
       setTimeout(() => window.print(), 250);
     }
+
     function exportToExcel() {
       if (globalSubmissions.length === 0) {
         alert('Data kosong! Silakan klik "🔄 Ambil Data Cloud" terlebih dahulu.');
@@ -2530,7 +2542,6 @@
         });
       };
 
-      // Sheet 1: Rekap Peringkat Sekolah
       const schoolMap = {};
       filtered.forEach(s => {
         const sch = s.school || 'Tanpa Sekolah';
@@ -2550,7 +2561,6 @@
         .map((r, i) => ({ 'Peringkat': i + 1, ...r }));
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(schoolRows), 'Peringkat Sekolah');
 
-      // Sheet 2 - 5: Per Kecamatan
       ['MRANGGEN', 'SAYUNG', 'DEMPET', 'GAJAH'].forEach(dist => {
         const distList = filtered.filter(s => getSchoolDistrict(s.school) === dist);
         const rows = distList.length > 0
@@ -2559,7 +2569,6 @@
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), `Kec. ${dist}`);
       });
 
-      // Sheet 6: Semua Data Gabungan
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(buildStudentSheetRows(filtered)), 'Semua Peserta');
 
       const pkgSlug = selectedPackageFilter === 'ALL' ? 'Semua_Paket' : selectedPackageFilter.replace(/\s+/g, '_');
@@ -2579,6 +2588,7 @@
       link.download = `Rekap_TKA_Mranggen_${Date.now()}.csv`;
       link.click();
     }
+
     window.addEventListener('DOMContentLoaded', () => {
       const sel = document.getElementById('adminFilterSchool');
       LIST_SEKOLAH_GABUNGAN.forEach(sch => {
