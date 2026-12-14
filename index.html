@@ -3247,6 +3247,9 @@
       latestSubmissionData = {
         id: `TKA-${nowObj.getTime()}`,
         dateTime: formattedDateTime,
+        date: formattedDateTime,
+        waktu: formattedDateTime,
+        tanggal: formattedDateTime,
         name: currentUser.name,
         school: currentUser.school,
         className: currentUser.className,
@@ -3259,7 +3262,8 @@
         status: isPass ? 'Lulus' : 'Remedial',
         durationMinutes: durationMinutes,
         detailAnswers: detailAnswers,
-        timestamp: nowObj.toISOString()
+        timestamp: formattedDateTime,
+        isoTimestamp: nowObj.toISOString()
       };
 
       saveSubmission(latestSubmissionData);
