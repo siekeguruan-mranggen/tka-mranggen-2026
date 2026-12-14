@@ -101,7 +101,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h3 class="text-xs font-black uppercase tracking-wider text-indigo-950">📢 Pengumuman Live, Kode Pembahasan & PIN Rekap Guru</h3>
-          <p class="text-[11px] text-slate-600">Atur teks berjalan portal siswa, kode buka kunci pembahasan, dan PIN akses rekap nilai untuk Guru/Kepala Sekolah.</p>
+          <p class="text-[11px] text-slate-600">Atur teks berjalan portal siswa, kode buka kunci pembahasan, PIN master, dan PIN unik per sekolah (150 SD/MI).</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="saveLiveAnnouncement()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl shadow-xs transition cursor-pointer">💾 Simpan Pengaturan</button>
@@ -118,8 +118,11 @@
           <input type="text" id="adminDiscussionCodeInput" placeholder="BAHAS26" class="w-full px-3 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50/70 text-xs font-mono font-black uppercase tracking-widest text-amber-950 outline-none focus:ring-2 focus:ring-amber-500">
         </div>
         <div class="sm:col-span-3">
-          <label class="block text-[10px] font-black uppercase text-teal-900 mb-1">👨‍🏫 PIN Rekap Guru:</label>
-          <input type="text" id="adminTeacherPinInput" placeholder="GURU26" class="w-full px-3 py-2.5 rounded-xl border-2 border-teal-300 bg-teal-50/70 text-xs font-mono font-black uppercase tracking-widest text-teal-950 outline-none focus:ring-2 focus:ring-teal-500">
+          <label class="block text-[10px] font-black uppercase text-teal-900 mb-1">👨‍🏫 PIN Master Guru:</label>
+          <div class="flex gap-1.5">
+            <input type="text" id="adminTeacherPinInput" placeholder="GURU26" class="w-full px-3 py-2.5 rounded-xl border-2 border-teal-300 bg-teal-50/70 text-xs font-mono font-black uppercase tracking-widest text-teal-950 outline-none focus:ring-2 focus:ring-teal-500">
+            <button type="button" onclick="openSchoolPinsModal()" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-[11px] shrink-0 shadow-xs cursor-pointer" title="Kelola PIN Unik 150 SD/MI">🏫 PIN SD</button>
+          </div>
         </div>
       </div>
     </div>
@@ -685,6 +688,52 @@
   <!-- CONTAINER CETAK PIAGAM KOLEKTIF (BATCH PRINT) -->
   <div id="batchCertificateContainer" class="hidden"></div>
 
+  <!-- MODAL KELOLA PIN UNIK PER SEKOLAH (150 SD/MI) -->
+  <div id="schoolPinsModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white max-w-4xl w-full rounded-3xl p-5 sm:p-7 shadow-2xl border-2 border-teal-300 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900">🏫 Pengaturan PIN Unik Per Sekolah (150 SD/MI)</h3>
+          <p class="text-[11px] font-semibold text-slate-500">Setiap SD otomatis memiliki PIN unik sendiri dan dapat disesuaikan lalu dibagikan ke Kepala Sekolah/Operator.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="exportSchoolPinsCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-xs cursor-pointer">📥 Unduh Daftar PIN (.csv)</button>
+          <button type="button" onclick="saveSchoolPinsToCloud()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-xs shadow-xs cursor-pointer">💾 Simpan Semua PIN</button>
+          <button type="button" onclick="closeSchoolPinsModal()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-black text-slate-700 cursor-pointer">✕ Tutup</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+        <div>
+          <select id="pinModalRegionFilter" onchange="renderSchoolPinsTable()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white outline-none cursor-pointer">
+            <option value="ALL">🌍 Semua Kecamatan (150 SD)</option>
+            <option value="MRANGGEN">Kecamatan Mranggen (53 SD)</option>
+            <option value="SAYUNG">Kecamatan Sayung (33 SD)</option>
+            <option value="DEMPET">Kecamatan Dempet (33 SD)</option>
+            <option value="GAJAH">Kecamatan Gajah (31 SD)</option>
+          </select>
+        </div>
+        <div>
+          <input type="text" id="pinModalSearchInput" onkeyup="renderSchoolPinsTable()" placeholder="Cari nama sekolah..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white outline-none">
+        </div>
+      </div>
+
+      <div class="overflow-x-auto max-h-96 overflow-y-auto border border-slate-200 rounded-2xl">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-teal-100/80 text-[10px] font-black uppercase text-teal-950 sticky top-0">
+            <tr>
+              <th class="py-2.5 px-3 text-center w-12">No</th>
+              <th class="py-2.5 px-4">Nama Sekolah (SD/MI)</th>
+              <th class="py-2.5 px-3 text-center">Kecamatan</th>
+              <th class="py-2.5 px-4 text-center w-44">PIN Akses Sekolah</th>
+            </tr>
+          </thead>
+          <tbody id="schoolPinsTableBody" class="text-xs divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <script>
     const FIREBASE_DB_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json";
     const FIREBASE_SETTINGS_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/pengaturan_ujian.json";
@@ -917,7 +966,8 @@
       shuffle: DEFAULT_SHUFFLE,
       announcement: "",
       discussionCode: "BAHAS26",
-      teacherPin: "GURU26"
+      teacherPin: "GURU26",
+      schoolPins: {}
     };
 
     function getNormalizedStatus(statusMap, sub, pkg) {
@@ -1009,7 +1059,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(cachedCloudData)
         });
-        alert(`✅ Pengaturan berhasil disimpan ke Cloud!\n🔑 Kode Pembahasan: ${discCode}\n👨‍🏫 PIN Rekap Guru: ${teacherPin}`);
+        alert(`✅ Pengaturan berhasil disimpan ke Cloud!\n🔑 Kode Pembahasan: ${discCode}\n👨‍🏫 PIN Master Guru: ${teacherPin}`);
       } catch (e) {
         alert('Gagal menyimpan pengaturan ke cloud.');
       }
@@ -1146,6 +1196,98 @@
           body: JSON.stringify(cachedCloudData) 
         });
       } catch(e) { alert("Gagal memperbarui token ke cloud."); }
+    }
+
+    // =========================================================================
+    // PIN UNIK PER SEKOLAH (150 SD/MI)
+    // =========================================================================
+    function getDefaultSchoolPin(schName) {
+      const idx = LIST_SEKOLAH_GABUNGAN.findIndex(s => s.toUpperCase() === (schName || '').trim().toUpperCase());
+      const dist = getSchoolDistrict(schName);
+      const prefix = dist === 'MRANGGEN' ? 'MRG' : (dist === 'SAYUNG' ? 'SAY' : (dist === 'DEMPET' ? 'DMP' : 'GJH'));
+      const numStr = String((idx >= 0 ? idx + 1 : 99)).padStart(3, '0');
+      const letter = String.fromCharCode(65 + ((idx >= 0 ? idx * 7 + 3 : 0) % 26));
+      return `${prefix}${numStr}${letter}`;
+    }
+
+    function getEffectiveSchoolPin(schName) {
+      const upperSch = (schName || '').trim().toUpperCase();
+      const safeKey = upperSch.replace(/[^A-Z0-9]/g, '_');
+      if (cachedCloudData.schoolPins && cachedCloudData.schoolPins[safeKey] && String(cachedCloudData.schoolPins[safeKey]).trim().length > 0) {
+        return String(cachedCloudData.schoolPins[safeKey]).trim().toUpperCase();
+      }
+      return getDefaultSchoolPin(schName);
+    }
+
+    function openSchoolPinsModal() {
+      if (!cachedCloudData.schoolPins) cachedCloudData.schoolPins = {};
+      renderSchoolPinsTable();
+      document.getElementById('schoolPinsModal').classList.remove('hidden');
+    }
+
+    function closeSchoolPinsModal() {
+      document.getElementById('schoolPinsModal').classList.add('hidden');
+    }
+
+    function onSingleSchoolPinChange(safeKey, newVal) {
+      if (!cachedCloudData.schoolPins) cachedCloudData.schoolPins = {};
+      const cleaned = (newVal || '').trim().toUpperCase();
+      if (cleaned) cachedCloudData.schoolPins[safeKey] = cleaned;
+      else delete cachedCloudData.schoolPins[safeKey];
+    }
+
+    function renderSchoolPinsTable() {
+      const regionVal = document.getElementById('pinModalRegionFilter')?.value || 'ALL';
+      const searchVal = (document.getElementById('pinModalSearchInput')?.value || '').trim().toLowerCase();
+      const tbody = document.getElementById('schoolPinsTableBody');
+      if (!tbody) return;
+
+      const filtered = LIST_SEKOLAH_GABUNGAN.filter(sch => {
+        if (regionVal !== 'ALL' && getSchoolDistrict(sch) !== regionVal) return false;
+        if (searchVal && !sch.toLowerCase().includes(searchVal)) return false;
+        return true;
+      });
+
+      tbody.innerHTML = filtered.map((sch, idx) => {
+        const dist = getSchoolDistrict(sch);
+        const safeKey = sch.trim().toUpperCase().replace(/[^A-Z0-9]/g, '_');
+        const pinVal = getEffectiveSchoolPin(sch);
+        return `
+          <tr class="hover:bg-teal-50/40">
+            <td class="py-2 px-3 text-center font-bold">${idx + 1}</td>
+            <td class="py-2 px-4 font-black text-slate-900">${sch}</td>
+            <td class="py-2 px-3 text-center font-bold text-teal-800">${dist}</td>
+            <td class="py-2 px-4 text-center">
+              <input type="text" value="${pinVal}" onchange="onSingleSchoolPinChange('${safeKey}', this.value)" class="w-32 px-2.5 py-1 rounded-lg border border-teal-300 bg-teal-50/50 text-center font-mono font-black uppercase tracking-widest text-teal-950 outline-none focus:ring-2 focus:ring-teal-500">
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function saveSchoolPinsToCloud() {
+      try {
+        await fetch(FIREBASE_SETTINGS_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(cachedCloudData)
+        });
+        alert('✅ Seluruh PIN unik sekolah berhasil disimpan ke Cloud!');
+      } catch (e) {
+        alert('Gagal menyimpan daftar PIN sekolah ke cloud.');
+      }
+    }
+
+    function exportSchoolPinsCSV() {
+      let csv = 'No,Nama Sekolah (SD/MI),Kecamatan,PIN Akses Rekap Sekolah\n';
+      LIST_SEKOLAH_GABUNGAN.forEach((sch, idx) => {
+        csv += `${idx + 1},"${sch}","${getSchoolDistrict(sch)}","${getEffectiveSchoolPin(sch)}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Daftar_PIN_Rekap_150_Sekolah_TKA_2026.csv`;
+      link.click();
     }
 
     async function promptDeleteSpecificPackageData() {
