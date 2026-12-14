@@ -769,44 +769,6 @@
     </div>
   </div>
 
-  <!-- MODAL UJIAN TERKUNCI (ANTI-CURANG & FULLSCREEN LOCK ADAPTIF) -->
-  <div id="examLockModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-md flex flex-col items-center justify-center p-4 select-none">
-    <div id="examViolationBanner" class="mb-4 max-w-md w-full bg-white rounded-2xl p-3.5 shadow-xl border border-rose-200 flex items-start justify-between gap-3 transition-all">
-      <div class="flex items-start gap-3 text-left">
-        <div class="w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center font-black text-xs shrink-0 mt-0.5">✕</div>
-        <div>
-          <p class="text-xs sm:text-sm font-black text-slate-900 leading-snug" id="examViolationTitle">Anda keluar dari halaman ujian</p>
-          <p class="text-[11px] font-semibold text-slate-500 mt-0.5" id="examViolationDesc">Tercatat dan akan dievaluasi oleh guru.</p>
-        </div>
-      </div>
-      <button type="button" onclick="document.getElementById('examViolationBanner').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 font-black text-xs px-1.5 py-0.5 rounded-lg cursor-pointer" title="Tutup notifikasi">✕</button>
-    </div>
-
-    <div class="bg-white max-w-md w-full rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 text-center space-y-4">
-      <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-2xl shadow-inner">🔒</div>
-      <div>
-        <h3 class="text-xl sm:text-2xl font-black text-slate-900">Ujian Terkunci</h3>
-        <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1.5 leading-relaxed" id="examLockSubtitle">
-          Anda keluar dari layar ujian atau Mode Fullscreen. Ketuk tombol di bawah untuk kembali dan melanjutkan ujian.
-        </p>
-      </div>
-
-      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 flex items-center gap-3 text-left">
-        <span class="w-6 h-6 rounded-full border border-slate-400 text-slate-600 flex items-center justify-center text-xs font-black shrink-0">i</span>
-        <p class="text-xs font-semibold text-slate-700 leading-snug" id="examLockInfoText">
-          Soal tidak bisa dikerjakan di luar Mode Fullscreen atau saat berpindah tab/aplikasi.
-        </p>
-      </div>
-
-      <button type="button" onclick="resumeExamFullscreen()" id="btnResumeFullscreen" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-black text-sm shadow-lg shadow-orange-500/30 transition flex items-center justify-center gap-2 cursor-pointer">
-        <span>⛶</span>
-        <span id="btnResumeFullscreenText">Kembali ke Fullscreen</span>
-      </button>
-
-      <p class="text-[11px] font-bold text-rose-600" id="examViolationCounterText">Total pelanggaran tercatat: 1 kali</p>
-    </div>
-  </div>
-
   <!-- MODAL ZOOM GAMBAR SOAL (LIGHTBOX TANPA KELUAR FULLSCREEN) -->
   <div id="imageZoomModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex flex-col justify-between p-3 sm:p-5">
     <div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-700 px-4 py-2.5 rounded-2xl text-white">
@@ -1865,10 +1827,6 @@
     let lastExamDetailAnswers = {};
     let isDiscussionUnlocked = false;
     let adminDiscussionCode = "BAHAS26";
-    let cheatLogs = [];
-    let isFullscreenSupported = false;
-    let isExamLocked = false;
-    let lastViolationTimestamp = 0;
     let examFontScaleStep = 0;
     let lightboxZoomLevel = 1;
     let isPortalSoundOn = true;
@@ -1942,8 +1900,8 @@
         totalQuestions: currentQuestions.length,
         answeredCount: answeredCount,
         timeRemaining: timeRemaining,
-        isLocked: isExamLocked,
-        cheatCount: cheatLogs.length,
+        isLocked: false,
+        cheatCount: 0,
         lastPing: Date.now(),
         updatedAt: new Date().toISOString()
       };
@@ -2308,123 +2266,9 @@
       }
     }
 
-    function checkFullscreenSupport() {
-      try {
-        const docEl = document.documentElement;
-        if (!docEl) {
-          isFullscreenSupported = false;
-          return false;
-        }
-        const enabled = document.fullscreenEnabled || document.webkitFullscreenEnabled || document.msFullscreenEnabled;
-        const hasMethod = Boolean(docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen);
-        const isIPhone = /iPhone|iPod/i.test(navigator.userAgent || '');
-        const isInIframe = window.self !== window.top;
-        isFullscreenSupported = Boolean(enabled && hasMethod && !isIPhone && !isInIframe);
-        return isFullscreenSupported;
-      } catch (e) {
-        isFullscreenSupported = false;
-        return false;
-      }
-    }
-
-    function isCurrentlyFullscreen() {
-      try {
-        return Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
-      } catch (e) {
-        return false;
-      }
-    }
-
-    async function requestExamFullscreen() {
-      if (!checkFullscreenSupport()) return false;
-      const docEl = document.documentElement;
-      try {
-        if (docEl.requestFullscreen) {
-          const promise = docEl.requestFullscreen();
-          if (promise && typeof promise.then === 'function') await promise;
-          return true;
-        } else if (docEl.webkitRequestFullscreen) {
-          docEl.webkitRequestFullscreen();
-          return true;
-        } else if (docEl.msRequestFullscreen) {
-          docEl.msRequestFullscreen();
-          return true;
-        }
-      } catch (err) {
-        isFullscreenSupported = false;
-      }
-      return false;
-    }
-
-    function exitExamFullscreenSafe() {
-      try {
-        if (isCurrentlyFullscreen()) {
-          if (document.exitFullscreen) {
-            const p = document.exitFullscreen();
-            if (p && typeof p.catch === 'function') p.catch(() => {});
-          } else if (document.webkitExitFullscreen) {
-            document.webkitExitFullscreen();
-          } else if (document.msExitFullscreen) {
-            document.msExitFullscreen();
-          }
-        }
-      } catch (e) {}
-    }
-
     function isExamScreenActive() {
       const examView = document.getElementById('viewExam');
       return Boolean(examView && !examView.classList.contains('hidden'));
-    }
-
-    function triggerExamLock(reasonLabel) {
-      if (!isExamScreenActive()) return;
-      if (document.getElementById('customConfirmSubmitModal')) return;
-
-      const now = Date.now();
-      if (now - lastViolationTimestamp > 1500) {
-        lastViolationTimestamp = now;
-        const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        cheatLogs.push(`${reasonLabel} pada pukul ${waktu}`);
-        persistCurrentExamState();
-      }
-
-      isExamLocked = true;
-      const modal = document.getElementById('examLockModal');
-      const banner = document.getElementById('examViolationBanner');
-      const titleEl = document.getElementById('examViolationTitle');
-      const subtitleEl = document.getElementById('examLockSubtitle');
-      const infoEl = document.getElementById('examLockInfoText');
-      const btnTextEl = document.getElementById('btnResumeFullscreenText');
-      const counterEl = document.getElementById('examViolationCounterText');
-
-      if (banner) banner.classList.remove('hidden');
-      if (titleEl) titleEl.innerText = reasonLabel;
-      if (counterEl) counterEl.innerText = `Total pelanggaran tercatat: ${cheatLogs.length} kali`;
-
-      if (checkFullscreenSupport()) {
-        if (subtitleEl) subtitleEl.innerText = "Anda keluar dari Mode Fullscreen atau halaman ujian. Ketuk tombol di bawah untuk kembali dan melanjutkan ujian.";
-        if (infoEl) infoEl.innerText = "Soal tidak bisa dikerjakan di luar Mode Fullscreen.";
-        if (btnTextEl) btnTextEl.innerText = "Kembali ke Fullscreen";
-      } else {
-        if (subtitleEl) subtitleEl.innerText = "Anda terdeteksi meninggalkan halaman ujian. Ketuk tombol di bawah untuk melanjutkan pengerjaan soal.";
-        if (infoEl) infoEl.innerText = "Harap tetap berada di halaman ujian hingga seluruh soal selesai dikumpulkan.";
-        if (btnTextEl) btnTextEl.innerText = "Lanjutkan Ujian";
-      }
-
-      if (modal) modal.classList.remove('hidden');
-      sendLiveHeartbeat();
-    }
-
-    async function resumeExamFullscreen() {
-      const modal = document.getElementById('examLockModal');
-      if (checkFullscreenSupport()) {
-        try {
-          await requestExamFullscreen();
-        } catch (e) {}
-      }
-      isExamLocked = false;
-      if (modal) modal.classList.add('hidden');
-      sendLiveHeartbeat();
     }
 
     async function fetchCloudSettingsForStudent() {
@@ -2493,7 +2337,7 @@
     function persistCurrentExamState() {
       const state = {
         selectedSubject, currentPackageKey, currentUser, currentQuestions,
-        currentQuestionIdx, userAnswers, raguStatus, cheatLogs, timeRemaining, isActive: true
+        currentQuestionIdx, userAnswers, raguStatus, timeRemaining, isActive: true
       };
       safeStorageSet('tka_active_exam_session_v16', JSON.stringify(state));
     }
@@ -2511,7 +2355,6 @@
             currentQuestionIdx = state.currentQuestionIdx || 0;
             userAnswers = state.userAnswers || {};
             raguStatus = state.raguStatus || {};
-            cheatLogs = state.cheatLogs || [];
             timeRemaining = state.timeRemaining;
             document.getElementById('userInitial').innerText = currentUser.name.charAt(0).toUpperCase();
             document.getElementById('examStudentName').innerText = currentUser.name;
@@ -2521,9 +2364,6 @@
             loadQuestion(currentQuestionIdx);
             startCountdownTimer();
             startLiveHeartbeat();
-            if (checkFullscreenSupport() && !isCurrentlyFullscreen()) {
-              triggerExamLock("Melanjutkan sesi ujian — aktifkan Mode Fullscreen");
-            }
             return true;
           }
         } catch (e) {
@@ -2860,8 +2700,6 @@
 
       userAnswers = {};
       raguStatus = {};
-      cheatLogs = [];
-      isExamLocked = false;
       fiveMinWarningPlayed = false;
       currentQuestionIdx = 0;
       timeRemaining = 75 * 60;
@@ -2872,7 +2710,6 @@
       );
 
       playSoundEffect('click');
-      await requestExamFullscreen();
 
       persistCurrentExamState();
       showScreen('viewExam');
@@ -3089,11 +2926,7 @@
     function submitExam() {
       clearInterval(examTimerInterval);
       stopLiveHeartbeat(true);
-      isExamLocked = false;
-      const lockModal = document.getElementById('examLockModal');
-      if (lockModal) lockModal.classList.add('hidden');
       closeImageZoomModal();
-      exitExamFullscreenSafe();
 
       let totalRawScore = 0;
       const maxRawScore = currentQuestions.length;
@@ -3191,8 +3024,6 @@
         finalScore: scale100,
         status: isPass ? 'Lulus' : 'Remedial',
         durationMinutes: durationMinutes,
-        cheatLogs: cheatLogs,
-        cheatCount: cheatLogs.length,
         detailAnswers: detailAnswers,
         timestamp: new Date().toISOString()
       };
@@ -3439,28 +3270,6 @@
         renderSubjectCard('Matematika', ['Ujicoba', 'Paket 1', 'Paket 2', 'Paket 3', 'Paket 4', 'Paket 5'], 'bg-emerald-500') +
         renderSubjectCard('Bahasa Indonesia', ['Try Out 1', 'Try Out 2', 'Try Out 3', 'Try Out 4', 'Try Out 5'], 'bg-purple-500');
     }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && isExamScreenActive()) {
-        triggerExamLock("Anda keluar dari halaman ujian (pindah tab/aplikasi)");
-      }
-    });
-
-    window.addEventListener('blur', () => {
-      if (isExamScreenActive() && !isExamLocked) {
-        triggerExamLock("Anda keluar dari layar ujian");
-      }
-    });
-
-    function handleFullscreenChange() {
-      if (isExamScreenActive() && checkFullscreenSupport() && !isCurrentlyFullscreen()) {
-        triggerExamLock("Anda keluar dari Mode Fullscreen");
-      }
-    }
-
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
-    document.addEventListener('msfullscreenchange', handleFullscreenChange);
 
     window.addEventListener('online', () => {
       flushPendingUploads(false);
