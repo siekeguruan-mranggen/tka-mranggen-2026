@@ -161,8 +161,21 @@
       body { background: white !important; background-image: none !important; }
       body::before { display: none !important; }
       body * { visibility: hidden; }
-      #certificateModal, #certificateModal * { visibility: visible; }
-      #certificateModal { position: absolute; left: 0; top: 0; width: 100%; border: none !important; box-shadow: none !important; padding: 0 !important; }
+      body:not(.print-teacher-mode) #certificateModal,
+      body:not(.print-teacher-mode) #certificateModal * { visibility: visible; }
+      body:not(.print-teacher-mode) #certificateModal { position: absolute; left: 0; top: 0; width: 100%; border: none !important; box-shadow: none !important; padding: 0 !important; }
+      body.print-teacher-mode #teacherPrintSheet,
+      body.print-teacher-mode #teacherPrintSheet * { visibility: visible; }
+      body.print-teacher-mode #teacherPrintSheet {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 8mm;
+      }
       .no-print { display: none !important; }
       @page { size: landscape; margin: 10mm; }
     }
@@ -935,7 +948,19 @@
               <option value="Try Out 4">Try Out 4</option>
               <option value="Try Out 5">Try Out 5</option>
             </select>
+            <button type="button" onclick="printTeacherSchoolPDF()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow-xs cursor-pointer">🖨️ Cetak / PDF SD</button>
             <button type="button" onclick="exportTeacherSchoolCSV()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-xs cursor-pointer">📥 Unduh CSV SD</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+          <div>
+            <label class="block text-[10px] font-black uppercase text-slate-600 mb-1">Nama Kepala Sekolah / Guru (Opsional Cetak PDF)</label>
+            <input type="text" id="teacherSignName" placeholder="Contoh: Drs. Ahmad Fauzi, M.Pd." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white outline-none">
+          </div>
+          <div>
+            <label class="block text-[10px] font-black uppercase text-slate-600 mb-1">NIP (Opsional Cetak PDF)</label>
+            <input type="text" id="teacherSignNip" placeholder="Contoh: 19700101 199503 1 001" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white outline-none">
           </div>
         </div>
 
@@ -960,6 +985,9 @@
       </div>
     </div>
   </div>
+
+  <!-- LEMBAR CETAK / PDF KHUSUS REKAP SEKOLAH (GURU / KEPALA SEKOLAH) -->
+  <div id="teacherPrintSheet" class="hidden"></div>
 
   <script>
     const FIREBASE_DB_URL = "https://tka-mranggen-2026-default-rtdb.firebaseio.com/nilai_tryout.json";
@@ -3653,6 +3681,81 @@
       link.href = URL.createObjectURL(blob);
       link.download = `Rekap_Nilai_${activeTeacherSchool.replace(/\s+/g, '_')}.csv`;
       link.click();
+    }
+
+    function printTeacherSchoolPDF() {
+      const rows = getFilteredTeacherSchoolRows();
+      if (rows.length === 0) {
+        showCustomToast("Tidak ada data siswa untuk dicetak ke PDF.");
+        return;
+      }
+      const subFilter = document.getElementById('teacherFilterSubject')?.value || 'ALL';
+      const pkgFilter = document.getElementById('teacherFilterPackage')?.value || 'ALL';
+      const total = rows.length;
+      const avg = (rows.reduce((a, b) => a + getCleanLeaderboardScore(b), 0) / total).toFixed(1);
+      const lulus = rows.filter(r => getCleanLeaderboardScore(r) >= 70).length;
+      const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      const signName = (document.getElementById('teacherSignName')?.value || '').trim();
+      const signNip = (document.getElementById('teacherSignNip')?.value || '').trim();
+
+      const sheet = document.getElementById('teacherPrintSheet');
+      if (!sheet) return;
+      sheet.innerHTML = `
+        <div class="border-b-2 border-slate-900 pb-3 mb-4 text-center">
+          <h2 class="text-base font-black uppercase tracking-wider text-slate-900">PEMERINTAH KABUPATEN DEMAK</h2>
+          <h3 class="text-sm font-black uppercase text-slate-900">REKAPITULASI HASIL SIMULASI TRYOUT TKA - ${activeTeacherSchool}</h3>
+          <p class="text-xs font-bold text-slate-700 mt-1">
+            Mapel: ${subFilter === 'ALL' ? 'Semua Mapel' : subFilter} • Paket: ${pkgFilter === 'ALL' ? 'Semua Paket' : pkgFilter} • Total: ${total} Siswa • Rata-rata: ${avg} • Tuntas (≥70): ${lulus} Siswa
+          </p>
+        </div>
+        <table class="w-full text-left border-collapse border border-slate-400 text-xs">
+          <thead>
+            <tr class="bg-slate-200 font-black uppercase text-[11px]">
+              <th class="border border-slate-400 py-2 px-2 text-center w-10">No</th>
+              <th class="border border-slate-400 py-2 px-3">Nama Lengkap Siswa</th>
+              <th class="border border-slate-400 py-2 px-2 text-center">Kelas</th>
+              <th class="border border-slate-400 py-2 px-3 text-center">Mata Pelajaran</th>
+              <th class="border border-slate-400 py-2 px-2 text-center">Paket</th>
+              <th class="border border-slate-400 py-2 px-2 text-center">Skor Benar</th>
+              <th class="border border-slate-400 py-2 px-2 text-center">Nilai Akhir</th>
+              <th class="border border-slate-400 py-2 px-3 text-center">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((s, idx) => {
+              const sc = getCleanLeaderboardScore(s);
+              const pass = sc >= 70;
+              return `
+                <tr>
+                  <td class="border border-slate-400 py-1.5 px-2 text-center font-bold">${idx + 1}</td>
+                  <td class="border border-slate-400 py-1.5 px-3 font-bold">${s.name || '-'}</td>
+                  <td class="border border-slate-400 py-1.5 px-2 text-center">${s.className || 'VI'}</td>
+                  <td class="border border-slate-400 py-1.5 px-3 text-center">${s.subject || '-'}</td>
+                  <td class="border border-slate-400 py-1.5 px-2 text-center">${s.package || '-'}</td>
+                  <td class="border border-slate-400 py-1.5 px-2 text-center">${s.rawScore || 0}</td>
+                  <td class="border border-slate-400 py-1.5 px-2 text-center font-black">${sc}</td>
+                  <td class="border border-slate-400 py-1.5 px-3 text-center font-bold">${pass ? 'Lulus' : 'Remedial'}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+        <div class="pt-8 mt-6 flex justify-end pr-10 text-xs text-slate-900" style="page-break-inside: avoid;">
+          <div class="text-left space-y-1">
+            <p>Demak, ${todayStr}</p>
+            <p class="font-bold">Kepala Sekolah / Guru Kelas VI</p>
+            <div class="h-14"></div>
+            <p class="font-black ${signName ? 'underline' : ''}">${signName || '______________________________'}</p>
+            <p class="text-[11px] font-bold">NIP. ${signNip}</p>
+          </div>
+        </div>
+      `;
+
+      document.body.classList.add('print-teacher-mode');
+      setTimeout(() => {
+        window.print();
+        document.body.classList.remove('print-teacher-mode');
+      }, 250);
     }
 
     window.addEventListener('online', () => {
