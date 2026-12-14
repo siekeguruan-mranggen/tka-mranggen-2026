@@ -3055,7 +3055,12 @@
       renderDiscussionList();
 
       const subNameLabel = selectedSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
+      const nowObj = new Date();
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const formattedDateTime = `${pad2(nowObj.getDate())}/${pad2(nowObj.getMonth() + 1)}/${nowObj.getFullYear()} ${pad2(nowObj.getHours())}.${pad2(nowObj.getMinutes())}`;
       latestSubmissionData = {
+        id: `TKA-${nowObj.getTime()}`,
+        dateTime: formattedDateTime,
         name: currentUser.name,
         school: currentUser.school,
         className: currentUser.className,
@@ -3068,7 +3073,7 @@
         status: isPass ? 'Lulus' : 'Remedial',
         durationMinutes: durationMinutes,
         detailAnswers: detailAnswers,
-        timestamp: new Date().toISOString()
+        timestamp: nowObj.toISOString()
       };
 
       saveSubmission(latestSubmissionData);
