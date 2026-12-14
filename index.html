@@ -1996,6 +1996,7 @@
     let isDiscussionUnlocked = false;
     let adminDiscussionCode = "BAHAS26";
     let adminTeacherPin = "GURU26";
+    let adminSchoolPinsMap = {};
     let activeTeacherSchool = "";
     let examFontScaleStep = 0;
     let lightboxZoomLevel = 1;
@@ -2459,6 +2460,10 @@
             adminTeacherPin = String(data.teacherPin).trim().toUpperCase();
             safeStorageSet('tka_teacher_pin_v1', adminTeacherPin);
           }
+          if (data.schoolPins && typeof data.schoolPins === 'object') {
+            adminSchoolPinsMap = data.schoolPins;
+            safeStorageSet('tka_school_pins_v1', JSON.stringify(adminSchoolPinsMap));
+          }
           const annText = document.getElementById('liveAnnouncementText');
           if (annText) {
             const customMsg = data.announcement ? String(data.announcement).trim() : '';
@@ -2472,7 +2477,29 @@
         if (cachedCode) adminDiscussionCode = cachedCode;
         const cachedPin = safeStorageGet('tka_teacher_pin_v1');
         if (cachedPin) adminTeacherPin = cachedPin;
+        const cachedSchoolPins = safeStorageGet('tka_school_pins_v1');
+        if (cachedSchoolPins) {
+          try { adminSchoolPinsMap = JSON.parse(cachedSchoolPins); } catch (err) {}
+        }
       }
+    }
+
+    function getDefaultSchoolPin(schName) {
+      const idx = LIST_SEKOLAH_MRANGGEN.findIndex(s => s.toUpperCase() === (schName || '').trim().toUpperCase());
+      const dist = getDistrictFromSchool(schName);
+      const prefix = dist === 'MRANGGEN' ? 'MRG' : (dist === 'SAYUNG' ? 'SAY' : (dist === 'DEMPET' ? 'DMP' : 'GJH'));
+      const numStr = String((idx >= 0 ? idx + 1 : 99)).padStart(3, '0');
+      const letter = String.fromCharCode(65 + ((idx >= 0 ? idx * 7 + 3 : 0) % 26));
+      return `${prefix}${numStr}${letter}`;
+    }
+
+    function getEffectiveSchoolPin(schName) {
+      const upperSch = (schName || '').trim().toUpperCase();
+      const safeKey = upperSch.replace(/[^A-Z0-9]/g, '_');
+      if (adminSchoolPinsMap && adminSchoolPinsMap[safeKey] && String(adminSchoolPinsMap[safeKey]).trim().length > 0) {
+        return String(adminSchoolPinsMap[safeKey]).trim().toUpperCase();
+      }
+      return getDefaultSchoolPin(schName);
     }
 
     function getAdminPackageStatus(sub, pkg) {
@@ -3583,7 +3610,10 @@
       const pin = (document.getElementById('teacherPinInput')?.value || '').trim().toUpperCase();
       const errEl = document.getElementById('teacherLoginError');
 
-      if (!sch || !pin || pin !== adminTeacherPin) {
+      const validSchoolPin = getEffectiveSchoolPin(sch);
+      const isPinValid = Boolean(pin && (pin === validSchoolPin || pin === adminTeacherPin));
+
+      if (!sch || !isPinValid) {
         if (errEl) errEl.classList.remove('hidden');
         playSoundEffect('warning');
         return;
