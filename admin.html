@@ -82,6 +82,7 @@
         <a href="index.html" target="_blank" class="px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl transition flex items-center gap-1.5 shadow-sm cursor-pointer">🌐 Buka Portal Siswa</a>
         <button onclick="openQrTokenModal()" class="px-3.5 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl transition flex items-center gap-1.5 shadow-sm cursor-pointer">📱 QR Code & Kartu Token</button>
         <button onclick="syncOnlineData()" id="btnSync" class="px-3.5 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs rounded-xl transition flex items-center gap-1.5 shadow-sm cursor-pointer">🔄 Ambil Data Cloud</button>
+        <button onclick="fixMisplacedSubjects()" class="px-3.5 py-2 bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer" title="Pindahkan data Try Out 1-5 yang nyasar ke Matematika menjadi Bahasa Indonesia (dan sebaliknya)">🛠️ Perbaiki Mapel Nyasar</button>
         <button onclick="cleanCloudDuplicates()" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-amber-950 font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer" title="Hapus permanen data nama ganda lama di Firebase">🧹 Bersihkan Duplikat</button>
         <button onclick="exportToExcel()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer" title="Unduh file Excel (.xlsx) rapi dengan sheet terpisah per kecamatan">📥 Export Excel (.xlsx)</button>
         <button onclick="exportToCSV()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">📊 Export CSV</button>
@@ -1342,6 +1343,68 @@
         }
       } catch (e) {
         alert('Error: ' + e.message);
+      }
+    }
+
+    async function fixMisplacedSubjects() {
+      try {
+        const resGet = await fetch(FIREBASE_DB_URL + "?t=" + new Date().getTime());
+        const dataObj = await resGet.json();
+        if (!dataObj) {
+          alert('Database Cloud masih kosong.');
+          return;
+        }
+        const rawList = Array.isArray(dataObj)
+          ? dataObj.filter(item => item && typeof item === 'object')
+          : Object.values(dataObj).filter(item => item && typeof item === 'object');
+
+        let fixedCount = 0;
+        const fixedList = rawList.map(item => {
+          const copy = { ...item };
+          const pkgLower = (copy.package || '').trim().toLowerCase();
+          const subLower = (copy.subject || '').trim().toLowerCase();
+
+          if ((pkgLower.startsWith('try out') || pkgLower.startsWith('tryout')) && subLower !== 'bahasa indonesia') {
+            copy.subject = 'Bahasa Indonesia';
+            fixedCount++;
+          } else if ((pkgLower === 'ujicoba' || pkgLower.startsWith('paket ')) && subLower !== 'matematika') {
+            copy.subject = 'Matematika';
+            fixedCount++;
+          }
+          return copy;
+        });
+
+        if (fixedCount === 0) {
+          alert('✅ Semua data di Cloud sudah berada pada mata pelajaran yang benar (tidak ada data nyasar).');
+          return;
+        }
+
+        if (!confirm(`Ditemukan ${fixedCount} data siswa yang nyasar mata pelajarannya (misal Try Out 1-5 tercatat di Matematika).\n\nPindahkan semua ke mata pelajaran yang benar sekarang tanpa menghapus nilainya?`)) {
+          return;
+        }
+
+        const deduped = deduplicateSubmissions(fixedList);
+        const cleanObj = {};
+        deduped.forEach(sub => {
+          const normKey = `${(sub.subject || '').trim().toUpperCase()}__${(sub.package || '').trim().toUpperCase()}__${(sub.school || '').trim().toUpperCase()}__${(sub.name || '').trim().replace(/\s+/g, ' ').toUpperCase()}`.replace(/[^A-Z0-9_-]/g, '_');
+          cleanObj[normKey] = sub;
+        });
+
+        const resPut = await fetch(FIREBASE_DB_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(cleanObj)
+        });
+
+        if (resPut.ok) {
+          globalSubmissions = deduped;
+          renderAdminDashboard();
+          alert(`✅ Berhasil! ${fixedCount} data siswa telah dipindahkan ke mata pelajaran yang benar beserta nilai aslinya!`);
+        } else {
+          alert('Gagal menyimpan perubahan ke Firebase.');
+        }
+      } catch (e) {
+        alert('Terjadi kesalahan: ' + e.message);
       }
     }
 
