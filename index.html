@@ -516,8 +516,8 @@
           - Skor Maksimal: <b>30 Poin</b><br>
           - <b class="text-emerald-700">Autosave aktif: Progres tersimpan otomatis.</b>
         </div>
-        <button type="button" onclick="startExam(event)" class="w-full py-4 rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 text-white font-extrabold text-sm shadow-lg shadow-teal-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer">
-          <span>Mulai Mengerjakan</span>
+        <button type="button" id="btnStartExam" onclick="startExam(event)" class="w-full py-4 rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 text-white font-extrabold text-sm shadow-lg shadow-teal-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <span id="btnStartExamLabel">Mulai Mengerjakan</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
       </div>
@@ -2439,13 +2439,16 @@
     }
 
     function isExamScreenActive() {
-      const examView = document.getElementById('viewExam');
-      return Boolean(examView && !examView.classList.contains('hidden'));
+      const el = document.getElementById('viewExam');
+      return el && !el.classList.contains('hidden');
     }
 
-    async function fetchCloudSettingsForStudent() {
+    async function fetchCloudSettingsForStudent(timeoutMs = 3500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const res = await fetch(FIREBASE_SETTINGS_URL + "?t=" + new Date().getTime());
+        const res = await fetch(FIREBASE_SETTINGS_URL + "?t=" + new Date().getTime(), { signal: controller.signal });
+        clearTimeout(timer);
         const data = await res.json();
         if (data) {
           if (data.status) safeStorageSet('tka_pkg_status_multi', JSON.stringify(data.status));
@@ -2473,6 +2476,7 @@
           }
         }
       } catch (e) {
+        clearTimeout(timer);
         const cachedCode = safeStorageGet('tka_discussion_code_v1');
         if (cachedCode) adminDiscussionCode = cachedCode;
         const cachedPin = safeStorageGet('tka_teacher_pin_v1');
@@ -2679,87 +2683,92 @@
 
     async function selectSubject(sub) {
       playSoundEffect('click');
-      await fetchCloudSettingsForStudent();
       selectedSubject = sub;
       const title = sub === 'matematika' ? 'PAKET SOAL MATEMATIKA' : 'PAKET SOAL BAHASA INDONESIA';
       document.getElementById('packageSelectionTitle').innerText = title;
 
-      const container = document.getElementById('packageGridContainer');
-      container.innerHTML = '';
+      const renderPackageCards = () => {
+        const container = document.getElementById('packageGridContainer');
+        container.innerHTML = '';
 
-      const packages = sub === 'matematika'
-        ? ['Ujicoba', 'Paket 1', 'Paket 2', 'Paket 3', 'Paket 4', 'Paket 5']
-        : ['Try Out 1', 'Try Out 2', 'Try Out 3', 'Try Out 4', 'Try Out 5'];
+        const packages = sub === 'matematika'
+          ? ['Ujicoba', 'Paket 1', 'Paket 2', 'Paket 3', 'Paket 4', 'Paket 5']
+          : ['Try Out 1', 'Try Out 2', 'Try Out 3', 'Try Out 4', 'Try Out 5'];
 
-      packages.forEach(pkg => {
-        const status = getAdminPackageStatus(sub, pkg);
-        const isBuka = status === 'buka';
-        const bestScore = getLocalBestPackageScore(sub, pkg);
+        packages.forEach(pkg => {
+          const status = getAdminPackageStatus(sub, pkg);
+          const isBuka = status === 'buka';
+          const bestScore = getLocalBestPackageScore(sub, pkg);
 
-        let starsHtml = '';
-        if (isBuka && bestScore !== null) {
-          const starsCount = bestScore >= 90 ? 3 : (bestScore >= 70 ? 2 : 1);
-          starsHtml = `<div class="flex items-center justify-center gap-0.5 text-sm mb-1">` +
-            [1, 2, 3].map(n => n <= starsCount ? `<span class="text-amber-300 drop-shadow">★</span>` : `<span class="text-amber-950/50">★</span>`).join('') +
-            `</div>`;
-        }
+          let starsHtml = '';
+          if (isBuka && bestScore !== null) {
+            const starsCount = bestScore >= 90 ? 3 : (bestScore >= 70 ? 2 : 1);
+            starsHtml = `<div class="flex items-center justify-center gap-0.5 text-sm mb-1">` +
+              [1, 2, 3].map(n => n <= starsCount ? `<span class="text-amber-300 drop-shadow">★</span>` : `<span class="text-amber-950/50">★</span>`).join('') +
+              `</div>`;
+          }
 
-        const wrapper = document.createElement('div');
-        wrapper.className = "flex flex-col items-center cursor-pointer select-none";
-        wrapper.onclick = () => selectPackage(pkg, isBuka);
+          const wrapper = document.createElement('div');
+          wrapper.className = "flex flex-col items-center cursor-pointer select-none";
+          wrapper.onclick = () => selectPackage(pkg, isBuka);
 
-        if (isBuka) {
-          wrapper.innerHTML = `
-            <div class="w-full wood-plank-open rounded-2xl p-4 sm:p-5 relative text-center">
-              <span class="absolute top-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-amber-200 border border-amber-950 shadow-xs"></span>
-              <span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-amber-200 border border-amber-950 shadow-xs"></span>
-              <span class="absolute bottom-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-amber-200 border border-amber-950 shadow-xs"></span>
-              <span class="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-amber-200 border border-amber-950 shadow-xs"></span>
-              ${starsHtml}
-              <div class="flex items-center justify-center gap-2">
-                <span class="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-700 border-2 border-amber-200 text-amber-200 font-black text-xs flex items-center justify-center shadow-sm">★</span>
-                <h3 class="text-base sm:text-lg font-black uppercase text-white tracking-wide" style="text-shadow: 0 2px 0 #3f1b05;">${pkg}</h3>
+          if (isBuka) {
+            wrapper.innerHTML = `
+              <div class="w-full wood-plank-open rounded-2xl p-4 sm:p-5 relative text-center">
+                <span class="absolute top-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-amber-200 border border-amber-950 shadow-xs"></span>
+                <span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-amber-200 border border-amber-950 shadow-xs"></span>
+                <span class="absolute bottom-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-amber-200 border border-amber-950 shadow-xs"></span>
+                <span class="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-amber-200 border border-amber-950 shadow-xs"></span>
+                ${starsHtml}
+                <div class="flex items-center justify-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-700 border-2 border-amber-200 text-amber-200 font-black text-xs flex items-center justify-center shadow-sm">★</span>
+                  <h3 class="text-base sm:text-lg font-black uppercase text-white tracking-wide" style="text-shadow: 0 2px 0 #3f1b05;">${pkg}</h3>
+                </div>
+                <span class="mt-2 inline-block px-3 py-1 rounded-full bg-emerald-600 text-white font-black text-[10px] sm:text-xs border border-emerald-200 shadow-xs">
+                  ${bestScore !== null ? `SKOR: ${bestScore}` : 'SIAP MAIN'}
+                </span>
               </div>
-              <span class="mt-2 inline-block px-3 py-1 rounded-full bg-emerald-600 text-white font-black text-[10px] sm:text-xs border border-emerald-200 shadow-xs">
-                ${bestScore !== null ? `SKOR: ${bestScore}` : 'SIAP MAIN'}
-              </span>
-            </div>
-            <div class="w-4 h-3.5 bg-gradient-to-r from-amber-950 via-amber-800 to-amber-950 border-x-2 border-amber-950"></div>
-            <svg viewBox="0 0 140 24" class="w-28 sm:w-32 h-5 -mt-1.5 pointer-events-none" aria-hidden="true">
-              <ellipse cx="70" cy="7" rx="54" ry="8" fill="none" stroke="#3f1b05" stroke-width="5.5"/>
-              <ellipse cx="70" cy="7" rx="54" ry="8" fill="none" stroke="#facc15" stroke-width="2.2" stroke-dasharray="5 4"/>
-            </svg>
-          `;
-        } else {
-          wrapper.innerHTML = `
-            <div class="w-full wood-plank-locked rounded-2xl p-4 sm:p-5 relative text-center overflow-hidden">
-              <span class="absolute top-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-stone-400 border border-stone-900"></span>
-              <span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-stone-400 border border-stone-900"></span>
-              <h3 class="text-base sm:text-lg font-black uppercase text-stone-200 tracking-wide" style="text-shadow: 0 2px 0 #1c110a;">${pkg}</h3>
-              <svg viewBox="0 0 240 54" class="w-full h-10 my-1 pointer-events-none" aria-hidden="true">
-                <line x1="12" y1="8" x2="228" y2="44" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
-                <line x1="12" y1="8" x2="228" y2="44" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
-                <line x1="228" y1="8" x2="12" y2="44" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
-                <line x1="228" y1="8" x2="12" y2="44" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
-                <rect x="104" y="18" width="32" height="24" rx="5" fill="#f59e0b" stroke="#451a03" stroke-width="3"/>
-                <path d="M 111,18 L 111,11 A 9,9 0 0,1 129,11 L 129,18" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="120" cy="30" r="3.5" fill="#451a03"/>
+              <div class="w-4 h-3.5 bg-gradient-to-r from-amber-950 via-amber-800 to-amber-950 border-x-2 border-amber-950"></div>
+              <svg viewBox="0 0 140 24" class="w-28 sm:w-32 h-5 -mt-1.5 pointer-events-none" aria-hidden="true">
+                <ellipse cx="70" cy="7" rx="54" ry="8" fill="none" stroke="#3f1b05" stroke-width="5.5"/>
+                <ellipse cx="70" cy="7" rx="54" ry="8" fill="none" stroke="#facc15" stroke-width="2.2" stroke-dasharray="5 4"/>
               </svg>
-              <span class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-rose-700 text-white font-black text-[10px] sm:text-xs border border-rose-300 shadow-xs">
-                🔒 TERKUNCI
-              </span>
-            </div>
-            <div class="w-4 h-3.5 bg-gradient-to-r from-stone-950 via-stone-800 to-stone-950 border-x-2 border-stone-950"></div>
-            <svg viewBox="0 0 140 24" class="w-28 sm:w-32 h-5 -mt-1.5 pointer-events-none" aria-hidden="true">
-              <ellipse cx="70" cy="7" rx="54" ry="8" fill="none" stroke="#1c1917" stroke-width="5.5"/>
-              <ellipse cx="70" cy="7" rx="54" ry="8" fill="none" stroke="#a8a29e" stroke-width="2" stroke-dasharray="4 4"/>
-            </svg>
-          `;
-        }
-        container.appendChild(wrapper);
-      });
+            `;
+          } else {
+            wrapper.innerHTML = `
+              <div class="w-full wood-plank-locked rounded-2xl p-4 sm:p-5 relative text-center overflow-hidden">
+                <span class="absolute top-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-stone-400 border border-stone-900"></span>
+                <span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-stone-400 border border-stone-900"></span>
+                <h3 class="text-base sm:text-lg font-black uppercase text-stone-200 tracking-wide" style="text-shadow: 0 2px 0 #1c110a;">${pkg}</h3>
+                <svg viewBox="0 0 240 54" class="w-full h-10 my-1 pointer-events-none" aria-hidden="true">
+                  <line x1="12" y1="8" x2="228" y2="44" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+                  <line x1="12" y1="8" x2="228" y2="44" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+                  <line x1="228" y1="8" x2="12" y2="44" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+                  <line x1="228" y1="8" x2="12" y2="44" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+                  <rect x="104" y="18" width="32" height="24" rx="5" fill="#f59e0b" stroke="#451a03" stroke-width="3"/>
+                  <path d="M 111,18 L 111,11 A 9,9 0 0,1 129,11 L 129,18" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="120" cy="30" r="3.5" fill="#451a03"/>
+                </svg>
+                <span class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-rose-700 text-white font-black text-[10px] sm:text-xs border border-rose-300 shadow-xs">
+                  🔒 TERKUNCI
+                </span>
+              </div>
+              <div class="w-4 h-3.5 bg-gradient-to-r from-stone-950 via-stone-800 to-stone-950 border-x-2 border-stone-950"></div>
+              <svg viewBox="0 0 140 24" class="w-28 sm:w-32 h-5 -mt-1.5 pointer-events-none" aria-hidden="true">
+                <ellipse cx="70" cy="7" rx="54" ry="8" fill="none" stroke="#1c1917" stroke-width="5.5"/>
+                <ellipse cx="70" cy="7" rx="54" ry="8" fill="none" stroke="#a8a29e" stroke-width="2" stroke-dasharray="4 4"/>
+              </svg>
+            `;
+          }
+          container.appendChild(wrapper);
+        });
+      };
 
+      // Tampilkan langsung tanpa macet saat sinyal lambat, lalu perbarui dari Cloud
+      renderPackageCards();
       showScreen('viewPackages');
+      await fetchCloudSettingsForStudent(2500);
+      renderPackageCards();
     }
 
     function selectPackage(pkg, isBuka) {
@@ -2865,7 +2874,8 @@
 
     async function startExam(e) {
       if (e) e.preventDefault();
-      await fetchCloudSettingsForStudent();
+      const startBtn = document.getElementById('btnStartExam');
+      const startLabel = document.getElementById('btnStartExamLabel');
 
       const name = document.getElementById('regName').value.trim().toUpperCase();
       const district = document.getElementById('regDistrict') ? document.getElementById('regDistrict').value : '';
@@ -2877,95 +2887,53 @@
         showCustomToast("Mohon lengkapi kecamatan, data peserta, dan token ujian!");
         return;
       }
-      const validToken = getAdminPackageToken(selectedSubject, currentPackageKey).toUpperCase();
-      if (inputToken !== validToken) {
-        document.getElementById('tokenErrorMsg').classList.remove('hidden');
-        document.getElementById('regToken').focus();
-        return;
-      }
-      document.getElementById('tokenErrorMsg').classList.add('hidden');
 
-      currentUser.name = name;
-      currentUser.school = school;
-      currentUser.className = document.getElementById('regClass').value.trim();
-      currentUser.absen = absen;
+      if (startBtn) startBtn.disabled = true;
+      if (startLabel) startLabel.innerText = "Memeriksa Token...";
 
-      document.getElementById('userInitial').innerText = currentUser.name.charAt(0).toUpperCase();
-      document.getElementById('examStudentName').innerText = currentUser.name;
-      document.getElementById('examStudentSchool').innerText = `${currentUser.school} • Kelas ${currentUser.className}`;
+      try {
+        await fetchCloudSettingsForStudent(2500);
 
-      userAnswers = {};
-      raguStatus = {};
-      fiveMinWarningPlayed = false;
-      currentQuestionIdx = 0;
-      timeRemaining = 75 * 60;
-      currentQuestions = buildPreparedExamQuestions(
-        selectedSubject,
-        currentPackageKey,
-        DATABASE_SOAL[selectedSubject][currentPackageKey].questions
-      );
-
-      playSoundEffect('click');
-
-      persistCurrentExamState();
-      showScreen('viewExam');
-      renderPalette();
-      loadQuestion(currentQuestionIdx);
-      startCountdownTimer();
-      startLiveHeartbeat();
-    }
-
-    function startCountdownTimer() {
-      clearInterval(examTimerInterval);
-      const display = document.getElementById('timerDisplay');
-      function updateClock() {
-        const mins = Math.floor(timeRemaining / 60);
-        const secs = timeRemaining % 60;
-        display.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-        if (timeRemaining <= 300) {
-          display.parentElement.classList.add('animate-pulse');
-          if (!fiveMinWarningPlayed && timeRemaining > 0) {
-            fiveMinWarningPlayed = true;
-            playSoundEffect('warning');
-            showCustomToast("Perhatian: Sisa waktu ujian tinggal 5 menit lagi!");
-          }
-        }
-        if (timeRemaining <= 0) {
-          clearInterval(examTimerInterval);
-          showCustomToast("Waktu habis! Jawaban dikumpulkan otomatis.");
-          submitExam();
+        const validToken = getAdminPackageToken(selectedSubject, currentPackageKey).toUpperCase();
+        if (inputToken !== validToken) {
+          document.getElementById('tokenErrorMsg').classList.remove('hidden');
+          document.getElementById('regToken').focus();
           return;
         }
-        timeRemaining--;
-        if (timeRemaining % 5 === 0) persistCurrentExamState();
+        document.getElementById('tokenErrorMsg').classList.add('hidden');
+
+        currentUser.name = name;
+        currentUser.school = school;
+        currentUser.className = document.getElementById('regClass').value.trim();
+        currentUser.absen = absen;
+
+        document.getElementById('userInitial').innerText = currentUser.name.charAt(0).toUpperCase();
+        document.getElementById('examStudentName').innerText = currentUser.name;
+        document.getElementById('examStudentSchool').innerText = `${currentUser.school} • Kelas ${currentUser.className}`;
+
+        userAnswers = {};
+        raguStatus = {};
+        fiveMinWarningPlayed = false;
+        currentQuestionIdx = 0;
+        timeRemaining = 75 * 60;
+        currentQuestions = buildPreparedExamQuestions(
+          selectedSubject,
+          currentPackageKey,
+          DATABASE_SOAL[selectedSubject][currentPackageKey].questions
+        );
+
+        playSoundEffect('click');
+
+        persistCurrentExamState();
+        showScreen('viewExam');
+        renderPalette();
+        loadQuestion(currentQuestionIdx);
+        startCountdownTimer();
+        startLiveHeartbeat();
+      } finally {
+        if (startBtn) startBtn.disabled = false;
+        if (startLabel) startLabel.innerText = "Mulai Mengerjakan";
       }
-      updateClock();
-      examTimerInterval = setInterval(updateClock, 1000);
-    }
-
-    function renderPalette() {
-      const grid = document.getElementById('paletteGrid');
-      grid.innerHTML = '';
-      currentQuestions.forEach((q, idx) => {
-        const btn = document.createElement('button');
-        btn.id = `palette-btn-${idx}`;
-        btn.innerText = idx + 1;
-        btn.className = getPaletteClass(idx);
-        btn.onclick = () => loadQuestion(idx);
-        grid.appendChild(btn);
-      });
-    }
-
-    function getPaletteClass(idx) {
-      const q = currentQuestions[idx];
-      const isCurrent = idx === currentQuestionIdx;
-      const isAnswered = isQuestionAnswered(q.id);
-      const isRagu = raguStatus[q.id];
-      let base = "h-9 rounded-xl font-bold text-xs flex items-center justify-center transition-all cursor-pointer ";
-      if (isCurrent) base += "ring-2 ring-teal-600 ring-offset-1 ";
-      if (isRagu) return base + "bg-amber-400 text-amber-950 shadow-sm";
-      if (isAnswered) return base + "bg-teal-600 text-white shadow-sm";
-      return base + "bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200";
     }
 
     function isQuestionAnswered(qId) {
@@ -2976,153 +2944,217 @@
       return true;
     }
 
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      currentQuestions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.innerText = idx + 1;
+        const answered = isQuestionAnswered(q.id);
+        const ragu = !!raguStatus[q.id];
+        const isCurrent = idx === currentQuestionIdx;
+
+        let cls = "h-10 rounded-xl font-black text-xs border transition cursor-pointer flex items-center justify-center ";
+        if (ragu) cls += "bg-amber-400 text-amber-950 border-amber-500 ";
+        else if (answered) cls += "bg-teal-600 text-white border-teal-700 ";
+        else cls += "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200 ";
+        if (isCurrent) cls += "ring-2 ring-offset-1 ring-indigo-500 scale-105 ";
+
+        btn.className = cls;
+        btn.onclick = () => {
+          playSoundEffect('click');
+          currentQuestionIdx = idx;
+          loadQuestion(idx);
+        };
+        grid.appendChild(btn);
+      });
+    }
+
     function loadQuestion(idx) {
-      currentQuestionIdx = idx;
-      const q = currentQuestions[idx];
-      document.getElementById('questionNumberBadge').innerText = `Soal No. ${idx + 1}`;
-      let typeLabel = "Pilihan Ganda Sederhana", pointsRule = "Bobot: 1 Poin";
-      if (q.type === 'MCMA') { typeLabel = "PG Kompleks (MCMA)"; pointsRule = "Bobot: 1 Poin"; }
-      else if (q.type === 'Kategori') { typeLabel = "PG Kompleks Kategori"; pointsRule = "Bobot: 1 Poin"; }
+      if (!currentQuestions || currentQuestions.length === 0) return;
+      currentQuestionIdx = Math.max(0, Math.min(currentQuestions.length - 1, idx));
+      const q = currentQuestions[currentQuestionIdx];
 
-      document.getElementById('questionTypeBadge').innerText = typeLabel;
-      document.getElementById('questionPointsRule').innerText = pointsRule;
-      document.getElementById('questionContent').innerHTML = q.text;
+      document.getElementById('questionNumberBadge').innerText = `Soal No. ${currentQuestionIdx + 1}`;
+      const typeLabels = { PG: "Pilihan Ganda", MCMA: "Pilihan Ganda Kompleks (MCMA)", Kategori: "Pilihan Ganda Kompleks (Kategori)" };
+      document.getElementById('questionTypeBadge').innerText = typeLabels[q.type] || "Pilihan Ganda";
+      document.getElementById('questionContent').innerHTML = q.text || '';
 
-      const container = document.getElementById('optionsContainer');
-      container.innerHTML = '';
+      const optContainer = document.getElementById('optionsContainer');
+      optContainer.innerHTML = '';
 
       if (q.type === 'PG') {
-        const labels = ['A', 'B', 'C', 'D'];
-        q.options.forEach((opt, optIdx) => {
-          const isSelected = userAnswers[q.id] === optIdx;
-          const div = document.createElement('label');
-          div.className = `flex items-center p-3.5 rounded-2xl border cursor-pointer transition ${isSelected ? 'border-teal-600 bg-teal-50/70 font-bold' : 'border-slate-200 hover:bg-slate-50'}`;
-          div.innerHTML = `<input type="radio" name="opt_pg" ${isSelected ? 'checked' : ''} onchange="saveAnswerPG(${q.id}, ${optIdx})" class="w-4 h-4 text-teal-600 cursor-pointer"><span class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center font-bold text-xs text-slate-700 ml-3 mr-2.5">${labels[optIdx]}</span><span class="text-slate-800">${opt}</span>`;
-          container.appendChild(div);
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        (q.options || []).forEach((optText, oIdx) => {
+          const isSelected = userAnswers[q.id] === oIdx;
+          const label = document.createElement('div');
+          label.className = `p-3.5 rounded-2xl border-2 transition cursor-pointer flex items-start gap-3 ${isSelected ? 'bg-teal-50 border-teal-600 text-teal-950 shadow-xs' : 'bg-white border-slate-200 hover:border-teal-300 text-slate-800'}`;
+          label.innerHTML = `
+            <span class="w-7 h-7 rounded-xl font-black text-xs flex items-center justify-center shrink-0 ${isSelected ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-700'}">${letters[oIdx] || (oIdx + 1)}</span>
+            <div class="flex-1 leading-relaxed pt-0.5">${optText}</div>
+          `;
+          label.onclick = () => {
+            playSoundEffect('click');
+            userAnswers[q.id] = oIdx;
+            persistCurrentExamState();
+            loadQuestion(currentQuestionIdx);
+          };
+          optContainer.appendChild(label);
         });
       } else if (q.type === 'MCMA') {
-        const currentAns = userAnswers[q.id] || [];
-        q.options.forEach((opt, optIdx) => {
-          const isChecked = currentAns.includes(optIdx);
-          const div = document.createElement('label');
-          div.className = `flex items-center p-3.5 rounded-2xl border cursor-pointer transition ${isChecked ? 'border-teal-600 bg-teal-50/70 font-bold' : 'border-slate-200 hover:bg-slate-50'}`;
-          div.innerHTML = `<input type="checkbox" ${isChecked ? 'checked' : ''} onchange="saveAnswerMCMA(${q.id}, ${optIdx})" class="w-4 h-4 text-teal-600 rounded cursor-pointer"><span class="text-slate-800 ml-3">${opt}</span>`;
-          container.appendChild(div);
+        const selectedArr = Array.isArray(userAnswers[q.id]) ? userAnswers[q.id] : [];
+        (q.options || []).forEach((optText, oIdx) => {
+          const isChecked = selectedArr.includes(oIdx);
+          const row = document.createElement('div');
+          row.className = `p-3.5 rounded-2xl border-2 transition cursor-pointer flex items-start gap-3 ${isChecked ? 'bg-teal-50 border-teal-600 text-teal-950 shadow-xs' : 'bg-white border-slate-200 hover:border-teal-300 text-slate-800'}`;
+          row.innerHTML = `
+            <span class="w-6 h-6 rounded-lg border-2 font-black text-xs flex items-center justify-center shrink-0 mt-0.5 ${isChecked ? 'bg-teal-600 border-teal-600 text-white' : 'bg-white border-slate-300 text-transparent'}">✓</span>
+            <div class="flex-1 leading-relaxed">${optText}</div>
+          `;
+          row.onclick = () => {
+            playSoundEffect('click');
+            const cur = Array.isArray(userAnswers[q.id]) ? [...userAnswers[q.id]] : [];
+            const pos = cur.indexOf(oIdx);
+            if (pos >= 0) cur.splice(pos, 1);
+            else cur.push(oIdx);
+            userAnswers[q.id] = cur;
+            persistCurrentExamState();
+            loadQuestion(currentQuestionIdx);
+          };
+          optContainer.appendChild(row);
         });
       } else if (q.type === 'Kategori') {
-        const currentMap = userAnswers[q.id] || {};
-        const table = document.createElement('div');
-        table.className = "overflow-hidden border border-slate-200 rounded-2xl";
-        const isSesuaiType = Array.isArray(q.correct) && q.correct.some(c => String(c).toLowerCase().includes('sesuai'));
-        const col1Label = isSesuaiType ? 'Sesuai' : 'Benar';
-        const col2Label = isSesuaiType ? 'Tidak Sesuai' : 'Salah';
-        let rowsHtml = `<table class="w-full text-left"><thead class="bg-slate-100 text-slate-700 font-bold"><tr><th class="p-3">Pernyataan</th><th class="p-3 text-center w-24">${col1Label}</th><th class="p-3 text-center w-28">${col2Label}</th></tr></thead><tbody class="divide-y divide-slate-100">`;
-        q.statements.forEach((stmt, sIdx) => {
-          const userVal = currentMap[sIdx];
-          rowsHtml += `<tr class="hover:bg-slate-50"><td class="p-3 text-slate-800">${stmt}</td><td class="p-3 text-center"><input type="radio" name="kat_${q.id}_${sIdx}" ${userVal === col1Label ? 'checked' : ''} onchange="saveAnswerKategori(${q.id}, ${sIdx}, '${col1Label}')" class="w-4 h-4 text-emerald-600 cursor-pointer"></td><td class="p-3 text-center"><input type="radio" name="kat_${q.id}_${sIdx}" ${userVal === col2Label ? 'checked' : ''} onchange="saveAnswerKategori(${q.id}, ${sIdx}, '${col2Label}')" class="w-4 h-4 text-rose-600 cursor-pointer"></td></tr>`;
+        const curMap = (userAnswers[q.id] && typeof userAnswers[q.id] === 'object') ? userAnswers[q.id] : {};
+        const isSesuaiMode = Array.isArray(q.correct) && q.correct.some(c => String(c).toLowerCase().includes('sesuai'));
+        const optA = isSesuaiMode ? 'Sesuai' : 'Benar';
+        const optB = isSesuaiMode ? 'Tidak Sesuai' : 'Salah';
+
+        const table = document.createElement('table');
+        table.className = "w-full border-collapse rounded-2xl overflow-hidden border border-slate-200 text-left";
+        table.innerHTML = `
+          <thead>
+            <tr class="bg-teal-100/80 text-teal-950 text-xs font-black uppercase">
+              <th class="py-3 px-4 border-b border-slate-200">Pernyataan</th>
+              <th class="py-3 px-3 text-center border-b border-slate-200 w-28">${optA}</th>
+              <th class="py-3 px-3 text-center border-b border-slate-200 w-32">${optB}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white"></tbody>
+        `;
+        const tbody = table.querySelector('tbody');
+        (q.statements || []).forEach((stText, sIdx) => {
+          const val = curMap[sIdx] || '';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="py-3 px-4 leading-relaxed">${stText}</td>
+            <td class="py-3 px-3 text-center">
+              <button type="button" class="cat-a px-3 py-1.5 rounded-xl text-xs font-black border transition cursor-pointer ${val === optA ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-slate-50 text-slate-600 border-slate-300 hover:bg-emerald-50'}">${optA}</button>
+            </td>
+            <td class="py-3 px-3 text-center">
+              <button type="button" class="cat-b px-3 py-1.5 rounded-xl text-xs font-black border transition cursor-pointer ${val === optB ? 'bg-rose-600 text-white border-rose-700' : 'bg-slate-50 text-slate-600 border-slate-300 hover:bg-rose-50'}">${optB}</button>
+            </td>
+          `;
+          tr.querySelector('.cat-a').onclick = () => {
+            playSoundEffect('click');
+            if (!userAnswers[q.id] || typeof userAnswers[q.id] !== 'object') userAnswers[q.id] = {};
+            userAnswers[q.id][sIdx] = optA;
+            persistCurrentExamState();
+            loadQuestion(currentQuestionIdx);
+          };
+          tr.querySelector('.cat-b').onclick = () => {
+            playSoundEffect('click');
+            if (!userAnswers[q.id] || typeof userAnswers[q.id] !== 'object') userAnswers[q.id] = {};
+            userAnswers[q.id][sIdx] = optB;
+            persistCurrentExamState();
+            loadQuestion(currentQuestionIdx);
+          };
+          tbody.appendChild(tr);
         });
-        rowsHtml += `</tbody></table>`;
-        table.innerHTML = rowsHtml;
-        container.appendChild(table);
+        optContainer.appendChild(table);
       }
 
       document.getElementById('checkRagu').checked = !!raguStatus[q.id];
-      document.getElementById('btnPrev').disabled = idx === 0;
-      document.getElementById('btnNext').innerText = idx === currentQuestions.length - 1 ? 'Selesai' : 'Selanjutnya';
+      document.getElementById('btnPrev').disabled = currentQuestionIdx === 0;
+      document.getElementById('btnNext').innerHTML = currentQuestionIdx === currentQuestions.length - 1
+        ? `Selesai Ujian ✓`
+        : `Selanjutnya <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>`;
+
       applyExamFontScale();
       attachZoomListenersToExamImages();
       renderPalette();
+      persistCurrentExamState();
     }
 
-    function saveAnswerPG(qId, val) { userAnswers[qId] = val; playSoundEffect('click'); renderPalette(); persistCurrentExamState(); }
-    function saveAnswerMCMA(qId, optIdx) {
-      if (!userAnswers[qId]) userAnswers[qId] = [];
-      const i = userAnswers[qId].indexOf(optIdx);
-      if (i > -1) userAnswers[qId].splice(i, 1); else userAnswers[qId].push(optIdx);
-      playSoundEffect('click');
-      renderPalette(); persistCurrentExamState();
+    function prevQuestion() {
+      if (currentQuestionIdx > 0) {
+        playSoundEffect('click');
+        loadQuestion(currentQuestionIdx - 1);
+      }
     }
-    function saveAnswerKategori(qId, stmtIdx, val) {
-      if (!userAnswers[qId]) userAnswers[qId] = {};
-      userAnswers[qId][stmtIdx] = val;
-      playSoundEffect('click');
-      renderPalette(); persistCurrentExamState();
+
+    function nextQuestion() {
+      if (currentQuestionIdx < currentQuestions.length - 1) {
+        playSoundEffect('click');
+        loadQuestion(currentQuestionIdx + 1);
+      } else {
+        confirmSubmitExam();
+      }
     }
+
     function toggleRaguCurrent() {
       const q = currentQuestions[currentQuestionIdx];
+      if (!q) return;
       raguStatus[q.id] = document.getElementById('checkRagu').checked;
-      renderPalette(); persistCurrentExamState();
+      persistCurrentExamState();
+      renderPalette();
     }
-    function nextQuestion() {
-      playSoundEffect('click');
-      if (currentQuestionIdx < currentQuestions.length - 1) loadQuestion(currentQuestionIdx + 1);
-      else confirmSubmitExam();
+
+    function startCountdownTimer() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      const updateDisplay = () => {
+        const mins = Math.floor(Math.max(0, timeRemaining) / 60);
+        const secs = Math.max(0, timeRemaining) % 60;
+        const disp = document.getElementById('timerDisplay');
+        if (disp) disp.innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      };
+      updateDisplay();
+      examTimerInterval = setInterval(() => {
+        timeRemaining--;
+        updateDisplay();
+        if (timeRemaining === 300 && !fiveMinWarningPlayed) {
+          fiveMinWarningPlayed = true;
+          playSoundEffect('warning');
+          showCustomToast("⏳ Sisa waktu tinggal 5 menit lagi! Periksa kembali jawabanmu.");
+        }
+        if (timeRemaining % 5 === 0) persistCurrentExamState();
+        if (timeRemaining <= 0) {
+          clearInterval(examTimerInterval);
+          submitExam();
+        }
+      }, 1000);
     }
-    function prevQuestion() { if (currentQuestionIdx > 0) { playSoundEffect('click'); loadQuestion(currentQuestionIdx - 1); } }
 
     function confirmSubmitExam() {
-      const count = Object.keys(userAnswers).length;
-      const existingModal = document.getElementById('customConfirmSubmitModal');
-      if (existingModal) existingModal.remove();
-
-      const modal = document.createElement('div');
-      modal.id = 'customConfirmSubmitModal';
-      modal.className = 'fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4';
-      modal.innerHTML = `
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-teal-100 text-center space-y-4">
-          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-xl font-black">?</div>
-          <h3 class="text-lg font-black text-slate-800">Kumpulkan Jawaban?</h3>
-          <p class="text-xs sm:text-sm text-slate-600 font-medium">Kamu telah menjawab <b>${count} dari ${currentQuestions.length} soal</b>.<br>Yakin ingin mengakhiri ujian sekarang?</p>
-          <div class="grid grid-cols-2 gap-3 pt-2">
-            <button onclick="document.getElementById('customConfirmSubmitModal').remove()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">Batal</button>
-            <button onclick="document.getElementById('customConfirmSubmitModal').remove(); submitExam();" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md cursor-pointer">Ya, Kumpulkan</button>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(modal);
-    }
-
-    async function saveSubmission(sub) {
-      const local = safeStorageGet('tka_submissions_multi');
-      const list = local ? JSON.parse(local) : [];
-      const normKey = `${(sub.subject || '').trim().toUpperCase()}__${(sub.package || '').trim().toUpperCase()}__${(sub.school || '').trim().toUpperCase()}__${(sub.name || '').trim().replace(/\s+/g, ' ').toUpperCase()}`;
-      const filteredLocal = list.filter(item => {
-        const k = `${(item.subject || '').trim().toUpperCase()}__${(item.package || '').trim().toUpperCase()}__${(item.school || '').trim().toUpperCase()}__${(item.name || '').trim().replace(/\s+/g, ' ').toUpperCase()}`;
-        return k !== normKey;
-      });
-      filteredLocal.push(sub);
-      safeStorageSet('tka_submissions_multi', JSON.stringify(filteredLocal));
-      safeStorageRemove('tka_active_exam_session_v16');
-
-      const retryBox = document.getElementById('pendingRetryBox');
-      const safeKey = normKey.replace(/[^A-Z0-9_-]/g, '_');
-      const specificRecordUrl = FIREBASE_DB_URL.replace(/\.json$/, `/${safeKey}.json`);
-      try {
-        const res = await fetch(specificRecordUrl, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(sub)
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        dequeuePendingUpload(sub);
-        if (retryBox) retryBox.classList.add('hidden');
-        document.getElementById('submitStatusText').innerText = "Nilai tryout Anda telah otomatis tersimpan (dan memperbarui data sebelumnya jika ada) di server cloud Korwil Mranggen.";
-      } catch (err) {
-        enqueuePendingUpload(sub);
-        if (retryBox) retryBox.classList.remove('hidden');
-        document.getElementById('submitStatusText').innerText = "⚠️ Internet terputus! Nilai disimpan sementara di perangkat Anda. Klik tombol Kirim Ulang di bawah saat sinyal stabil.";
+      const unanswered = currentQuestions.filter(q => !isQuestionAnswered(q.id)).length;
+      if (unanswered > 0) {
+        showCustomToast(`Masih ada ${unanswered} soal belum dijawab. Klik "Selesai Ujian" sekali lagi jika tetap ingin mengumpulkan.`);
+        if (!window._confirmPendingSubmit) {
+          window._confirmPendingSubmit = true;
+          setTimeout(() => { window._confirmPendingSubmit = false; }, 5000);
+          return;
+        }
       }
-      setTimeout(() => {
-        try {
-          fetch(GOOGLE_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sub) });
-        } catch (e) {}
-      }, Math.floor(Math.random() * 5000));
+      window._confirmPendingSubmit = false;
+      submitExam();
     }
 
-    function submitExam() {
+    async function submitExam() {
       clearInterval(examTimerInterval);
       stopLiveHeartbeat(true);
       closeImageZoomModal();
+      safeStorageRemove('tka_active_exam_session_v16');
 
       let totalRawScore = 0;
       const maxRawScore = currentQuestions.length;
@@ -3137,22 +3169,17 @@
           if (ans === q.correct) earned = 1;
         } else if (q.type === 'MCMA') {
           if (Array.isArray(ans) && Array.isArray(q.correct)) {
-            const sortedUser = [...ans].sort((a, b) => a - b);
-            const sortedKey = [...q.correct].sort((a, b) => a - b);
-            if (sortedUser.length === sortedKey.length && sortedUser.every((v, i) => v === sortedKey[i])) {
-              earned = 1;
-            }
+            const su = [...ans].sort((a, b) => a - b);
+            const sk = [...q.correct].sort((a, b) => a - b);
+            if (su.length === sk.length && su.every((v, i) => v === sk[i])) earned = 1;
           }
         } else if (q.type === 'Kategori') {
           if (ans && typeof ans === 'object' && Array.isArray(q.correct)) {
-            let allMatch = true;
+            let ok = true;
             for (let i = 0; i < q.correct.length; i++) {
-              if ((ans[i] || '').toLowerCase() !== String(q.correct[i]).toLowerCase()) {
-                allMatch = false;
-                break;
-              }
+              if ((ans[i] || '').toLowerCase() !== String(q.correct[i]).toLowerCase()) { ok = false; break; }
             }
-            if (allMatch) earned = 1;
+            if (ok) earned = 1;
           }
         }
 
@@ -3167,111 +3194,109 @@
       });
 
       lastExamDetailAnswers = detailAnswers;
-      const scale100 = Math.min(100, Math.round((totalRawScore / maxRawScore) * 100));
-      latestExamScore = scale100;
-      const isPass = scale100 >= 70;
+      const finalScore = Math.min(100, Math.round((totalRawScore / maxRawScore) * 100));
+      latestExamScore = finalScore;
+      const isPass = finalScore >= 70;
       const elapsedSeconds = Math.max(60, (75 * 60) - timeRemaining);
       const durationMinutes = Math.max(1, Math.round(elapsedSeconds / 60));
 
-      document.getElementById('resTotalScore').innerText = totalRawScore;
-      document.getElementById('resMaxScoreLabel').innerText = `dari maks ${maxRawScore}`;
-      document.getElementById('resScale100').innerText = scale100;
-      document.getElementById('resStatus').innerText = isPass ? 'Lulus' : 'Remedial';
-      document.getElementById('resDuration').innerText = `${durationMinutes} Menit`;
-
-      const motBox = document.getElementById('motivationBox');
-      if (scale100 >= 90) {
-        motBox.className = "my-4 p-4 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold shadow-sm";
-        motBox.innerText = "🌟 Luar Biasa! Pertahankan prestasimu dan teruslah berlatih menuju TKA yang sesungguhnya!";
-      } else if (scale100 >= 70) {
-        motBox.className = "my-4 p-4 rounded-2xl border bg-teal-50 border-teal-200 text-teal-900 text-xs sm:text-sm font-bold shadow-sm";
-        motBox.innerText = "👏 Bagus! Kamu sudah melampaui batas ketuntasan. Pelajari pembahasan soal untuk hasil lebih sempurna.";
-      } else {
-        motBox.className = "my-4 p-4 rounded-2xl border bg-amber-50 border-amber-200 text-amber-900 text-xs sm:text-sm font-bold shadow-sm";
-        motBox.innerText = "💪 Tetap Semangat! Cek kunci & pembahasan soal di bawah ini untuk memperbaiki bagian yang masih keliru.";
-      }
-
-      const certBox = document.getElementById('certificateClaimBox');
-      if (isPass) {
-        certBox.classList.remove('hidden');
-        playSoundEffect('success');
-      } else {
-        certBox.classList.add('hidden');
-        playSoundEffect('finish');
-      }
-
-      renderTopicMasteryChart();
-      isDiscussionUnlocked = false;
-      const btnDisc = document.getElementById('btnDiscussionToggle');
-      if (btnDisc) btnDisc.innerHTML = `<span>🔒</span> <span>Kunci & Pembahasan</span>`;
-      document.getElementById('discussionSection').classList.add('hidden');
-      renderDiscussionList();
-
-      const subNameLabel = selectedSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
       const nowObj = new Date();
       const pad2 = (n) => String(n).padStart(2, '0');
       const formattedDateTime = `${pad2(nowObj.getDate())}/${pad2(nowObj.getMonth() + 1)}/${nowObj.getFullYear()} ${pad2(nowObj.getHours())}.${pad2(nowObj.getMinutes())}`;
+      const subNameLabel = selectedSubject === 'matematika' ? 'Matematika' : 'Bahasa Indonesia';
+
       latestSubmissionData = {
-        id: `TKA-${nowObj.getTime()}`,
-        time: formattedDateTime,
-        jam: formattedDateTime,
+        id: `TKA-${Date.now()}`,
         dateTime: formattedDateTime,
         date: formattedDateTime,
+        time: formattedDateTime,
+        jam: formattedDateTime,
         waktu: formattedDateTime,
         tanggal: formattedDateTime,
+        timestamp: nowObj.toISOString(),
+        createdAt: nowObj.toISOString(),
         name: currentUser.name,
         school: currentUser.school,
-        className: currentUser.className,
-        absen: currentUser.absen,
+        className: currentUser.className || 'VI',
+        absen: currentUser.absen || '-',
         subject: subNameLabel,
         package: currentPackageKey,
         rawScore: totalRawScore,
         maxRawScore: maxRawScore,
-        finalScore: scale100,
+        finalScore: finalScore,
         status: isPass ? 'Lulus' : 'Remedial',
         durationMinutes: durationMinutes,
-        detailAnswers: detailAnswers,
-        timestamp: formattedDateTime,
-        isoTimestamp: nowObj.toISOString()
+        detailAnswers: detailAnswers
       };
 
-      saveSubmission(latestSubmissionData);
-      loadLeaderboardData(true);
+      try {
+        const rawLocal = safeStorageGet('tka_submissions_multi');
+        const arrLocal = rawLocal ? JSON.parse(rawLocal) : [];
+        arrLocal.push(latestSubmissionData);
+        safeStorageSet('tka_submissions_multi', JSON.stringify(arrLocal));
+      } catch (e) {}
+
+      enqueuePendingUpload(latestSubmissionData);
+
+      document.getElementById('resTotalScore').innerText = totalRawScore;
+      document.getElementById('resMaxScoreLabel').innerText = `dari maks ${maxRawScore}`;
+      document.getElementById('resScale100').innerText = finalScore;
+      document.getElementById('resStatus').innerText = isPass ? 'Lulus' : 'Remedial';
+      document.getElementById('resDuration').innerText = `${durationMinutes} Menit`;
+
+      const motBox = document.getElementById('motivationBox');
+      if (finalScore >= 90) {
+        motBox.className = "my-4 p-4 rounded-2xl border bg-emerald-50 border-emerald-300 text-emerald-900 text-xs sm:text-sm font-bold shadow-sm";
+        motBox.innerText = "🌟 Luar Biasa! Hasilmu sangat memuaskan. Pertahankan semangat belajarmu!";
+      } else if (finalScore >= 70) {
+        motBox.className = "my-4 p-4 rounded-2xl border bg-teal-50 border-teal-300 text-teal-900 text-xs sm:text-sm font-bold shadow-sm";
+        motBox.innerText = "👏 Bagus Sekali! Kamu sudah melampaui KKM 70. Terus berlatih agar semakin mahir!";
+      } else {
+        motBox.className = "my-4 p-4 rounded-2xl border bg-amber-50 border-amber-300 text-amber-900 text-xs sm:text-sm font-bold shadow-sm";
+        motBox.innerText = "💪 Tetap Semangat! Pelajari kembali pembahasan soal di bawah untuk meningkatkan nilaimu.";
+      }
+
+      const certBox = document.getElementById('certificateClaimBox');
+      if (isPass) certBox.classList.remove('hidden');
+      else certBox.classList.add('hidden');
+
+      renderTopicMasteryChart();
+      isDiscussionUnlocked = false;
+      document.getElementById('discussionSection').classList.add('hidden');
+      document.getElementById('btnDiscussionToggle').innerHTML = `<span>🔒</span> <span>Kunci & Pembahasan</span>`;
+
+      playSoundEffect(isPass ? 'success' : 'finish');
       showScreen('viewResult');
+
+      await flushPendingUploads(false);
+      const stillPending = safeStorageGet('tka_pending_uploads_v1');
+      if (stillPending && stillPending.includes(currentUser.name)) {
+        document.getElementById('pendingRetryBox').classList.remove('hidden');
+        document.getElementById('submitStatusText').innerText = "⚠️ Koneksi internet terganggu. Gunakan tombol Kirim Ulang di bawah.";
+      }
     }
 
     function renderTopicMasteryChart() {
       const container = document.getElementById('topicMasteryChart');
       if (!container) return;
-      const topicMap = {};
-      Object.values(lastExamDetailAnswers).forEach(item => {
-        const t = item.topic || 'Materi Umum';
-        if (!topicMap[t]) topicMap[t] = { correct: 0, total: 0 };
-        topicMap[t].total += 1;
-        if (item.isCorrect) topicMap[t].correct += 1;
+      const map = {};
+      Object.values(lastExamDetailAnswers).forEach(d => {
+        const t = d.topic || 'Umum';
+        if (!map[t]) map[t] = { ok: 0, tot: 0 };
+        map[t].tot++;
+        if (d.isCorrect) map[t].ok++;
       });
-
-      const entries = Object.entries(topicMap);
-      if (entries.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400">Data penguasaan materi tidak tersedia.</p>`;
-        return;
-      }
-
-      container.innerHTML = entries.map(([topicName, stat]) => {
-        const pct = Math.round((stat.correct / stat.total) * 100);
-        let barColor = 'bg-amber-500';
-        let badgeColor = 'text-amber-800 bg-amber-100';
-        if (pct >= 80) { barColor = 'bg-emerald-500'; badgeColor = 'text-emerald-800 bg-emerald-100'; }
-        else if (pct < 50) { barColor = 'bg-rose-500'; badgeColor = 'text-rose-800 bg-rose-100'; }
-
+      container.innerHTML = Object.entries(map).map(([topic, st]) => {
+        const pct = Math.round((st.ok / st.tot) * 100);
+        const color = pct >= 70 ? 'bg-emerald-500' : (pct >= 40 ? 'bg-amber-500' : 'bg-rose-500');
         return `
-          <div class="bg-white p-2.5 rounded-xl border border-slate-100 space-y-1">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-bold text-slate-800 truncate" title="${topicName}">${topicName}</span>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-black shrink-0 ${badgeColor}">${stat.correct}/${stat.total} (${pct}%)</span>
+          <div class="text-xs space-y-1">
+            <div class="flex justify-between font-bold text-slate-700">
+              <span class="truncate pr-2">${topic}</span>
+              <span>${st.ok}/${st.tot} (${pct}%)</span>
             </div>
-            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-              <div class="${barColor} h-2 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="${color} h-2 rounded-full" style="width:${pct}%"></div>
             </div>
           </div>
         `;
@@ -3281,63 +3306,18 @@
     function shareResultToWhatsApp() {
       if (!latestSubmissionData) return;
       const d = latestSubmissionData;
-      const statusIcon = d.status === 'Lulus' ? '✅ LULUS' : '📚 PERLU LATIHAN LAGI';
-      const text =
-        `*HASIL SIMULASI TRYOUT TKA SD/MI 2026*\n` +
-        `-----------------------------------\n` +
-        `👤 *Nama:* ${d.name}\n` +
-        `🏫 *Sekolah:* ${d.school}\n` +
-        `📘 *Mapel:* ${d.subject} (${d.package})\n` +
-        `🎯 *Skor Benar:* ${d.rawScore} dari ${d.maxRawScore} soal\n` +
-        `🏆 *Nilai Akhir:* *${d.finalScore}*\n` +
-        `📌 *Status:* ${statusIcon}\n` +
-        `⏱️ *Waktu:* ${d.durationMinutes} menit\n` +
-        `-----------------------------------\n` +
-        `_Dikerjakan melalui Portal Tryout TKA Kab. Demak_`;
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-      window.open(waUrl, '_blank');
+      const msg = `*HASIL TRYOUT TKA KELAS VI SD/MI KAB. DEMAK*\nNama: *${d.name}*\nSekolah: *${d.school}*\nMapel: *${d.subject} (${d.package})*\nSkor Benar: *${d.rawScore}/${d.maxRawScore}*\nNilai Akhir: *${d.finalScore}* (${d.status})`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    function renderDiscussionList() {
-      const container = document.getElementById('discussionContainer');
-      if (!container) return;
-      container.innerHTML = '';
-      currentQuestions.forEach((q, idx) => {
-        const origNum = Number(q.id) || (idx + 1);
-        const det = lastExamDetailAnswers[origNum] || {};
-        const isCorrect = det.isCorrect;
-        const card = document.createElement('div');
-        card.className = `bg-white rounded-2xl p-5 border shadow-xs space-y-2 ${isCorrect ? 'border-emerald-200' : 'border-rose-200'}`;
-        card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-black px-2.5 py-1 rounded-lg ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-              Soal No. ${idx + 1} • ${isCorrect ? '✅ Benar' : '❌ Kurang Tepat'}
-            </span>
-            <span class="text-[11px] font-bold text-slate-400">${q.topic || ''}</span>
-          </div>
-          <div class="text-xs sm:text-sm text-slate-800 leading-relaxed pt-1">${q.text}</div>
-          <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-100 text-xs text-teal-950 font-medium">
-            <b>Pembahasan:</b> ${q.explanation || '-'}
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    async function toggleDiscussion() {
-      const sec = document.getElementById('discussionSection');
-      if (!sec) return;
+    function toggleDiscussion() {
       if (isDiscussionUnlocked) {
-        sec.classList.toggle('hidden');
+        document.getElementById('discussionSection').classList.toggle('hidden');
         return;
       }
-      await fetchCloudSettingsForStudent();
-      const inputEl = document.getElementById('inputDiscussionCode');
-      const errEl = document.getElementById('discussionCodeErrorMsg');
-      if (inputEl) inputEl.value = '';
-      if (errEl) errEl.classList.add('hidden');
+      document.getElementById('discussionCodeErrorMsg').classList.add('hidden');
+      document.getElementById('inputDiscussionCode').value = '';
       document.getElementById('discussionCodeModal').classList.remove('hidden');
-      if (inputEl) setTimeout(() => inputEl.focus(), 100);
     }
 
     function closeDiscussionCodeModal() {
@@ -3345,28 +3325,42 @@
     }
 
     function verifyDiscussionCode() {
-      const inputEl = document.getElementById('inputDiscussionCode');
-      const errEl = document.getElementById('discussionCodeErrorMsg');
-      const entered = (inputEl?.value || '').trim().toUpperCase();
-      if (!entered || entered !== adminDiscussionCode) {
-        if (errEl) errEl.classList.remove('hidden');
+      const code = (document.getElementById('inputDiscussionCode')?.value || '').trim().toUpperCase();
+      if (code === adminDiscussionCode) {
+        isDiscussionUnlocked = true;
+        closeDiscussionCodeModal();
+        playSoundEffect('success');
+        document.getElementById('btnDiscussionToggle').innerHTML = `<span>🔓</span> <span>Sembunyikan / Lihat Pembahasan</span>`;
+        renderDiscussionList();
+        document.getElementById('discussionSection').classList.remove('hidden');
+      } else {
+        document.getElementById('discussionCodeErrorMsg').classList.remove('hidden');
         playSoundEffect('warning');
-        if (inputEl) inputEl.focus();
-        return;
       }
-      isDiscussionUnlocked = true;
-      closeDiscussionCodeModal();
-      playSoundEffect('success');
-      const btnDisc = document.getElementById('btnDiscussionToggle');
-      if (btnDisc) {
-        btnDisc.className = "px-4 py-2.5 bg-teal-50 hover:bg-teal-100 text-teal-800 font-bold text-xs rounded-xl transition inline-flex items-center gap-1.5 shadow-sm border border-teal-200 cursor-pointer";
-        btnDisc.innerHTML = `<span>📖</span> <span>Kunci & Pembahasan</span>`;
-      }
-      const sec = document.getElementById('discussionSection');
-      if (sec) {
-        sec.classList.remove('hidden');
-        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    }
+
+    function renderDiscussionList() {
+      const container = document.getElementById('discussionContainer');
+      if (!container) return;
+      container.innerHTML = currentQuestions.map((q, idx) => {
+        const origNum = Number(q.id) || (idx + 1);
+        const det = lastExamDetailAnswers[origNum] || {};
+        const isCorrect = det.isCorrect;
+        return `
+          <div class="bg-white rounded-2xl p-5 border shadow-xs space-y-2 ${isCorrect ? 'border-emerald-200' : 'border-rose-200'}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black px-2.5 py-1 rounded-lg ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                Soal No. ${idx + 1} • ${isCorrect ? '✅ Benar' : '❌ Kurang Tepat'}
+              </span>
+              <span class="text-[11px] font-bold text-slate-400">${q.topic || ''}</span>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-800 leading-relaxed pt-1">${q.text}</div>
+            <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-100 text-xs text-teal-950 font-medium">
+              <b>Pembahasan:</b> ${q.explanation || '-'}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function openCertificateModal() {
